@@ -748,7 +748,46 @@
       }
     },
     "persons": {
-      "title": "People"
+      "title": "People",
+      "search": "Search people",
+      "searchPlaceholder": "Nickname or real name",
+      "searchButton": "Search",
+      "searchNotice": "Without a search term, only people with contracts or events are listed. Search by name to find people you just registered.",
+      "resultTitle": "Results for ‘{q}’ {count}",
+      "listTitle": "People with history {count}",
+      "empty": "No people match.",
+      "add": "Register person",
+      "newTitle": "Register person",
+      "basicTitle": "Basics",
+      "afterCreate": "After registering you go to the person's page to add accounts and contracts.",
+      "nickHint": "May be the same as another person's.",
+      "nationalityHint": "Two-letter country code (e.g. KR, VN)",
+      "noHistory": "No history",
+      "columns": {
+        "person": "Person",
+        "id": "ID",
+        "nationality": "Nationality",
+        "status": "Status",
+        "team": "Current team"
+      },
+      "fields": {
+        "personId": "Person ID",
+        "nickName": "Nickname",
+        "realName": "Real name",
+        "realNameEng": "Real name (English)",
+        "birthDate": "Birth date",
+        "nationality": "Nationality",
+        "imageUrl": "Photo URL"
+      },
+      "pager": {
+        "prev": "Previous",
+        "next": "Next",
+        "page": "{page} / {total}"
+      },
+      "delete": {
+        "title": "Delete person",
+        "description": "People with any contract, event or linked account cannot be deleted. Use only to remove a mistaken registration."
+      }
     },
     "contracts": {
       "title": "Contracts"
@@ -843,6 +882,48 @@
         "rejected": "Could not disband",
         "done": "Disbanded."
       }
+    },
+    "person": {
+      "back": "Search people",
+      "notFound": "Person not found.",
+      "noHistory": "No history"
+    },
+    "summoners": {
+      "title": "Summoner accounts {count}",
+      "description": "Hidden accounts do not show on the public profile or in summoner search. Keep one main account.",
+      "listCaption": "Linked summoner accounts",
+      "empty": "No linked accounts.",
+      "columns": {
+        "account": "Account",
+        "tier": "Tier",
+        "main": "Main",
+        "visible": "Public",
+        "note": "Note"
+      },
+      "unknown": "No summoner data",
+      "main": "Main account",
+      "makeMain": "Make main",
+      "visible": "Public",
+      "notePlaceholder": "Note (e.g. smurf)",
+      "unlink": "Unlink",
+      "unlinkConfirm": "Unlink this account?",
+      "unlinked": "Unlinked.",
+      "region": "Region",
+      "riotId": "Riot ID",
+      "riotIdPlaceholder": "Game name#Tag",
+      "riotIdHint": "Include the tag. Switch the region for overseas accounts.",
+      "riotIdInvalid": "Enter it as Game name#Tag.",
+      "find": "Find",
+      "notFoundTitle": "Account not found",
+      "notFound": "Check the region and tag.",
+      "level": "Level {level}",
+      "alreadyLinked": "Already linked to this person.",
+      "link": "Link",
+      "linked": "Account linked.",
+      "linkRejected": "Could not link",
+      "linkedTo": "Linked to: {name}",
+      "linkedToHidden": "Only public links reveal which person the account belongs to.",
+      "mainHint": "The current main account will no longer be main."
     }
   },
   "domain": {

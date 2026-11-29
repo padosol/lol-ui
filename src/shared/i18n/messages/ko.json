@@ -748,7 +748,46 @@
       }
     },
     "persons": {
-      "title": "인물"
+      "title": "인물",
+      "search": "인물 검색",
+      "searchPlaceholder": "활동명·실명",
+      "searchButton": "검색",
+      "searchNotice": "검색어가 없으면 계약·사건 이력이 있는 인물만 나옵니다. 막 등록한 인물은 검색어로 찾으세요.",
+      "resultTitle": "‘{q}’ 검색 결과 {count}",
+      "listTitle": "이력이 있는 인물 {count}",
+      "empty": "조건에 맞는 인물이 없습니다.",
+      "add": "인물 등록",
+      "newTitle": "인물 등록",
+      "basicTitle": "기본 정보",
+      "afterCreate": "등록하면 그 인물 화면으로 이동해 소환사 계정과 계약을 이어서 넣습니다.",
+      "nickHint": "다른 인물과 같아도 됩니다.",
+      "nationalityHint": "국가 코드 두 글자 (예: KR, VN)",
+      "noHistory": "이력 없음",
+      "columns": {
+        "person": "인물",
+        "id": "ID",
+        "nationality": "국적",
+        "status": "상태",
+        "team": "현재 팀"
+      },
+      "fields": {
+        "personId": "인물 ID",
+        "nickName": "활동명",
+        "realName": "실명",
+        "realNameEng": "영문 실명",
+        "birthDate": "생년월일",
+        "nationality": "국적",
+        "imageUrl": "사진 URL"
+      },
+      "pager": {
+        "prev": "이전",
+        "next": "다음",
+        "page": "{page} / {total}"
+      },
+      "delete": {
+        "title": "인물 삭제",
+        "description": "계약·사건·소환사 연결이 하나라도 있으면 삭제할 수 없습니다. 잘못 등록한 인물을 지울 때만 씁니다."
+      }
     },
     "contracts": {
       "title": "계약"
@@ -843,6 +882,48 @@
         "rejected": "해체하지 못했습니다",
         "done": "해체했습니다."
       }
+    },
+    "person": {
+      "back": "인물 검색",
+      "notFound": "인물을 찾을 수 없습니다.",
+      "noHistory": "이력 없음"
+    },
+    "summoners": {
+      "title": "소환사 계정 {count}",
+      "description": "공개를 끄면 공개 프로필과 전적 검색에 보이지 않습니다. 대표 계정은 하나만 둡니다.",
+      "listCaption": "연결된 소환사 계정",
+      "empty": "연결된 계정이 없습니다.",
+      "columns": {
+        "account": "계정",
+        "tier": "티어",
+        "main": "대표",
+        "visible": "공개",
+        "note": "메모"
+      },
+      "unknown": "소환사 정보 없음",
+      "main": "대표 계정",
+      "makeMain": "대표로 지정",
+      "visible": "공개",
+      "notePlaceholder": "메모 (예: 부계정)",
+      "unlink": "해제",
+      "unlinkConfirm": "연결을 해제할까요?",
+      "unlinked": "연결을 해제했습니다.",
+      "region": "지역",
+      "riotId": "Riot ID",
+      "riotIdPlaceholder": "게임 이름#태그",
+      "riotIdHint": "태그까지 입력해야 찾을 수 있습니다. 해외 계정은 지역을 바꿔 찾습니다.",
+      "riotIdInvalid": "게임 이름#태그 형식으로 입력해 주세요.",
+      "find": "찾기",
+      "notFoundTitle": "계정을 찾지 못했습니다",
+      "notFound": "지역과 태그를 확인해 주세요.",
+      "level": "레벨 {level}",
+      "alreadyLinked": "이미 이 인물에 연결된 계정입니다.",
+      "link": "연결",
+      "linked": "계정을 연결했습니다.",
+      "linkRejected": "연결하지 못했습니다",
+      "linkedTo": "연결된 인물: {name}",
+      "linkedToHidden": "어느 인물에 연결됐는지는 공개 연결만 확인할 수 있습니다.",
+      "mainHint": "지금 대표 계정은 대표에서 풀립니다."
     }
   },
   "domain": {
