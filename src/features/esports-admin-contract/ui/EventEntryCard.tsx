@@ -34,10 +34,12 @@ interface EventEntryCardProps {
   /** 해체 포함 전체(이름순으로 보여준다) */
   teams: readonly EsportsTeam[];
   contracts: readonly Contract[];
+  /** 계약 목록을 아직 받는 중(임대 복귀의 "임대 계약 없음"을 섣불리 보이지 않게) */
+  contractsLoading?: boolean;
 }
 
 /** 계약 사건 입력. date 는 효력 발생일이고 지난 날짜·미래 날짜 모두 받는다. 계약 규칙은 서버가 판단한다. */
-export default function EventEntryCard({ personId, teams, contracts }: EventEntryCardProps) {
+export default function EventEntryCard({ personId, teams, contracts, contractsLoading }: EventEntryCardProps) {
   const t = useTranslations("esportsAdmin.contracts.events");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");
@@ -156,7 +158,9 @@ export default function EventEntryCard({ personId, teams, contracts }: EventEntr
               label={t("fields.loanContract")}
               htmlFor="e-loan"
               required
-              hint={loans.length === 0 ? t("hints.noLoan") : t("hints.loanContract")}
+              hint={
+                contractsLoading ? tc("loading") : loans.length === 0 ? t("hints.noLoan") : t("hints.loanContract")
+              }
               error={errors.loanContractId?.message}
               className="sm:col-span-2"
             >

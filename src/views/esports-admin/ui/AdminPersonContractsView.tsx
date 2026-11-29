@@ -61,7 +61,12 @@ export default function AdminPersonContractsView({ personId }: { personId: strin
             tabs={<PersonTabs personId={personId} active="contracts" />}
           />
           <div className="flex flex-col gap-6">
-            <EventEntryCard personId={personId} teams={teams} contracts={contracts} />
+            <EventEntryCard
+              personId={personId}
+              teams={teams}
+              contracts={contracts}
+              contractsLoading={contractsQuery.isPending}
+            />
             <ContractsCard
               contracts={contracts}
               teamName={teamName}
