@@ -62,10 +62,15 @@ export default function AdminTeamView({ teamId }: { teamId: string }) {
   return (
     <div>
       {back}
+      {/* 상위 팀·리그 선택지가 폼보다 늦게 오면 select 가 첫 선택지("없음")를 보여 준다 → 셋 다 받은 뒤에 그린다. */}
       <LoadState query={detailQuery} empty={false} emptyText="">
-        {detail && (
-          <TeamBody key={teamId} detail={detail} teams={teams} leagues={leagues} />
-        )}
+        <LoadState query={teamsQuery} empty={false} emptyText="">
+          <LoadState query={leaguesQuery} empty={false} emptyText="">
+            {detail && (
+              <TeamBody key={teamId} detail={detail} teams={teams} leagues={leagues} />
+            )}
+          </LoadState>
+        </LoadState>
       </LoadState>
     </div>
   );

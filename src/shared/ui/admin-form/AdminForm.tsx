@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import { cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { AlertCircle, ChevronDown, Info, Lock } from "lucide-react";
 
 /**
@@ -41,7 +41,13 @@ export function Field({ label, htmlFor, required, hint, error, warning, classNam
           </span>
         )}
       </label>
-      {children}
+      {/* 안내·오류 문구와 필수 여부를 입력에 연결한다(화면 낭독기). 자식은 TextInput·SelectInput 하나다. */}
+      {isValidElement(children)
+        ? cloneElement(children as ReactElement<Record<string, unknown>>, {
+            "aria-describedby": describedBy,
+            "aria-required": required || undefined,
+          })
+        : children}
       {describedBy && (
         <p
           id={describedBy}

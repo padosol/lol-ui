@@ -11,7 +11,7 @@ import {
   useEsportsAdminMutation,
   type EsportsTeamName,
 } from "@/entities/esports";
-import { getApiErrorMessage } from "@/shared/api/error";
+import { getApiErrorMessage, getApiErrorStatus } from "@/shared/api/error";
 import {
   AdminCard,
   Button,
@@ -138,6 +138,7 @@ function PastNameForm({
 }) {
   const t = useTranslations("esportsAdmin.team.pastNames");
   const tf = useTranslations("esportsAdmin.teams.fields");
+  const tt = useTranslations("esportsAdmin.teams");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");
   const schema = useMemo(() => createPastNameSchema(tv), [tv]);
@@ -166,7 +167,12 @@ function PastNameForm({
       className="flex flex-col gap-3 pt-3"
     >
       {mutation.isError && (
-        <ErrorAlert title={tc("rejected.save")} message={getApiErrorMessage(mutation.error) ?? tc("requestFailed")} />
+        <ErrorAlert
+          title={tc("rejected.save")}
+          message={getApiErrorMessage(mutation.error) ?? tc("requestFailed")}
+          // 팀 코드 중복도 "이미 사용 중인 ID" 문구(409)로 온다.
+          detail={getApiErrorStatus(mutation.error) === 409 ? tt("codeDuplicateDetail") : undefined}
+        />
       )}
       <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
         <Field label={t("validFrom")} htmlFor={id("from")} required error={errors.validFrom?.message}>
