@@ -89,6 +89,29 @@ export function tierText(
   return `${tierName(p.tier)}${division}${lp}`;
 }
 
+export interface SummonerLinkStep {
+  puuid: string;
+  main: boolean;
+  visible: boolean;
+  note: string | null;
+}
+
+/**
+ * 연결·대표 지정에 보낼 PUT 순서. 서버가 이전 대표를 풀어 주는지 확인하지 못해 화면이 직접 푼다.
+ * 새 계정은 먼저 "대표 아님"으로 연결해, 다른 인물에 연결된 계정(409)이면 아무것도 바뀌기 전에 멈추게 한다.
+ */
+export function mainSwitchSteps(
+  links: readonly AdminSummonerLink[],
+  target: SummonerLinkStep,
+  isNew: boolean
+): SummonerLinkStep[] {
+  if (!target.main) return [target];
+  const unset = links
+    .filter((l) => l.main && l.puuid !== target.puuid)
+    .map((l) => ({ puuid: l.puuid, main: false, visible: l.visible, note: l.note }));
+  return [...(isNew ? [{ ...target, main: false }] : []), ...unset, target];
+}
+
 /** 대표 먼저, 그다음 공개, 그다음 puuid 순. */
 export function sortSummonerLinks(links: readonly AdminSummonerLink[]): AdminSummonerLink[] {
   return [...links].sort(

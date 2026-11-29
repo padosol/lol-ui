@@ -924,7 +924,8 @@
       "linkRejected": "연결하지 못했습니다",
       "linkedTo": "연결된 인물: {name}",
       "linkedToHidden": "어느 인물에 연결됐는지는 공개 연결만 확인할 수 있습니다.",
-      "mainHint": "지금 대표 계정은 대표에서 풀립니다."
+      "mainHint": "지금 대표 계정은 대표에서 풀립니다.",
+      "lookupFailed": "소환사 정보를 불러오지 못했습니다"
     }
   },
   "domain": {

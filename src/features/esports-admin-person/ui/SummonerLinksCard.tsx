@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useMutation, useQueries } from "@tanstack/react-query";
-import { Search, UserRound } from "lucide-react";
+import { useIsMutating, useMutation, useQueries } from "@tanstack/react-query";
+import { UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   linkSummoner,
@@ -31,18 +31,30 @@ import {
   TextInput,
 } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
-import { riotIdPath, sortSummonerLinks, tierText } from "../model/personForm";
+import {
+  mainSwitchSteps,
+  riotIdPath,
+  sortSummonerLinks,
+  tierText,
+  type SummonerLinkStep,
+} from "../model/personForm";
 
 export interface RegionOption {
   value: string;
   label: string;
 }
 
-interface LinkVars {
-  puuid: string;
-  main: boolean;
-  visible: boolean;
-  note: string | null;
+type LinkVars = SummonerLinkStep;
+
+const linksMutationKey = (personId: string) => ["esports", "admin", "summoner-links", personId] as const;
+
+/** 차례로 보낸다. 중간에 실패하면 멈추고, 무효화는 완료 시점(onSettled)이라 목록이 실제 상태로 다시 그려진다. */
+async function runSteps(personId: string, steps: SummonerLinkStep[]) {
+  let last: unknown;
+  for (const step of steps) {
+    last = await linkSummoner(personId, step.puuid, { main: step.main, visible: step.visible, note: step.note });
+  }
+  return last;
 }
 
 /**
@@ -57,19 +69,19 @@ export default function SummonerLinksCard({ personId, regions }: { personId: str
   const links = sortSummonerLinks(linksQuery.data ?? []);
   const summoners = useQueries({ queries: links.map((l) => summonerByPuuidQuery(l.puuid)) });
 
-  const save = useEsportsAdminMutation((v: LinkVars) =>
-    linkSummoner(personId, v.puuid, { main: v.main, visible: v.visible, note: v.note })
+  const key = linksMutationKey(personId);
+  const save = useEsportsAdminMutation(
+    (v: LinkVars) => linkSummoner(personId, v.puuid, { main: v.main, visible: v.visible, note: v.note }),
+    key
   );
-  const unlink = useEsportsAdminMutation((puuid: string) => unlinkSummoner(personId, puuid));
-  // 대표를 바꿀 때 서버가 이전 대표를 풀어 주는지 확인하지 못했다 → 이전 대표를 먼저 풀고 새 대표를 지정한다.
-  const setMain = useEsportsAdminMutation(async (target: AdminSummonerLink) => {
-    for (const other of links) {
-      if (other.main && other.puuid !== target.puuid) {
-        await linkSummoner(personId, other.puuid, { main: false, visible: other.visible, note: other.note });
-      }
-    }
-    return linkSummoner(personId, target.puuid, { main: true, visible: target.visible, note: target.note });
-  });
+  const unlink = useEsportsAdminMutation((puuid: string) => unlinkSummoner(personId, puuid), key);
+  const setMain = useEsportsAdminMutation(
+    (target: AdminSummonerLink) =>
+      runSteps(personId, mainSwitchSteps(links, { ...target, main: true }, false)),
+    key
+  );
+  // 검색 쪽 연결과 줄 동작이 겹치면 대표가 둘이 되거나 없어질 수 있다 → 하나라도 진행 중이면 모두 막는다.
+  const busy = useIsMutating({ mutationKey: key }) > 0;
   const rowError = [save, unlink, setMain].find((m) => m.isError)?.error;
 
   return (
@@ -117,7 +129,8 @@ export default function SummonerLinksCard({ personId, regions }: { personId: str
                   link={link}
                   summoner={summoners[i]?.data}
                   summonerPending={summoners[i]?.isPending ?? false}
-                  busy={save.isPending || unlink.isPending || setMain.isPending}
+                  summonerFailed={summoners[i]?.isError ?? false}
+                  busy={busy}
                   onSave={(v) => {
                     unlink.reset();
                     setMain.reset();
@@ -183,6 +196,7 @@ function LinkRow({
   link,
   summoner,
   summonerPending,
+  summonerFailed,
   busy,
   onSave,
   onMain,
@@ -191,6 +205,8 @@ function LinkRow({
   link: AdminSummonerLink;
   summoner: SummonerProfile | null | undefined;
   summonerPending: boolean;
+  /** 404 가 아닌 실패(404 는 data=null 로 온다) */
+  summonerFailed: boolean;
   busy: boolean;
   onSave: (v: LinkVars) => void;
   onMain: () => void;
@@ -214,7 +230,7 @@ function LinkRow({
             <RiotId profile={summoner} />
           ) : (
             <span className="min-w-0">
-              <span className="block text-on-surface-medium">{summonerPending ? tc("loading") : t("unknown")}</span>
+              <span className="block text-on-surface-medium">{summonerPending ? tc("loading") : summonerFailed ? t("lookupFailed") : t("unknown")}</span>
               <span className="block text-xs text-on-surface-medium">
                 puuid {link.puuid.slice(0, 4)}…{link.puuid.slice(-3)}
               </span>
@@ -311,16 +327,9 @@ function SummonerSearch({
   const lookup = useMutation({
     mutationFn: (v: { path: string; region: string }) => getSummonerProfile(v.path, v.region),
   });
-  const link = useEsportsAdminMutation(async (v: LinkVars) => {
-    if (v.main) {
-      for (const other of links) {
-        if (other.main) {
-          await linkSummoner(personId, other.puuid, { main: false, visible: other.visible, note: other.note });
-        }
-      }
-    }
-    return linkSummoner(personId, v.puuid, { main: v.main, visible: v.visible, note: v.note });
-  });
+  const key = linksMutationKey(personId);
+  const link = useEsportsAdminMutation((v: LinkVars) => runSteps(personId, mainSwitchSteps(links, v, true)), key);
+  const busy = useIsMutating({ mutationKey: key }) > 0;
   const found = lookup.data;
   const conflict = getApiErrorStatus(link.error) === 409 ? found?.puuid : undefined;
   const owner = useSummonerPerson(conflict);
@@ -354,20 +363,13 @@ function SummonerSearch({
           </SelectInput>
         </Field>
         <Field label={t("riotId")} htmlFor="s-riot-id" className="w-80 max-w-full">
-          <div className="relative">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute left-2.5 top-2.5 size-4 text-on-surface-medium"
-            />
-            <TextInput
-              id="s-riot-id"
-              value={riotId}
-              onChange={(e) => setRiotId(e.target.value)}
-              placeholder={t("riotIdPlaceholder")}
-              invalid={!!inputError}
-              className="pl-8"
-            />
-          </div>
+          <TextInput
+            id="s-riot-id"
+            value={riotId}
+            onChange={(e) => setRiotId(e.target.value)}
+            placeholder={t("riotIdPlaceholder")}
+            invalid={!!inputError}
+          />
         </Field>
         <Button type="submit" disabled={lookup.isPending}>
           {t("find")}
@@ -442,7 +444,7 @@ function SummonerSearch({
                 <Button
                   size="sm"
                   variant="primary"
-                  disabled={link.isPending}
+                  disabled={busy}
                   onClick={() =>
                     link.mutate(
                       { puuid: found.puuid, main, visible, note: note.trim() || null },
