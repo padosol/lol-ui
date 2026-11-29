@@ -46,7 +46,7 @@ export function Field({ label, htmlFor, required, hint, error, warning, classNam
         <p
           id={describedBy}
           role={error ? "alert" : undefined}
-          className={`mt-1 text-xs ${error ? "text-error" : warning ? "text-warning" : "text-on-surface-medium"}`}
+          className={`mt-1 break-keep text-xs ${error ? "text-error" : warning ? "text-warning" : "text-on-surface-medium"}`}
         >
           {error ?? warning ?? hint}
         </p>
@@ -222,6 +222,7 @@ export function InlineConfirm({
 }
 
 /** 표 공통 클래스. */
-export const TABLE = "w-full border-collapse text-sm tabular-nums";
+/** relative: 표 안의 sr-only(absolute) 글자가 가로 스크롤 상자 밖으로 빠져 문서 폭을 늘리지 않게 한다. */
+export const TABLE = "relative w-full border-collapse text-sm tabular-nums";
 export const TH = "whitespace-nowrap bg-surface-2 px-3 py-2 text-left text-xs font-medium text-on-surface-medium";
 export const TD = "border-t border-divider px-3 py-2.5 align-middle text-on-surface";
