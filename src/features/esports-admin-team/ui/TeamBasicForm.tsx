@@ -51,7 +51,7 @@ export default function TeamBasicForm({ team, teams, leagues }: TeamBasicFormPro
     <AdminCard id="team-basic-title" title={t("title")}>
       <form
         onSubmit={handleSubmit((v) =>
-          // disabled 인 select 는 값이 undefined 로 온다. 하위 팀이 있는 팀은 상위 팀이 늘 비어 있다.
+          // 하위 팀이 있는 팀은 상위 팀을 가질 수 없다(1단계만) — 막힌 칸의 값과 상관없이 비워서 보낸다.
           mutation.mutate(
             { ...v, parentTeamId: parentBlocked ? "" : (v.parentTeamId ?? "") },
             { onSuccess: () => toast.success(tc("saved")) }

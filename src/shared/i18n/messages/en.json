@@ -745,7 +745,8 @@
         "parentTeamId": "Parent team",
         "foundedAt": "Founded",
         "nameSince": "Name since"
-      }
+      },
+      "codeDuplicateDetail": "The team code is already used by another team."
     },
     "persons": {
       "title": "People",
@@ -1048,7 +1049,8 @@
       "linkRejected": "Could not link",
       "linkedTo": "Linked to: {name}",
       "linkedToHidden": "Only public links reveal which person the account belongs to.",
-      "mainHint": "The current main account will no longer be main."
+      "mainHint": "The current main account will no longer be main.",
+      "lookupFailed": "Could not load summoner data"
     }
   },
   "domain": {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { AdminSummonerLink, PersonProfile } from "@/entities/esports";
 import {
   createPersonSchema,
+  mainSwitchSteps,
   personFormDefaults,
   riotIdPath,
   sortSummonerLinks,
@@ -116,5 +117,37 @@ describe("sortSummonerLinks", () => {
   it("대표 먼저, 그다음 공개, 그다음 puuid 순", () => {
     const sorted = sortSummonerLinks([link("c", false, false), link("b"), link("a", true), link("d")]);
     expect(sorted.map((l) => l.puuid)).toEqual(["a", "b", "d", "c"]);
+  });
+});
+
+describe("mainSwitchSteps", () => {
+  const link = (puuid: string, main = false, visible = true, note: string | null = null): AdminSummonerLink => ({
+    puuid,
+    personId: "p",
+    main,
+    visible,
+    note,
+  });
+  const current = [link("a", true, true, "main"), link("b")];
+
+  it("새 계정을 대표로 연결: 먼저 대표 아님으로 연결(409 가 아무것도 바꾸기 전에 난다) → 기존 대표 해제 → 대표 지정", () => {
+    expect(mainSwitchSteps(current, { puuid: "n", main: true, visible: false, note: "x" }, true)).toEqual([
+      { puuid: "n", main: false, visible: false, note: "x" },
+      { puuid: "a", main: false, visible: true, note: "main" },
+      { puuid: "n", main: true, visible: false, note: "x" },
+    ]);
+  });
+
+  it("새 계정을 대표 아님으로 연결하면 한 번", () => {
+    expect(mainSwitchSteps(current, { puuid: "n", main: false, visible: true, note: null }, true)).toEqual([
+      { puuid: "n", main: false, visible: true, note: null },
+    ]);
+  });
+
+  it("연결된 계정을 대표로: 기존 대표 해제 → 대표 지정", () => {
+    expect(mainSwitchSteps(current, { puuid: "b", main: true, visible: true, note: null }, false)).toEqual([
+      { puuid: "a", main: false, visible: true, note: "main" },
+      { puuid: "b", main: true, visible: true, note: null },
+    ]);
   });
 });

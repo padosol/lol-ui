@@ -11,7 +11,7 @@ import {
   useEsportsAdminMutation,
   type EsportsTeam,
 } from "@/entities/esports";
-import { getApiErrorMessage } from "@/shared/api/error";
+import { getApiErrorMessage, getApiErrorStatus } from "@/shared/api/error";
 import { AdminCard, Button, ErrorAlert, Field, TextInput } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
 import {
@@ -76,6 +76,7 @@ export default function TeamNameCard({ team }: { team: EsportsTeam }) {
 function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNameMode; onDone: () => void }) {
   const t = useTranslations("esportsAdmin.team.currentName");
   const tf = useTranslations("esportsAdmin.teams.fields");
+  const tt = useTranslations("esportsAdmin.teams");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");
   const schema = useMemo(() => createTeamNameSchema(tv, mode), [tv, mode]);
@@ -115,7 +116,12 @@ function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNam
         </p>
       </div>
       {mutation.isError && (
-        <ErrorAlert title={tc("rejected.save")} message={getApiErrorMessage(mutation.error) ?? tc("requestFailed")} />
+        <ErrorAlert
+          title={tc("rejected.save")}
+          message={getApiErrorMessage(mutation.error) ?? tc("requestFailed")}
+          // 팀 코드 중복도 "이미 사용 중인 ID" 문구(409)로 온다.
+          detail={getApiErrorStatus(mutation.error) === 409 ? tt("codeDuplicateDetail") : undefined}
+        />
       )}
       <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
         {mode === "rename" && (
