@@ -182,7 +182,7 @@ export default function AdminLeaguesView() {
 
       {(panel.kind === "create" || selected) && (
         <LeagueForm
-          key={panel.kind === "create" ? "new" : selected?.leagueId}
+          key={panel.kind === "create" ? "new" : JSON.stringify(selected)}
           league={panel.kind === "create" ? undefined : selected}
           onDone={(leagueId) => {
             setPickedId(leagueId);

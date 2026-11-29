@@ -745,7 +745,8 @@
         "parentTeamId": "Parent team",
         "foundedAt": "Founded",
         "nameSince": "Name since"
-      }
+      },
+      "codeDuplicateDetail": "The team code is already used by another team."
     },
     "persons": {
       "title": "People"

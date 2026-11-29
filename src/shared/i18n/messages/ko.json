@@ -745,7 +745,8 @@
         "parentTeamId": "상위 팀",
         "foundedAt": "창단일",
         "nameSince": "이름 시작일"
-      }
+      },
+      "codeDuplicateDetail": "팀 코드가 다른 팀과 겹칩니다."
     },
     "persons": {
       "title": "인물"
