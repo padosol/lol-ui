@@ -1,13 +1,15 @@
 "use client";
 
 import { useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import {
   createLeague,
+  EsportsImageInput,
   updateLeague,
   useEsportsAdminMutation,
+  useEsportsImageUploading,
   type EsportsLeague,
 } from "@/entities/esports";
 import { getApiErrorMessage } from "@/shared/api/error";
@@ -45,10 +47,12 @@ export default function LeagueForm({ league, onDone, onCancel }: LeagueFormProps
   const schema = useMemo(() => createLeagueSchema(tv, mode), [tv, mode]);
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm<LeagueFormValues>({ resolver: zodResolver(schema), defaultValues: leagueFormDefaults(league) });
+  const uploading = useEsportsImageUploading();
 
   const mutation = useEsportsAdminMutation((v: LeagueFormValues) =>
     league ? updateLeague(league.leagueId, toUpdateLeagueRequest(v)) : createLeague(toCreateLeagueRequest(v))
@@ -90,17 +94,24 @@ export default function LeagueForm({ league, onDone, onCancel }: LeagueFormProps
             <TextInput id="league-region" {...register("region")} />
           </Field>
         </div>
-        <Field label={t("fields.imageUrl")} htmlFor="league-logo">
-          <TextInput id="league-logo" type="url" placeholder="https://" {...register("imageUrl")} />
-        </Field>
-        <Field label={t("fields.darkImageUrl")} htmlFor="league-logo-dark">
-          <TextInput
-            id="league-logo-dark"
-            type="url"
-            placeholder={t("darkLogoPlaceholder")}
-            {...register("darkImageUrl")}
-          />
-        </Field>
+        <Controller
+          control={control}
+          name="imageUrl"
+          render={({ field }) => (
+            <Field label={t("fields.imageUrl")} htmlFor="league-logo">
+              <EsportsImageInput id="league-logo" value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
+        <Controller
+          control={control}
+          name="darkImageUrl"
+          render={({ field }) => (
+            <Field label={t("fields.darkImageUrl")} htmlFor="league-logo-dark" hint={t("darkLogoPlaceholder")}>
+              <EsportsImageInput id="league-logo-dark" dark value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
         <Field
           label={t("fields.sortOrder")}
           htmlFor="league-order"
@@ -124,7 +135,7 @@ export default function LeagueForm({ league, onDone, onCancel }: LeagueFormProps
           >
             {tc("cancel")}
           </Button>
-          <Button type="submit" variant="primary" disabled={mutation.isPending}>
+          <Button type="submit" variant="primary" disabled={mutation.isPending || uploading}>
             {league ? tc("save") : tc("register")}
           </Button>
         </div>

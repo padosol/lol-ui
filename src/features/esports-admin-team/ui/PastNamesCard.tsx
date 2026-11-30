@@ -1,14 +1,16 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import {
   deleteTeamNameHistory,
   dotDate,
+  EsportsImageInput,
   updateTeamNameHistory,
   useEsportsAdminMutation,
+  useEsportsImageUploading,
   type EsportsTeamName,
 } from "@/entities/esports";
 import { getApiErrorMessage, getApiErrorStatus } from "@/shared/api/error";
@@ -144,9 +146,11 @@ function PastNameForm({
   const schema = useMemo(() => createPastNameSchema(tv), [tv]);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<PastNameFormValues>({ resolver: zodResolver(schema), defaultValues: pastNameDefaults(history) });
+  const uploading = useEsportsImageUploading();
   const mutation = useEsportsAdminMutation((v: PastNameFormValues) =>
     updateTeamNameHistory(teamId, history.historyId, toNameHistoryRequest(v))
   );
@@ -190,12 +194,24 @@ function PastNameForm({
         <Field label={tf("nameEng")} htmlFor={id("eng")}>
           <TextInput id={id("eng")} {...register("nameEng")} />
         </Field>
-        <Field label={tf("imageUrl")} htmlFor={id("logo")}>
-          <TextInput id={id("logo")} type="url" placeholder="https://" {...register("imageUrl")} />
-        </Field>
-        <Field label={tf("darkImageUrl")} htmlFor={id("logo-dark")}>
-          <TextInput id={id("logo-dark")} type="url" placeholder="https://" {...register("darkImageUrl")} />
-        </Field>
+        <Controller
+          control={control}
+          name="imageUrl"
+          render={({ field }) => (
+            <Field label={tf("imageUrl")} htmlFor={id("logo")}>
+              <EsportsImageInput id={id("logo")} value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
+        <Controller
+          control={control}
+          name="darkImageUrl"
+          render={({ field }) => (
+            <Field label={tf("darkImageUrl")} htmlFor={id("logo-dark")}>
+              <EsportsImageInput id={id("logo-dark")} dark value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
         <Field label={t("note")} htmlFor={id("note")} hint={t("noteHint")}>
           <TextInput id={id("note")} placeholder={tc("optionalPlaceholder")} {...register("note")} />
         </Field>
@@ -204,7 +220,7 @@ function PastNameForm({
         <Button size="sm" onClick={onDone}>
           {tc("cancel")}
         </Button>
-        <Button size="sm" type="submit" variant="primary" disabled={mutation.isPending}>
+        <Button size="sm" type="submit" variant="primary" disabled={mutation.isPending || uploading}>
           {tc("save")}
         </Button>
       </div>

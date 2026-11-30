@@ -1,10 +1,17 @@
 "use client";
 
 import { useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { createPerson, updatePerson, useEsportsAdminMutation, type PersonProfile } from "@/entities/esports";
+import {
+  createPerson,
+  EsportsImageInput,
+  updatePerson,
+  useEsportsAdminMutation,
+  useEsportsImageUploading,
+  type PersonProfile,
+} from "@/entities/esports";
 import { getApiErrorMessage } from "@/shared/api/error";
 import { AdminCard, Button, ErrorAlert, Field, ReadonlyField, TextInput } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
@@ -32,9 +39,11 @@ export default function PersonForm({ profile, onDone, onCancel }: PersonFormProp
   const schema = useMemo(() => createPersonSchema(tv, mode), [tv, mode]);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<PersonFormValues>({ resolver: zodResolver(schema), defaultValues: personFormDefaults(profile) });
+  const uploading = useEsportsImageUploading();
   const mutation = useEsportsAdminMutation((v: PersonFormValues) =>
     profile ? updatePerson(profile.personId, toUpdatePersonRequest(v)) : createPerson(toCreatePersonRequest(v))
   );
@@ -107,13 +116,19 @@ export default function PersonForm({ profile, onDone, onCancel }: PersonFormProp
               {...register("nationality")}
             />
           </Field>
-          <Field label={t("fields.imageUrl")} htmlFor="p-image" className="col-span-2">
-            <TextInput id="p-image" type="url" placeholder="https://" {...register("imageUrl")} />
-          </Field>
+          <Controller
+            control={control}
+            name="imageUrl"
+            render={({ field }) => (
+              <Field label={t("fields.imageUrl")} htmlFor="p-image" className="col-span-2">
+                <EsportsImageInput id="p-image" shape="photo" value={field.value} onChange={field.onChange} />
+              </Field>
+            )}
+          />
         </div>
         <div className="flex justify-end gap-2">
           {onCancel && <Button onClick={onCancel}>{tc("cancel")}</Button>}
-          <Button type="submit" variant="primary" disabled={mutation.isPending}>
+          <Button type="submit" variant="primary" disabled={mutation.isPending || uploading}>
             {profile ? tc("save") : tc("register")}
           </Button>
         </div>

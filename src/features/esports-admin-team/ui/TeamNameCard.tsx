@@ -1,14 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo, useState, type ReactNode } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import {
   correctTeamCurrentName,
   dotDate,
+  EsportsImageInput,
   renameTeam,
   useEsportsAdminMutation,
+  useEsportsImageUploading,
   type EsportsTeam,
 } from "@/entities/esports";
 import { getApiErrorMessage, getApiErrorStatus } from "@/shared/api/error";
@@ -30,12 +32,12 @@ export default function TeamNameCard({ team }: { team: EsportsTeam }) {
   const tf = useTranslations("esportsAdmin.teams.fields");
   const [mode, setMode] = useState<TeamNameMode | null>(null);
 
-  const rows: [string, string][] = [
+  const rows: [string, ReactNode][] = [
     [tf("name"), team.name],
     [tf("nameEng"), team.nameEng ?? "—"],
     [tf("teamCode"), team.teamCode],
-    [tf("imageUrl"), team.imageUrl ?? "—"],
-    [tf("darkImageUrl"), team.darkImageUrl ?? "—"],
+    [tf("imageUrl"), <LogoPreview key="logo" url={team.imageUrl} />],
+    [tf("darkImageUrl"), <LogoPreview key="logo-dark" url={team.darkImageUrl} dark />],
     [t("nameSince"), dotDate(team.nameSince) ?? "—"],
   ];
 
@@ -73,6 +75,20 @@ export default function TeamNameCard({ team }: { team: EsportsTeam }) {
   );
 }
 
+function LogoPreview({ url, dark }: { url: string | null; dark?: boolean }) {
+  if (!url) return "—";
+  return (
+    <span
+      className={`inline-flex size-10 items-center justify-center rounded-md border border-divider p-1 ${
+        dark ? "bg-neutral-900" : "bg-surface-2"
+      }`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- 관리자 미리보기 */}
+      <img src={url} alt="" className="size-full object-contain" />
+    </span>
+  );
+}
+
 function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNameMode; onDone: () => void }) {
   const t = useTranslations("esportsAdmin.team.currentName");
   const tf = useTranslations("esportsAdmin.teams.fields");
@@ -82,9 +98,11 @@ function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNam
   const schema = useMemo(() => createTeamNameSchema(tv, mode), [tv, mode]);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<TeamNameFormValues>({ resolver: zodResolver(schema), defaultValues: teamNameDefaults(team) });
+  const uploading = useEsportsImageUploading();
   const mutation = useEsportsAdminMutation((v: TeamNameFormValues) =>
     mode === "rename"
       ? renameTeam(team.teamId, toRenameRequest(v))
@@ -144,12 +162,24 @@ function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNam
         <Field label={tf("nameEng")} htmlFor="rn-name-eng">
           <TextInput id="rn-name-eng" {...register("nameEng")} />
         </Field>
-        <Field label={tf("imageUrl")} htmlFor="rn-logo">
-          <TextInput id="rn-logo" type="url" placeholder="https://" {...register("imageUrl")} />
-        </Field>
-        <Field label={tf("darkImageUrl")} htmlFor="rn-logo-dark">
-          <TextInput id="rn-logo-dark" type="url" placeholder="https://" {...register("darkImageUrl")} />
-        </Field>
+        <Controller
+          control={control}
+          name="imageUrl"
+          render={({ field }) => (
+            <Field label={tf("imageUrl")} htmlFor="rn-logo">
+              <EsportsImageInput id="rn-logo" value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
+        <Controller
+          control={control}
+          name="darkImageUrl"
+          render={({ field }) => (
+            <Field label={tf("darkImageUrl")} htmlFor="rn-logo-dark">
+              <EsportsImageInput id="rn-logo-dark" dark value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
         {mode === "correct" && (
           <Field label={t("nameSince")} htmlFor="rn-since">
             <TextInput id="rn-since" type="date" {...register("nameSince")} />
@@ -178,7 +208,7 @@ function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNam
       </div>
       <div className="flex justify-end gap-2">
         <Button onClick={onDone}>{tc("cancel")}</Button>
-        <Button type="submit" variant="primary" disabled={mutation.isPending}>
+        <Button type="submit" variant="primary" disabled={mutation.isPending || uploading}>
           {mode === "rename" ? t("rename") : tc("save")}
         </Button>
       </div>

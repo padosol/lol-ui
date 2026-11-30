@@ -27,6 +27,7 @@ export {
   updateTeamNameHistory,
   deleteTeamNameHistory,
   disbandTeam,
+  uploadEsportsImage,
   searchAdminPersons,
   createPerson,
   updatePerson,
@@ -95,10 +96,15 @@ export {
   parseIntOrNull,
   isOnOrAfter,
   dotDate,
+  ESPORTS_IMAGE_TYPES,
+  ESPORTS_IMAGE_MAX_BYTES,
+  checkEsportsImageFile,
+  type EsportsImageProblem,
   type AdminValidationKey,
   type AdminValidationT,
 } from "./lib/admin";
 export { useEsportsAdminMutation } from "./model/useEsportsAdminMutation";
+export { EsportsImageInput, useEsportsImageUploading } from "./ui/EsportsImageInput";
 
 // 타입·코드값
 export {

@@ -129,6 +129,21 @@ export function disbandTeam(teamId: string, body: DisbandTeamRequest): Promise<A
 // --- 인물·소환사 연결 ----------------------------------------------------------
 
 /**
+ * 로고·인물 사진 업로드(multipart `file`). 전용 버킷에 올라가고 static.metapick.me/esports/... 공개 URL 을 돌려준다.
+ * 돌려받은 URL 을 등록·수정 요청의 imageUrl·darkImageUrl 에 넣는다. 형식·용량이 맞지 않으면 400.
+ */
+export async function uploadEsportsImage(file: File): Promise<string> {
+  const form = new FormData();
+  form.append("file", file);
+  // 클라이언트 기본 Content-Type(application/json)이 남으면 axios 가 FormData 를 JSON 으로 바꾼다.
+  // multipart/form-data 로 덮으면 브라우저가 boundary 를 붙여 보낸다.
+  const response = await apiClient.post<ApiResponse<{ url: string }>>(`${BASE}/images`, form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response.data.data.url;
+}
+
+/**
  * 관리 목록(활동명 순). 공개 검색과 달리 검색어가 없어도 계약·사건 이력이 없는 인물까지 준다 —
  * 그런 인물은 status·teamCode 가 null 이다.
  */

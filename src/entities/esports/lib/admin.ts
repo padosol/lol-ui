@@ -51,3 +51,17 @@ export function isOnOrAfter(start: string, end: string): boolean {
 export function dotDate(date: LocalDate | null): string | null {
   return date ? date.replaceAll("-", ".") : null;
 }
+
+/** 로고·인물 사진으로 받는 형식. 서버도 매직바이트로 같은 셋만 받는다(SVG·GIF 제외). */
+export const ESPORTS_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+
+/** 서버 한도(2MB)와 같다. 넘는 파일은 올리기 전에 막는다. */
+export const ESPORTS_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
+
+export type EsportsImageProblem = "type" | "size";
+
+export function checkEsportsImageFile(file: { type: string; size: number }): EsportsImageProblem | null {
+  if (!(ESPORTS_IMAGE_TYPES as readonly string[]).includes(file.type)) return "type";
+  if (file.size > ESPORTS_IMAGE_MAX_BYTES) return "size";
+  return null;
+}

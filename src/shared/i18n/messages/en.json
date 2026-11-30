@@ -670,6 +670,19 @@
         "delete": "Could not delete"
       }
     },
+    "image": {
+      "choose": "Choose image",
+      "change": "Change image",
+      "remove": "Remove",
+      "uploading": "Uploading…",
+      "hint": "PNG, JPEG or WebP, up to 2MB",
+      "previewAlt": "Preview",
+      "failed": "Couldn't upload the image.",
+      "errors": {
+        "type": "Only PNG, JPEG or WebP files can be uploaded.",
+        "size": "Files must be 2MB or smaller."
+      }
+    },
     "leagues": {
       "title": "Leagues & seasons",
       "description": "The public e-sports menu shows only active, non-international leagues.",
@@ -695,8 +708,8 @@
         "name": "Name",
         "nameAcronym": "Acronym",
         "region": "Region",
-        "imageUrl": "Logo URL",
-        "darkImageUrl": "Dark mode logo URL",
+        "imageUrl": "Logo",
+        "darkImageUrl": "Dark mode logo",
         "sortOrder": "Sort order",
         "international": "International",
         "active": "Active"
@@ -739,8 +752,8 @@
         "teamCode": "Team code",
         "name": "Name",
         "nameEng": "English name",
-        "imageUrl": "Logo URL",
-        "darkImageUrl": "Dark mode logo URL",
+        "imageUrl": "Logo",
+        "darkImageUrl": "Dark mode logo",
         "homeLeagueId": "League",
         "parentTeamId": "Parent team",
         "foundedAt": "Founded",
@@ -777,7 +790,7 @@
         "realNameEng": "Real name (English)",
         "birthDate": "Birth date",
         "nationality": "Nationality",
-        "imageUrl": "Photo URL"
+        "imageUrl": "Photo"
       },
       "pager": {
         "prev": "Previous",
