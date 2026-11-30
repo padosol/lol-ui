@@ -27,6 +27,7 @@ export {
   updateTeamNameHistory,
   deleteTeamNameHistory,
   disbandTeam,
+  searchAdminPersons,
   createPerson,
   updatePerson,
   deletePerson,
@@ -67,6 +68,7 @@ export {
   useSummonerPerson,
 } from "./model/useEsportsQueries";
 export {
+  useAdminPersonSearch,
   usePersonSummonerLinks,
   usePersonContracts,
   useRosterIssues,

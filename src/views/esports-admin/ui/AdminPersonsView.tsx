@@ -3,16 +3,16 @@
 import { useState, type FormEvent } from "react";
 import { Plus, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { adminEsportsHref, usePersonSearch } from "@/entities/esports";
+import { adminEsportsHref, useAdminPersonSearch } from "@/entities/esports";
 import { PersonForm } from "@/features/esports-admin-person";
 import { Link, useRouter } from "@/shared/i18n/navigation";
-import { AdminCard, Button, Notice, TABLE, TD, TH, TextInput } from "@/shared/ui/admin-form";
+import { AdminCard, Button, TABLE, TD, TH, TextInput } from "@/shared/ui/admin-form";
 import { Badge, Dash, LoadState } from "./AdminBits";
 import { PersonAvatar, STATUS_TONE, countryName } from "./PersonAdminHeader";
 
 /**
- * 인물 검색·등록. 검색은 공개 GET /esports/persons?q= 를 쓴다 —
- * q 가 비면 계약·사건 이력이 있는 인물만 나오므로 막 등록한 인물은 검색어로 찾는다.
+ * 인물 검색·등록. 관리자 목록 API(GET /admin/esports/persons)를 써서
+ * 검색어가 없어도 계약·사건 이력이 없는 인물(막 등록한 인물 등)까지 보여 준다.
  */
 export default function AdminPersonsView() {
   const t = useTranslations("esportsAdmin.persons");
@@ -23,7 +23,7 @@ export default function AdminPersonsView() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(0);
   const [creating, setCreating] = useState(false);
-  const query = usePersonSearch({ q: q || undefined, page });
+  const query = useAdminPersonSearch({ q: q || undefined, page });
   const data = query.data;
   const rows = data?.content ?? [];
 
@@ -61,9 +61,6 @@ export default function AdminPersonsView() {
             <Plus aria-hidden="true" className="size-4" />
             {t("add")}
           </Button>
-        </div>
-        <div className="mb-4">
-          <Notice>{t("searchNotice")}</Notice>
         </div>
         <AdminCard
           id="persons-title"

@@ -12,7 +12,7 @@ import {
   searchPersons,
   SUMMONER_PERSON_TIMEOUT_MS,
 } from "./esportsApi";
-import { recordLoanRecall, deleteContract } from "./esportsAdminApi";
+import { recordLoanRecall, deleteContract, searchAdminPersons } from "./esportsAdminApi";
 
 let seen: InternalAxiosRequestConfig[] = [];
 let reply: { status: number; data?: unknown } = { status: 200 };
@@ -105,6 +105,17 @@ describe("관리자 API", () => {
     expect(post).toHaveBeenCalledWith("/v1/admin/esports/persons/zeus/loans/42/recall", {
       date: "2026-12-01",
     });
+  });
+
+  it("인물 목록은 이력 없는 인물까지 주는 관리자 경로로 검색어·페이지를 보낸다", async () => {
+    const page = { content: [], page: 1, size: 20, totalElements: 0, totalPages: 0, isFirst: false, isLast: true };
+    const get = vi
+      .spyOn(apiClient, "get")
+      .mockResolvedValue({ data: { result: "SUCCESS", data: page, errorMessage: null } });
+
+    await expect(searchAdminPersons({ q: "fa", page: 1 })).resolves.toEqual(page);
+
+    expect(get).toHaveBeenCalledWith("/v1/admin/esports/persons", { params: { q: "fa", page: 1 } });
   });
 
   it("DELETE 는 바디 없는 204 라 응답을 읽지 않는다", async () => {
