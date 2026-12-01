@@ -672,7 +672,7 @@
     },
     "leagues": {
       "title": "리그·시즌",
-      "description": "공개 e-sports 메뉴에는 활성이면서 국제 대회가 아닌 리그만 나옵니다.",
+      "description": "공개 e스포츠 메뉴에는 활성이면서 국제 대회가 아닌 리그만 나옵니다.",
       "add": "리그 추가",
       "newTitle": "새 리그",
       "editTitle": "리그 수정",
@@ -995,7 +995,7 @@
       },
       "disband": {
         "title": "해체",
-        "description": "해체한 팀은 목록에 '해체'로 남고 공개 e-sports 메뉴에서 빠집니다. 되돌리는 화면은 없습니다.",
+        "description": "해체한 팀은 목록에 '해체'로 남고 공개 e스포츠 메뉴에서 빠집니다. 되돌리는 화면은 없습니다.",
         "disbandedOn": "{date}에 해체한 팀입니다.",
         "date": "해체일",
         "submit": "해체",
