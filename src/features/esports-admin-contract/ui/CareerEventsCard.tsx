@@ -12,6 +12,7 @@ import {
 import { getApiErrorMessage } from "@/shared/api/error";
 import { AdminCard, Button, ErrorAlert, InlineConfirm, TABLE, TD, TH } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
+import { newestCareerEventsFirst } from "../model/eventForm";
 
 const TONE: Record<CareerEventType, string> = {
   HIATUS: "bg-warning/15 text-warning",
@@ -28,7 +29,7 @@ export default function CareerEventsCard({ events, loading }: { events: readonly
   const tHiatus = useTranslations("domain.esports.hiatusReason");
   const [confirming, setConfirming] = useState<number | null>(null);
   const remove = useEsportsAdminMutation((eventId: number) => deleteCareerEvent(eventId));
-  const sorted = [...events].sort((a, b) => b.eventDate.localeCompare(a.eventDate));
+  const sorted = newestCareerEventsFirst(events);
   const dash = <span className="text-on-surface-medium">—</span>;
 
   return (

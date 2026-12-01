@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Contract, RosterIssue } from "@/entities/esports";
+import type { CareerEvent, Contract, RosterIssue } from "@/entities/esports";
 import {
   EVENT_FIELDS,
   EVENT_GROUPS,
@@ -11,6 +11,7 @@ import {
   eventFormDefaults,
   groupRosterIssues,
   issueTarget,
+  newestCareerEventsFirst,
   newestContractsFirst,
   toCorrectContractRequest,
   type EventFormValues,
@@ -166,6 +167,24 @@ describe("newestContractsFirst", () => {
     ];
     expect(newestContractsFirst(list).map((c) => c.contractId)).toEqual([4, 2, 3, 1]);
     expect(list.map((c) => c.contractId)).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe("newestCareerEventsFirst", () => {
+  const event = (eventId: number, eventDate: string): CareerEvent => ({
+    eventId,
+    eventType: "RETIRE",
+    eventDate,
+    teamId: null,
+    reason: null,
+    note: null,
+    sourceUrl: null,
+  });
+
+  it("날짜가 늦은 사건이 위, 같은 날이면 나중에 만든 사건이 위", () => {
+    const list = [event(1, "2023-01-01"), event(2, "2025-06-01"), event(3, "2024-03-01"), event(4, "2025-06-01")];
+    expect(newestCareerEventsFirst(list).map((e) => e.eventId)).toEqual([4, 2, 3, 1]);
+    expect(list.map((e) => e.eventId)).toEqual([1, 2, 3, 4]);
   });
 });
 
