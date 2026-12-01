@@ -26,7 +26,7 @@
     "privacy": "개인정보처리방침",
     "contact": "문의하기",
     "admin": "관리자",
-    "esports": "e-sports"
+    "esports": "e스포츠"
   },
   "localeSwitcher": {
     "label": "언어 선택",
@@ -611,7 +611,7 @@
       "photo": "{name} 사진"
     },
     "list": {
-      "eyebrow": "e-sports",
+      "eyebrow": "e스포츠",
       "title": "{league} 팀",
       "summary": "{teams}개 팀 · 선수 {players}명 · 감독·코치 {staff}명",
       "leagues": "리그",
@@ -877,7 +877,7 @@
   },
   "meta": {
     "esportsTeams": {
-      "title": "e-sports 팀 로스터 | METAPICK.ME",
+      "title": "e스포츠 팀 로스터 | METAPICK.ME",
       "description": "LCK·LCK CL 팀의 감독·코치진과 주전 선수를 확인하세요."
     },
     "esportsTeam": {
