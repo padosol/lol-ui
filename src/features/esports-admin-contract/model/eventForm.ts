@@ -8,6 +8,7 @@ import {
   blankToNull,
   isOnOrAfter,
   type AdminValidationT,
+  type CareerEvent,
   type Contract,
   type ContractEventRequest,
   type CorrectContractRequest,
@@ -194,6 +195,11 @@ export function activeLoanContracts(contracts: readonly Contract[]): Contract[] 
 /** 계약 원본 목록 순서: 최신 계약이 위(시작일 내림차순, 같은 날이면 나중에 만든 계약). */
 export function newestContractsFirst(contracts: readonly Contract[]): Contract[] {
   return [...contracts].sort((a, b) => b.startDate.localeCompare(a.startDate) || b.contractId - a.contractId);
+}
+
+/** 커리어 사건 목록 순서: 최신 사건이 위(날짜 내림차순, 같은 날이면 나중에 만든 사건). */
+export function newestCareerEventsFirst(events: readonly CareerEvent[]): CareerEvent[] {
+  return [...events].sort((a, b) => b.eventDate.localeCompare(a.eventDate) || b.eventId - a.eventId);
 }
 
 // --- 계약 정정 -----------------------------------------------------------------
