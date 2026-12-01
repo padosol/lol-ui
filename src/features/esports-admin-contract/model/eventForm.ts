@@ -191,6 +191,11 @@ export function activeLoanContracts(contracts: readonly Contract[]): Contract[] 
   return contracts.filter((c) => c.contractType === "LOAN" && c.status === "ACTIVE");
 }
 
+/** 계약 원본 목록 순서: 최신 계약이 위(시작일 내림차순, 같은 날이면 나중에 만든 계약). */
+export function newestContractsFirst(contracts: readonly Contract[]): Contract[] {
+  return [...contracts].sort((a, b) => b.startDate.localeCompare(a.startDate) || b.contractId - a.contractId);
+}
+
 // --- 계약 정정 -----------------------------------------------------------------
 
 /** 정정에서 넣을 수 있는 종료 사유(EXPIRED 는 서버가 계산한다). */

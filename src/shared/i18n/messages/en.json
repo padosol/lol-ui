@@ -867,7 +867,7 @@
       },
       "list": {
         "title": "Contracts",
-        "description": "By start date. Correct only when an event was entered wrong.",
+        "description": "Newest first. Correct only when an event was entered wrong.",
         "issuesLink": "View validation",
         "empty": "No contracts.",
         "columns": {
