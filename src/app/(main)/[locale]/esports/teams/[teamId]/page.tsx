@@ -5,11 +5,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   esportsTeamHref,
   getEsportsLeagues,
-  getLeagueSeasons,
   getTeamDetail,
   getTeamMembers,
   getTeamRoster,
-  latestSeasonYear,
 } from "@/entities/esports";
 import { getApiErrorStatus } from "@/shared/api/error";
 import { serverApiClient } from "@/shared/api/server-client";
@@ -48,13 +46,11 @@ export default async function EsportsTeamPage({ params }: PageProps) {
     throw error;
   });
 
-  const homeLeagueId = detail.team.homeLeagueId;
-  const [roster, members, leagues, seasons] = await Promise.all([
+  const [roster, members, leagues] = await Promise.all([
     getTeamRoster(teamId, serverApiClient),
-    // 아래 셋은 보조 정보라 실패해도 화면을 그린다(합류일·리그 이름·시즌 연도가 빠질 뿐).
+    // 아래 둘은 보조 정보라 실패해도 화면을 그린다(합류일·리그 이름이 빠질 뿐).
     getTeamMembers(teamId, serverApiClient).catch(() => []),
     getEsportsLeagues(serverApiClient).catch(() => []),
-    homeLeagueId ? getLeagueSeasons(homeLeagueId, serverApiClient).catch(() => []) : Promise.resolve([]),
   ]);
 
   return (
@@ -63,7 +59,6 @@ export default async function EsportsTeamPage({ params }: PageProps) {
       roster={roster}
       members={members}
       leagues={leagues}
-      seasonYear={latestSeasonYear(seasons)}
     />
   );
 }

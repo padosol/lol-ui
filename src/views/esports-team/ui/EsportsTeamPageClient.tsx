@@ -22,7 +22,6 @@ interface EsportsTeamPageClientProps {
   /** 합류일 계산용. 못 받았으면 빈 배열(합류일은 지금 계약 시작일로 대신한다). */
   members: TeamMember[];
   leagues: EsportsLeague[];
-  seasonYear: number | null;
 }
 
 /** 팀 상세 — 주전 다섯 명을 크게 세우고, 감독·코치와 후보는 벤치 한 줄로 둔다(시안 2-F). */
@@ -31,7 +30,6 @@ export default function EsportsTeamPageClient({
   roster,
   members,
   leagues,
-  seasonYear,
 }: EsportsTeamPageClientProps) {
   const t = useTranslations("esports.team");
   const { team, organizationTeams } = detail;
@@ -56,8 +54,6 @@ export default function EsportsTeamPageClient({
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
         <TeamHero
           team={team}
-          leagueLabel={labelOf(team.homeLeagueId)}
-          seasonYear={seasonYear}
           organizationTeams={orgLinks}
           disbanded={disbanded}
         />
