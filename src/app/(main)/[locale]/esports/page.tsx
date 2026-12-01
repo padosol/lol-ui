@@ -3,9 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getEsportsLeagues,
   getEsportsTeams,
-  getLeagueSeasons,
   getTeamRoster,
-  latestSeasonYear,
   pickLeague,
   publicLeagues,
   type TeamRoster,
@@ -38,13 +36,7 @@ export default async function EsportsPage({ params, searchParams }: PageProps) {
   const leagues = publicLeagues(await getEsportsLeagues(serverApiClient));
   const league = pickLeague(leagues, typeof requested === "string" ? requested : undefined);
 
-  const [teams, seasons] = league
-    ? await Promise.all([
-        getEsportsTeams({ leagueId: league.leagueId }, serverApiClient),
-        // 시즌은 머리글의 "2026 시즌" 에만 쓴다 — 실패해도 화면은 그린다.
-        getLeagueSeasons(league.leagueId, serverApiClient).catch(() => []),
-      ])
-    : [[], []];
+  const teams = league ? await getEsportsTeams({ leagueId: league.leagueId }, serverApiClient) : [];
 
   // 팀 하나의 로스터가 실패해도 나머지 카드는 그린다.
   const results = await Promise.allSettled(teams.map((team) => getTeamRoster(team.teamId, serverApiClient)));
@@ -61,7 +53,6 @@ export default async function EsportsPage({ params, searchParams }: PageProps) {
       leagueId={league?.leagueId ?? null}
       teams={teams}
       rosters={rosters}
-      seasonYear={latestSeasonYear(seasons)}
     />
   );
 }

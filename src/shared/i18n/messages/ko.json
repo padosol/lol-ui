@@ -612,7 +612,6 @@
     },
     "list": {
       "eyebrow": "e-sports",
-      "seasonEyebrow": "e-sports · {year} 시즌",
       "title": "{league} 팀",
       "summary": "{teams}개 팀 · 선수 {players}명 · 감독·코치 {staff}명",
       "leagues": "리그",

@@ -11,7 +11,6 @@ interface EsportsTeamsPageClientProps {
   teams: EsportsTeam[];
   /** 팀 ID → 로스터(못 불러왔으면 null) */
   rosters: Record<string, TeamRoster | null>;
-  seasonYear: number | null;
 }
 
 /** e-sports 첫 화면 — 리그의 팀마다 감독·코치진과 주전 다섯 명을 보여준다. */
@@ -20,7 +19,6 @@ export default function EsportsTeamsPageClient({
   leagueId,
   teams,
   rosters,
-  seasonYear,
 }: EsportsTeamsPageClientProps) {
   const t = useTranslations("esports.list");
   const league = leagues.find((item) => item.leagueId === leagueId) ?? null;
@@ -33,16 +31,12 @@ export default function EsportsTeamsPageClient({
       <Header />
       <Navigation />
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b-4 border-primary pb-4">
-          <div className="min-w-0">
-            <p className="text-xs font-bold tracking-[0.16em] text-on-surface-medium">
-              {seasonYear ? t("seasonEyebrow", { year: String(seasonYear) }) : t("eyebrow")}
-            </p>
-            <h1 className="mt-1 text-[clamp(44px,8vw,104px)] font-black uppercase leading-[0.92] tracking-[-0.04em] text-on-surface">
-              {league ? t("title", { league: leagueLabel(league) }) : t("eyebrow")}
-            </h1>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
+        <header className="border-b-4 border-primary pb-4">
+          {/* 화면에는 큰 제목을 두지 않는다 — 리그는 탭이 보여 주고, 제목은 낭독기에만 */}
+          <h1 className="sr-only">
+            {league ? t("title", { league: leagueLabel(league) }) : t("eyebrow")}
+          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-4">
             {teams.length > 0 && (
               <span className="text-xs text-on-surface-medium">
                 {t("summary", { teams: teams.length, players, staff })}

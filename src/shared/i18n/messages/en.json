@@ -612,7 +612,6 @@
     },
     "list": {
       "eyebrow": "e-sports",
-      "seasonEyebrow": "e-sports · {year} season",
       "title": "{league} teams",
       "summary": "{teams} teams · {players} players · {staff} coaches",
       "leagues": "League",
