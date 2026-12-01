@@ -54,6 +54,8 @@ export default function EsportsTeamPageClient({
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
         <TeamHero
           team={team}
+          headCoaches={headCoaches}
+          coaches={coaches}
           organizationTeams={orgLinks}
           disbanded={disbanded}
         />
@@ -64,7 +66,7 @@ export default function EsportsTeamPageClient({
         ) : (
           <StartingFive lineup={lineup} joinDates={joinDates} today={today} />
         )}
-        <BenchBar headCoaches={headCoaches} coaches={coaches} subs={lineup.subs} organizationTeams={orgLinks} />
+        <BenchBar subs={lineup.subs} organizationTeams={orgLinks} />
       </main>
       <Footer />
     </div>
