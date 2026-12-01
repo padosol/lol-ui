@@ -854,7 +854,7 @@
       },
       "list": {
         "title": "계약 원본",
-        "description": "시작일 순. 사건을 잘못 넣었을 때만 고칩니다.",
+        "description": "최신 계약이 위. 사건을 잘못 넣었을 때만 고칩니다.",
         "issuesLink": "검증 결과 보기",
         "empty": "계약이 없습니다.",
         "columns": {

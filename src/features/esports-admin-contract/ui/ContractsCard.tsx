@@ -32,6 +32,7 @@ import {
   CORRECTABLE_END_REASONS,
   correctDefaults,
   createCorrectSchema,
+  newestContractsFirst,
   toCorrectContractRequest,
   type CorrectFormValues,
 } from "../model/eventForm";
@@ -43,7 +44,7 @@ const STATUS_CLASS: Record<ContractStatus, string> = {
 };
 
 interface ContractsCardProps {
-  /** startDate 오름차순(관리자 계약 원본) */
+  /** 관리자 계약 원본. 카드가 최신순으로 다시 정렬한다. */
   contracts: readonly Contract[];
   teamName: (teamId: string) => string;
   /** 카드 머리 오른쪽(검증 결과 링크 등) */
@@ -64,6 +65,7 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
   const [confirming, setConfirming] = useState<number | null>(null);
   const remove = useEsportsAdminMutation((contractId: number) => deleteContract(contractId));
   const dash = <span className="text-on-surface-medium">—</span>;
+  const rows = newestContractsFirst(contracts);
 
   return (
     <AdminCard id="contracts-title" title={t("title")} description={t("description")} actions={actions} flush>
@@ -94,7 +96,7 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
                 </tr>
               </thead>
               <tbody>
-                {contracts.map((c) => {
+                {rows.map((c) => {
                   const isEditing = editing === c.contractId;
                   const isConfirming = confirming === c.contractId;
                   return (

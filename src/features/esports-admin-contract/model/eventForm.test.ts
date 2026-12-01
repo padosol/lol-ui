@@ -11,6 +11,7 @@ import {
   eventFormDefaults,
   groupRosterIssues,
   issueTarget,
+  newestContractsFirst,
   toCorrectContractRequest,
   type EventFormValues,
 } from "./eventForm";
@@ -152,6 +153,19 @@ describe("activeLoanContracts", () => {
       contract(3, { contractType: "LOAN", status: "ENDED" }),
     ];
     expect(activeLoanContracts(list).map((c) => c.contractId)).toEqual([2]);
+  });
+});
+
+describe("newestContractsFirst", () => {
+  it("시작일이 늦은 계약이 위, 같은 날이면 나중에 만든 계약이 위", () => {
+    const list = [
+      contract(1, { startDate: "2023-01-01" }),
+      contract(2, { startDate: "2025-06-01" }),
+      contract(3, { startDate: "2024-03-01" }),
+      contract(4, { startDate: "2025-06-01" }),
+    ];
+    expect(newestContractsFirst(list).map((c) => c.contractId)).toEqual([4, 2, 3, 1]);
+    expect(list.map((c) => c.contractId)).toEqual([1, 2, 3, 4]);
   });
 });
 
