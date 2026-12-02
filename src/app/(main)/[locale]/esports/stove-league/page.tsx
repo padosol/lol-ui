@@ -35,8 +35,8 @@ export default async function StoveLeaguePage({ params, searchParams }: PageProp
   const query = await searchParams;
 
   const leagues = publicLeagues(await getEsportsLeagues(serverApiClient));
-  // 칸·구단(type·team)은 주소에서 읽는다 — 선수 상세에서 돌아와도 보던 목록 그대로
-  const { leagueId: requested, filter, organizationId } = parseStoveQuery(query);
+  // 리그만 서버가 고른다. 칸·구단(type·team)은 클라이언트가 주소에서 읽고 고친다(서버를 다시 부르지 않는다).
+  const { leagueId: requested } = parseStoveQuery(query);
   const league = pickLeague(leagues, requested);
 
   // 리그가 없으면 끝난 시즌이 없는 빈 스토브리그로 그린다. 조회 실패는 null — 화면이 안내한다.
@@ -44,13 +44,5 @@ export default async function StoveLeaguePage({ params, searchParams }: PageProp
     ? await getStoveLeague(league.leagueId, serverApiClient).catch(() => null)
     : { leagueId: "", from: null, to: null, moves: [], freeAgents: [], retirements: [], teams: [] };
 
-  return (
-    <StoveLeaguePageClient
-      leagues={leagues}
-      leagueId={league?.leagueId ?? null}
-      stove={stove}
-      initialFilter={filter ?? "ALL"}
-      initialOrganizationId={organizationId ?? null}
-    />
-  );
+  return <StoveLeaguePageClient leagues={leagues} leagueId={league?.leagueId ?? null} stove={stove} />;
 }

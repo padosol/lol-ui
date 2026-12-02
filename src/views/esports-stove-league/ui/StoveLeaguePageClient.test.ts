@@ -3,15 +3,16 @@ import { createRoot, type Root } from "react-dom/client";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ko from "@/shared/i18n/messages/ko.json";
-import type { EsportsLeague, EsportsTeam, StoveFilter, StoveLeague } from "@/entities/esports";
+import type { EsportsLeague, EsportsTeam, StoveLeague } from "@/entities/esports";
 import StoveLeaguePageClient from "./StoveLeaguePageClient";
 
 vi.mock("@/widgets/layout", () => ({ Header: () => null, Navigation: () => null, Footer: () => null }));
-const replace = vi.fn();
 vi.mock("@/shared/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => h("a", { href, ...rest }, children),
-  useRouter: () => ({ replace }),
 }));
+// 주소 쿼리 — Next 는 history.replaceState 를 useSearchParams 에 반영한다. 테스트에서는 이 변수가 그 역할이다.
+let currentParams = new URLSearchParams();
+vi.mock("next/navigation", () => ({ useSearchParams: () => currentParams }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -96,23 +97,25 @@ const stove: StoveLeague = {
 let container: HTMLDivElement;
 let root: Root;
 
-function render(props: { stove: StoveLeague | null; initialFilter?: StoveFilter; initialOrganizationId?: string | null }) {
+function render(props: { stove: StoveLeague | null }) {
   act(() => {
     root.render(
       h(NextIntlClientProvider, {
         locale: "ko",
         messages: ko,
-        children: h(StoveLeaguePageClient, {
-          leagues,
-          leagueId: "lck",
-          stove: props.stove,
-          initialFilter: props.initialFilter ?? "ALL",
-          initialOrganizationId: props.initialOrganizationId ?? null,
-        }),
+        children: h(StoveLeaguePageClient, { leagues, leagueId: "lck", stove: props.stove }),
       })
     );
   });
 }
+
+/** 탭·뒤로 가기처럼 쿼리만 바뀌는 이동 — 컴포넌트는 다시 마운트되지 않고 같은 props 로 다시 그려진다 */
+function navigate(query: string) {
+  currentParams = new URLSearchParams(query);
+  render({ stove });
+}
+
+let replaceState: ReturnType<typeof vi.spyOn>;
 
 function items() {
   return [...container.querySelectorAll("ul > li")].map((li) => li.textContent ?? "");
@@ -124,13 +127,18 @@ function click(label: string) {
 }
 
 beforeEach(() => {
-  replace.mockClear();
+  window.history.pushState(null, "", "/ko/esports/stove-league");
+  currentParams = new URLSearchParams();
+  replaceState = vi.spyOn(window.history, "replaceState").mockImplementation((_state, _unused, url) => {
+    currentParams = new URLSearchParams(String(url).split("?")[1] ?? "");
+  });
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
 });
 
 afterEach(() => {
+  replaceState.mockRestore();
   act(() => root.unmount());
   container.remove();
 });
@@ -172,14 +180,14 @@ describe("StoveLeaguePageClient", () => {
     expect(renewal.textContent).toBe("재계약0");
   });
 
-  it("칸을 바꾸면 주소의 type 을 바꾸고, 전체로 되돌리면 뺀다 — 스크롤은 그대로", () => {
+  it("칸을 바꾸면 서버를 다시 부르지 않고 주소의 type 만 바꾸고, 전체로 되돌리면 뺀다", () => {
     render({ stove });
 
     click("이적");
-    expect(replace).toHaveBeenLastCalledWith("/esports/stove-league?type=TRANSFER", { scroll: false });
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/ko/esports/stove-league?type=TRANSFER");
 
     click("전체");
-    expect(replace).toHaveBeenLastCalledWith("/esports/stove-league", { scroll: false });
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/ko/esports/stove-league");
   });
 
   it("팀을 고르면 주소에 team 을 붙인다", () => {
@@ -191,15 +199,37 @@ describe("StoveLeaguePageClient", () => {
       select.dispatchEvent(new Event("change", { bubbles: true }));
     });
 
-    expect(replace).toHaveBeenLastCalledWith("/esports/stove-league?team=t1", { scroll: false });
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/ko/esports/stove-league?team=t1");
   });
 
-  it("주소에서 받은 칸으로 시작하고, 인물 링크에 from=stove 와 지금 필터를 싣는다", () => {
-    render({ stove, initialFilter: "TRANSFER", initialOrganizationId: "t1" });
+  it("주소의 칸·팀으로 시작하고, 인물 링크에 from=stove 와 지금 필터를 싣는다", () => {
+    currentParams = new URLSearchParams("type=TRANSFER&team=t1");
+    render({ stove });
 
     expect(items()).toHaveLength(1);
     const zeus = [...container.querySelectorAll("a")].find((a) => a.textContent?.includes("Zeus"))!;
     expect(zeus.getAttribute("href")).toBe("/esports/persons/zeus?from=stove&type=TRANSFER&team=t1");
+  });
+
+  it("쿼리만 바뀌는 이동(탭·뒤로 가기)이면 화면 필터도 주소를 따라간다", () => {
+    render({ stove });
+    click("이적");
+    expect(items()).toHaveLength(1);
+
+    navigate("");
+
+    expect(items()).toHaveLength(2);
+    const all = [...container.querySelectorAll("button")].find((b) => b.textContent?.startsWith("전체"))!;
+    expect(all.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("목록에 없는 구단(team=)은 모든 팀으로 읽는다", () => {
+    currentParams = new URLSearchParams("team=bogus");
+    render({ stove });
+
+    expect(items()).toHaveLength(2);
+    const zeus = [...container.querySelectorAll("a")].find((a) => a.textContent?.includes("Zeus"))!;
+    expect(zeus.getAttribute("href")).toBe("/esports/persons/zeus?from=stove");
   });
 
   it("끝난 시즌이 없으면 안내만, 불러오지 못하면 실패 안내", () => {

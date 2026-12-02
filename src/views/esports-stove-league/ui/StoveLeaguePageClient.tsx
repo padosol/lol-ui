@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/shared/i18n/navigation";
 import { Footer, Header, Navigation } from "@/widgets/layout";
 import { EsportsSectionTabs, LeagueTabs } from "@/widgets/esports-teams";
 import { StoveRowList } from "@/widgets/esports-stove-league";
@@ -10,8 +10,10 @@ import {
   STOVE_FILTERS,
   formatDotDate,
   leagueLabel,
+  parseStoveQuery,
   stoveCounts,
   stoveLeagueHref,
+  stoveQueryString,
   stoveRows,
   stoveTeamOptions,
   type EsportsLeague,
@@ -25,42 +27,60 @@ interface StoveLeaguePageClientProps {
   leagueId: string | null;
   /** null = 불러오지 못했다. 리그가 없으면 끝난 시즌이 없는 빈 스토브리그를 넘긴다 */
   stove: StoveLeague | null;
-  /** 주소의 type·team 쿼리에서 읽은 시작 필터 */
-  initialFilter: StoveFilter;
-  initialOrganizationId: string | null;
+}
+
+/** URLSearchParams → parseStoveQuery 가 읽는 모양(같은 키가 여러 번이면 배열 — 기본값으로 읽힌다) */
+function toRecord(params: URLSearchParams): Record<string, string | string[]> {
+  const record: Record<string, string | string[]> = {};
+  for (const key of new Set(params.keys())) {
+    const values = params.getAll(key);
+    record[key] = values.length > 1 ? values : values[0];
+  }
+  return record;
 }
 
 /**
  * 스토브리그 — 이적·재계약·콜업·은퇴를 최신순으로, FA 는 따로. 종류와 구단으로 거른다.
- * 필터는 주소(type·team)에 담아, 선수 상세에서 탭이나 뒤로 가기로 돌아와도 보던 목록이 나오게 한다.
+ * 필터(type·team)는 주소가 기준이다: 바꿀 때는 history.replaceState 로 주소만 고치고(서버를 다시 부르지 않는다),
+ * 탭·뒤로 가기처럼 쿼리만 바뀌는 이동에서는 화면 필터를 주소에 다시 맞춘다.
  */
-export default function StoveLeaguePageClient({
-  leagues,
-  leagueId,
-  stove,
-  initialFilter,
-  initialOrganizationId,
-}: StoveLeaguePageClientProps) {
+export default function StoveLeaguePageClient({ leagues, leagueId, stove }: StoveLeaguePageClientProps) {
   const t = useTranslations("esports.stoveLeague");
-  const router = useRouter();
-  const [filter, setFilter] = useState<StoveFilter>(initialFilter);
-  const [organizationId, setOrganizationId] = useState<string | null>(initialOrganizationId);
+  const searchParams = useSearchParams();
+  const queryKey = searchParams.toString();
+  const fromUrl = parseStoveQuery(toRecord(searchParams));
+
+  const [syncedKey, setSyncedKey] = useState(queryKey);
+  const [filter, setFilter] = useState<StoveFilter>(fromUrl.filter ?? "ALL");
+  const [requestedOrganizationId, setOrganizationId] = useState<string | null>(fromUrl.organizationId ?? null);
+  if (syncedKey !== queryKey) {
+    // 쿼리만 바뀌면 Next 는 이 컴포넌트를 다시 마운트하지 않는다 — 렌더 중에 상태를 주소에 맞춘다
+    setSyncedKey(queryKey);
+    setFilter(fromUrl.filter ?? "ALL");
+    setOrganizationId(fromUrl.organizationId ?? null);
+  }
+
   const league = leagues.find((item) => item.leagueId === leagueId) ?? null;
   const label = league ? leagueLabel(league) : "";
   // 첫 리그는 쿼리 없는 주소로 둔다(리그 탭과 같은 규칙)
   const urlLeagueId = leagueId && leagueId !== leagues[0]?.leagueId ? leagueId : undefined;
+
+  const teamsById = useMemo(() => new Map((stove?.teams ?? []).map((team) => [team.teamId, team])), [stove]);
+  const teamOptions = useMemo(() => (stove ? stoveTeamOptions(stove) : []), [stove]);
+  // 목록에 없는 구단(오래된 링크, 잘못된 주소)은 모든 팀으로 읽는다
+  const organizationId =
+    requestedOrganizationId && teamOptions.some((team) => team.teamId === requestedOrganizationId)
+      ? requestedOrganizationId
+      : null;
   const from: StoveQuery = { leagueId: urlLeagueId, filter, organizationId: organizationId ?? undefined };
 
   const applyFilters = (nextFilter: StoveFilter, nextOrganizationId: string | null) => {
     setFilter(nextFilter);
     setOrganizationId(nextOrganizationId);
-    router.replace(stoveLeagueHref(urlLeagueId, { filter: nextFilter, organizationId: nextOrganizationId }), {
-      scroll: false,
-    });
+    const qs = stoveQueryString({ leagueId: urlLeagueId, filter: nextFilter, organizationId: nextOrganizationId ?? undefined });
+    // 경로(로케일 포함)는 그대로, 쿼리만 바꾼다. Next 는 이 호출을 useSearchParams 에 반영한다.
+    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
   };
-
-  const teamsById = useMemo(() => new Map((stove?.teams ?? []).map((team) => [team.teamId, team])), [stove]);
-  const teamOptions = useMemo(() => (stove ? stoveTeamOptions(stove) : []), [stove]);
   const counts = useMemo(() => (stove ? stoveCounts(stove, organizationId) : null), [stove, organizationId]);
   const rows = useMemo(() => (stove ? stoveRows(stove, filter, organizationId) : []), [stove, filter, organizationId]);
 
