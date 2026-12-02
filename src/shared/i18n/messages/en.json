@@ -24,7 +24,9 @@
     "logout": "Sign out",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "admin": "Admin",
+    "esports": "e-sports"
   },
   "localeSwitcher": {
     "label": "Select language",
@@ -603,7 +605,620 @@
     "cost": "Cost: {value} ({resource})",
     "rune": "Rune {id}"
   },
+  "esports": {
+    "common": {
+      "logo": "{name} logo",
+      "photo": "Photo of {name}"
+    },
+    "sections": {
+      "label": "Esports menu",
+      "teams": "Teams",
+      "stoveLeague": "Off-season"
+    },
+    "list": {
+      "eyebrow": "e-sports",
+      "title": "{league} teams",
+      "summary": "{teams} teams · {players} players · {staff} coaches",
+      "leagues": "League",
+      "staffGroup": "Head coach and coaches",
+      "startersGroup": "{team} starting five",
+      "viewLineup": "View starting five",
+      "empty": "No teams yet",
+      "rosterUnavailable": "Couldn't load the roster"
+    },
+    "team": {
+      "roster": "Current roster",
+      "staff": "Staff",
+      "loanedOut": "Loaned out",
+      "members": "All-time members",
+      "seasonRoster": "Season roster",
+      "founded": "Founded {year}",
+      "startingFive": "Starting five",
+      "yearOnTeam": "Year {n}",
+      "joinedUntil": "Joined {joined} · until {until}",
+      "joined": "Joined {joined}",
+      "joinedUndisclosed": "Joined {joined} · end date undisclosed",
+      "disbanded": "Disbanded {date}",
+      "disbandedNotice": "This team has disbanded and has no current roster",
+      "emptySlot": "Open",
+      "bench": "Bench",
+      "benchGroup": "Substitutes and other rosters",
+      "subs": "Subs",
+      "viewOrgRoster": "View {league} roster",
+      "inactive": "Inactive"
+    },
+    "person": {
+      "status": "Current status",
+      "career": "Career",
+      "accounts": "Summoner accounts",
+      "rosterNav": "{team} roster",
+      "age": "Age {age}",
+      "contractEnds": "Contract ends",
+      "inactiveReason": "Inactive",
+      "nextContract": "Next contract",
+      "nextContractValue": "{team} · from {date}",
+      "rights": "Rights held",
+      "rightsValue": "{team} · until {date}",
+      "retiredAsPlayer": "Retired as player",
+      "noTeam": "No team",
+      "careerEmpty": "No career history yet",
+      "careerEmptyHint": "Contracts and career events will appear here",
+      "present": "Present",
+      "renewals": "{count, plural, one {# renewal} other {# renewals}}",
+      "expires": "Ends {date}",
+      "expiresEarly": "Ends {date} → ended early {actual}",
+      "expiresUnknown": "End date undisclosed",
+      "durationYears": "{years, plural, one {# yr} other {# yrs}}",
+      "durationMonths": "{months, plural, one {# mo} other {# mos}}",
+      "durationYearsMonths": "{years} yr {months} mo",
+      "durationUnderMonth": "Less than a month",
+      "tenure": "Time at {team}"
+    },
+    "stoveLeague": {
+      "title": "{league} off-season",
+      "filters": "Move type",
+      "filter": {
+        "ALL": "All",
+        "TRANSFER": "Transfers",
+        "RENEWAL": "Re-signings",
+        "CALL_UP": "Call-ups",
+        "FREE_AGENT": "Free agents",
+        "RETIRE": "Retired"
+      },
+      "type": {
+        "RENEWAL": "Re-signed",
+        "TRANSFER": "Transfer",
+        "JOIN": "Signed",
+        "CALL_UP": "Call-up",
+        "SEND_DOWN": "Sent down",
+        "RETIRE": "Retired",
+        "FREE_AGENT": "FA"
+      },
+      "teamFilter": "Team",
+      "allTeams": "All teams",
+      "until": "until {date}",
+      "untilUnknown": "End date undisclosed",
+      "newcomer": "New face",
+      "expired": "Contract expired {date}",
+      "released": "Contract terminated {date}",
+      "retiredOn": "Retired {date}",
+      "roleChange": "{from} → {to}",
+      "listLabel": "{filter}: {count}",
+      "empty": "No moves announced yet",
+      "noSeason": "The off-season hasn't started — no season has ended yet",
+      "unavailable": "Couldn't load the off-season"
+    },
+    "badge": {
+      "viewProfile": "View {name}'s profile"
+    }
+  },
+  "esportsAdmin": {
+    "title": "Esports Admin",
+    "nav": {
+      "leagues": "Leagues & seasons",
+      "teams": "Teams",
+      "persons": "People",
+      "rosterIssues": "Roster checks"
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "description": "Only admins can see this page. If you were just granted admin access, please sign in again.",
+      "home": "Go home"
+    },
+    "comingSoon": "This page is coming soon.",
+    "common": {
+      "idImmutable": "This cannot be changed after it is created.",
+      "idPattern": "Use lowercase letters, numbers and underscores (_) only.",
+      "requestFailed": "We couldn't process the request. Please try again shortly.",
+      "idHint": "Lowercase letters, digits and underscores only. Cannot be changed after registration.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "register": "Register",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this?",
+      "saved": "Saved.",
+      "created": "Registered.",
+      "deleted": "Deleted.",
+      "loading": "Loading…",
+      "loadFailed": "Could not load the list.",
+      "retry": "Retry",
+      "none": "None",
+      "optionalPlaceholder": "Optional",
+      "publicPage": "View public page",
+      "active": "Active",
+      "inactive": "Inactive",
+      "sortOrderHint": "Lower numbers come first.",
+      "rejected": {
+        "create": "Could not register",
+        "save": "Could not save",
+        "delete": "Could not delete"
+      }
+    },
+    "image": {
+      "choose": "Choose image",
+      "change": "Change image",
+      "remove": "Remove",
+      "uploading": "Uploading…",
+      "hint": "PNG, JPEG or WebP, up to 2MB",
+      "previewAlt": "Preview",
+      "failed": "Couldn't upload the image.",
+      "errors": {
+        "type": "Only PNG, JPEG or WebP files can be uploaded.",
+        "size": "Files must be 2MB or smaller."
+      }
+    },
+    "leagues": {
+      "title": "Leagues & seasons",
+      "description": "The public e-sports menu shows only active, non-international leagues.",
+      "add": "Add league",
+      "newTitle": "New league",
+      "editTitle": "Edit league",
+      "empty": "No leagues registered.",
+      "columns": {
+        "id": "ID",
+        "name": "Name",
+        "acronym": "Acronym",
+        "region": "Region",
+        "kind": "Type",
+        "order": "Order",
+        "status": "Status"
+      },
+      "kind": {
+        "regional": "Regional",
+        "international": "International"
+      },
+      "fields": {
+        "leagueId": "League ID",
+        "name": "Name",
+        "nameAcronym": "Acronym",
+        "region": "Region",
+        "imageUrl": "Logo",
+        "darkImageUrl": "Dark mode logo",
+        "sortOrder": "Sort order",
+        "international": "International",
+        "active": "Active"
+      },
+      "activeHint": "International or inactive leagues are hidden from the public menu.",
+      "darkLogoPlaceholder": "Falls back to the default logo"
+    },
+    "teams": {
+      "title": "Teams",
+      "listTitle": "Teams {count}",
+      "description": "Click a name to edit the team. Teams are never deleted; teams that stop competing are disbanded.",
+      "search": "Search teams",
+      "searchPlaceholder": "Team ID, code or name",
+      "leagueAll": "All leagues",
+      "leagueNone": "No league",
+      "includeDisbanded": "Include disbanded",
+      "add": "Register team",
+      "empty": "No teams match.",
+      "newTitle": "Register team",
+      "created": "Registered {name}.",
+      "duplicateDetail": "The team ID or team code is already used by another team.",
+      "teamCodeHint": "Up to 20 characters. Must be unique.",
+      "parentHint": "For a CL team, pick the main team of the same organization. Only teams without a parent are listed.",
+      "nameSinceHint": "When the current name started",
+      "columns": {
+        "team": "Team",
+        "id": "ID",
+        "code": "Code",
+        "league": "League",
+        "parent": "Parent team",
+        "founded": "Founded",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Active",
+        "disbanded": "Disbanded {date}"
+      },
+      "fields": {
+        "teamId": "Team ID",
+        "teamCode": "Team code",
+        "name": "Name",
+        "nameEng": "English name",
+        "imageUrl": "Logo",
+        "darkImageUrl": "Dark mode logo",
+        "homeLeagueId": "League",
+        "parentTeamId": "Parent team",
+        "foundedAt": "Founded",
+        "nameSince": "Name since"
+      },
+      "codeDuplicateDetail": "The team code is already used by another team."
+    },
+    "persons": {
+      "title": "People",
+      "search": "Search people",
+      "searchPlaceholder": "Nickname or real name",
+      "searchButton": "Search",
+      "resultTitle": "Results for ‘{q}’ {count}",
+      "listTitle": "People {count}",
+      "empty": "No people match.",
+      "add": "Register person",
+      "newTitle": "Register person",
+      "basicTitle": "Basics",
+      "afterCreate": "After registering you go to the person's page to add accounts and contracts.",
+      "nickHint": "May be the same as another person's.",
+      "nationalityHint": "Two-letter country code (e.g. KR, VN)",
+      "noHistory": "No history",
+      "columns": {
+        "person": "Person",
+        "id": "ID",
+        "nationality": "Nationality",
+        "status": "Status",
+        "team": "Current team"
+      },
+      "fields": {
+        "personId": "Person ID",
+        "nickName": "Nickname",
+        "realName": "Real name",
+        "realNameEng": "Real name (English)",
+        "birthDate": "Birth date",
+        "nationality": "Nationality",
+        "imageUrl": "Photo"
+      },
+      "pager": {
+        "prev": "Previous",
+        "next": "Next",
+        "page": "{page} / {total}"
+      },
+      "delete": {
+        "title": "Delete person",
+        "description": "People with any contract, event or linked account cannot be deleted. Use only to remove a mistaken registration."
+      },
+      "contracts": "Contracts"
+    },
+    "contracts": {
+      "title": "Contracts",
+      "events": {
+        "title": "Record event",
+        "description": "The server ends and creates contracts as of the effective date. Each event has its own fields.",
+        "kindLegend": "Event type",
+        "groups": {
+          "contract": "Contract",
+          "career": "Career"
+        },
+        "kinds": {
+          "SIGNING": "Signing",
+          "RENEWAL": "Renewal",
+          "TRANSFER": "Transfer",
+          "MOVE": "Internal move",
+          "LOAN": "Loan",
+          "LOAN_RECALL": "Loan recall",
+          "RELEASE": "Release",
+          "RETIREMENT": "Retirement",
+          "UNRETIREMENT": "Unretirement",
+          "HIATUS": "Hiatus",
+          "RETURN": "Return"
+        },
+        "help": {
+          "SIGNING": "Signing — creates a new contract with the selected team.",
+          "RENEWAL": "Renewal — ends the current contract with the same team the day before and creates the continuing one.",
+          "TRANSFER": "Transfer — ends the contract active on the effective date the day before and creates a new one with the selected team.",
+          "MOVE": "Internal move — call-up, send-down, role or position change within the organization. The end date carries over.",
+          "LOAN": "Loan — keeps the original contract and creates a loan contract with the selected team.",
+          "LOAN_RECALL": "Loan recall — ends the active loan on the effective date (its last day).",
+          "RELEASE": "Release — ends the active contract (and loan) on the effective date.",
+          "RETIREMENT": "Retirement — ends the active contract on the effective date and records a retirement.",
+          "UNRETIREMENT": "Unretirement — allows playing again after retiring.",
+          "HIATUS": "Hiatus — keeps contracts and records a hiatus.",
+          "RETURN": "Return — ends a hiatus."
+        },
+        "fields": {
+          "team": "Team",
+          "role": "Role",
+          "position": "Position",
+          "date": "Effective date",
+          "endDate": "Contract end date",
+          "loanContract": "Loan contract",
+          "reason": "Hiatus reason",
+          "note": "Note",
+          "sourceUrl": "Source URL"
+        },
+        "hints": {
+          "position": "Players only. Hidden for head coaches and coaches.",
+          "positionLoan": "Leave empty to keep the original position.",
+          "date": "Past dates and announced future dates are both fine.",
+          "endDateOptional": "End date on the contract. Leave empty if undisclosed.",
+          "endDateLoan": "Loan end date",
+          "loanContract": "Active loan contract",
+          "noLoan": "No active loan contract."
+        },
+        "select": "Select",
+        "reset": "Reset",
+        "submit": "Record",
+        "rejected": "Could not record",
+        "recorded": "Recorded: {kind}"
+      },
+      "list": {
+        "title": "Contracts",
+        "description": "Newest first. Correct only when an event was entered wrong.",
+        "issuesLink": "View validation",
+        "empty": "No contracts.",
+        "columns": {
+          "id": "#",
+          "type": "Type",
+          "team": "Team",
+          "rolePosition": "Role · position",
+          "start": "Start",
+          "end": "End",
+          "actualEnd": "Actual end",
+          "endReason": "End reason",
+          "status": "Status"
+        },
+        "correct": "Correct",
+        "correctTitle": "Correct contract #{id}",
+        "correctWarning": "Corrections skip the event rules. Check validation after saving.",
+        "fields": {
+          "startDate": "Start date",
+          "endDate": "End date",
+          "actualEndDate": "Actual end date",
+          "endReason": "End reason",
+          "position": "Position",
+          "note": "Note"
+        },
+        "endReasonHint": "Enter together with the actual end date."
+      },
+      "careerEvents": {
+        "title": "Career events",
+        "description": "Retirement, unretirement, hiatus and return. Deleted separately from contracts.",
+        "empty": "No career events.",
+        "columns": {
+          "date": "Date",
+          "type": "Type",
+          "reason": "Reason",
+          "note": "Note",
+          "source": "Source"
+        },
+        "sourceLink": "Source"
+      }
+    },
+    "rosterIssues": {
+      "title": "Roster checks",
+      "summary": "{count} issues · {kinds} types",
+      "zero": "0 issues",
+      "description": "Records that break contract rules. Zero is normal.",
+      "checkedAt": "Checked {time}",
+      "recheck": "Check again",
+      "count": "{count}",
+      "columns": {
+        "target": "Target",
+        "contract": "Contract",
+        "team": "Team",
+        "date": "Date"
+      },
+      "go": "Go",
+      "goContracts": "View contracts",
+      "goTeam": "View team",
+      "emptyTitle": "No issues",
+      "emptyBody": "All contracts and team name histories follow the rules."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "idPattern": "Use lowercase letters, digits and underscores only.",
+      "integer": "Enter a whole number.",
+      "endBeforeStart": "Cannot be earlier than the start date.",
+      "tooLong": "Too long.",
+      "nationality": "Enter a two-letter uppercase country code.",
+      "pairRequired": "Enter the actual end date and the end reason together."
+    },
+    "seasons": {
+      "title": "Seasons · {league}",
+      "description": "Seasons of the league selected above.",
+      "add": "Add season",
+      "newTitle": "New season",
+      "editTitle": "Edit season · {id}",
+      "empty": "No seasons registered.",
+      "columns": {
+        "id": "ID",
+        "name": "Name",
+        "year": "Year",
+        "period": "Period",
+        "order": "Order"
+      },
+      "fields": {
+        "seasonId": "Season ID",
+        "name": "Name",
+        "nameAcronym": "Acronym",
+        "year": "Year",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "sortOrder": "Sort order"
+      },
+      "endHint": "Cannot be earlier than the start date."
+    },
+    "team": {
+      "back": "Teams",
+      "notFound": "Team not found.",
+      "founded": "Founded {date}",
+      "parent": "Parent {name}",
+      "children": "Sub-teams {names}",
+      "basic": {
+        "title": "Basics",
+        "parentBlocked": "This team has sub-teams ({names}), so it cannot have a parent team.",
+        "nameNotice": "Change the name, team code or logo under 'Current name' by renaming or correcting it."
+      },
+      "currentName": {
+        "title": "Current name",
+        "description": "Renaming keeps history; correcting fixes the current name without history.",
+        "rename": "Rename",
+        "correct": "Correct typo",
+        "renameTitle": "Rename",
+        "renameHint": "The current name ({name}) becomes a past name ending the day before the rename date.",
+        "correctTitle": "Correct typo",
+        "correctHint": "Fixes the current name without keeping history.",
+        "renamedOn": "Rename date",
+        "renamedOnHint": "The day the new name starts",
+        "previousNameFrom": "Current name since",
+        "previousNameFromHint": "There is no record of when the current name started. Must be before the rename date.",
+        "note": "Note",
+        "nameSince": "Name since",
+        "renamed": "Renamed.",
+        "corrected": "Corrected."
+      },
+      "pastNames": {
+        "title": "Past names",
+        "description": "Renames accumulate here and show on the public team page.",
+        "empty": "No past names.",
+        "editTitle": "Edit past name",
+        "validFrom": "From",
+        "validTo": "To",
+        "note": "Note",
+        "noteHint": "The existing note cannot be loaded. Saving replaces it with this value.",
+        "columns": {
+          "period": "Period",
+          "name": "Name",
+          "code": "Code"
+        }
+      },
+      "disband": {
+        "title": "Disband",
+        "description": "Disbanded teams stay in the list as 'Disbanded' and leave the public e-sports menu. There is no undo screen.",
+        "disbandedOn": "Disbanded on {date}.",
+        "date": "Disband date",
+        "submit": "Disband",
+        "rejected": "Could not disband",
+        "done": "Disbanded."
+      }
+    },
+    "person": {
+      "back": "Search people",
+      "notFound": "Person not found.",
+      "noHistory": "No history",
+      "tabs": {
+        "label": "Person admin menu",
+        "basic": "Basics & accounts",
+        "contracts": "Contracts"
+      }
+    },
+    "summoners": {
+      "title": "Summoner accounts {count}",
+      "description": "Hidden accounts do not show on the public profile or in summoner search. Keep one main account.",
+      "listCaption": "Linked summoner accounts",
+      "empty": "No linked accounts.",
+      "columns": {
+        "account": "Account",
+        "tier": "Tier",
+        "main": "Main",
+        "visible": "Public",
+        "note": "Note"
+      },
+      "unknown": "No summoner data",
+      "main": "Main account",
+      "makeMain": "Make main",
+      "visible": "Public",
+      "notePlaceholder": "Note (e.g. smurf)",
+      "unlink": "Unlink",
+      "unlinkConfirm": "Unlink this account?",
+      "unlinked": "Unlinked.",
+      "region": "Region",
+      "riotId": "Riot ID",
+      "riotIdPlaceholder": "Game name#Tag",
+      "riotIdHint": "Include the tag. Switch the region for overseas accounts.",
+      "riotIdInvalid": "Enter it as Game name#Tag.",
+      "find": "Find",
+      "notFoundTitle": "Account not found",
+      "notFound": "Check the region and tag.",
+      "level": "Level {level}",
+      "alreadyLinked": "Already linked to this person.",
+      "link": "Link",
+      "linked": "Account linked.",
+      "linkRejected": "Could not link",
+      "linkedTo": "Linked to: {name}",
+      "linkedToHidden": "Only public links reveal which person the account belongs to.",
+      "mainHint": "The current main account will no longer be main.",
+      "lookupFailed": "Could not load summoner data"
+    }
+  },
   "domain": {
+    "esports": {
+      "personStatus": {
+        "CONTRACTED": "Under contract",
+        "ON_LOAN": "On loan",
+        "FREE_AGENT": "Free agent",
+        "RETIRED": "Retired"
+      },
+      "role": {
+        "PLAYER": "Player",
+        "HEAD_COACH": "Head coach",
+        "COACH": "Coach"
+      },
+      "position": {
+        "TOP": "Top",
+        "JGL": "Jungle",
+        "MID": "Mid",
+        "AD": "Bot",
+        "SPT": "Support"
+      },
+      "contractStatus": {
+        "UPCOMING": "Upcoming",
+        "ACTIVE": "Active",
+        "ENDED": "Ended"
+      },
+      "contractType": {
+        "SIGN": "Signing",
+        "TRANSFER": "Transfer",
+        "RENEWAL": "Renewal",
+        "LOAN": "Loan",
+        "MOVE": "Internal move"
+      },
+      "endReason": {
+        "EXPIRED": "Expired",
+        "RENEWED": "Renewed",
+        "TRANSFERRED": "Transferred",
+        "RELEASED": "Released",
+        "RETIRED": "Retired",
+        "RECALLED": "Recalled from loan",
+        "MOVED": "Internal move"
+      },
+      "careerEventType": {
+        "RETIRE": "Retirement",
+        "UNRETIRE": "Unretirement",
+        "HIATUS": "Hiatus",
+        "RETURN": "Return"
+      },
+      "hiatusReason": {
+        "REST": "Rest",
+        "SUSPENSION": "Suspension",
+        "MILITARY": "Military service",
+        "PERSONAL": "Personal reasons"
+      },
+      "rosterProblem": {
+        "RENEWAL_NOT_CONTINUOUS": "Renewal does not follow the previous contract",
+        "MOVE_NOT_CONTINUOUS": "Contract before the internal move did not end the day before",
+        "MOVE_OUTSIDE_ORG": "Internal move to another organization",
+        "MOVE_END_DATE_CHANGED": "Expiry date changed on internal move",
+        "MOVE_PLAYER_STAFF_SWITCH": "Player–staff switch through an internal move",
+        "TRANSFER_WITHOUT_RELEASE": "Contract before the transfer did not end by transfer",
+        "PLAYER_AFTER_RETIRE": "Player contract after retirement without unretirement",
+        "RETIRED_WITHOUT_EVENT": "Contract ended by retirement has no retirement event",
+        "CONTRACT_AFTER_DISBAND": "Contract runs past the team's disbandment",
+        "TEAM_NAME_GAP": "Gap or overlap in team name history",
+        "TEAM_NESTED_TOO_DEEP": "Parent team nested more than one level",
+        "SIGN_DURING_RETIRE_RIGHTS": "Signed with another organization during retirement rights",
+        "EARLY_END_WITHOUT_SUCCESSOR": "Ended early with no following contract"
+      }
+    },
     "championTag": {
       "Fighter": "Fighter",
       "Tank": "Tank",
@@ -697,6 +1312,25 @@
     }
   },
   "meta": {
+    "esportsTeams": {
+      "title": "e-sports Team Rosters | METAPICK.ME",
+      "description": "Head coaches, coaches and starting players of LCK and LCK CL teams."
+    },
+    "esportsTeam": {
+      "title": "{name} Roster | METAPICK.ME",
+      "description": "Current roster, past members and season rosters of {name}."
+    },
+    "esportsPerson": {
+      "title": "{name} Profile & Career | METAPICK.ME",
+      "description": "Current team and career of {name}."
+    },
+    "stoveLeague": {
+      "title": "Off-season Transfers, Re-signings & Free Agents | METAPICK.ME",
+      "description": "LCK off-season transfers, re-signings and free agents by date."
+    },
+    "esportsAdmin": {
+      "title": "Esports Admin | METAPICK.ME"
+    },
     "home": {
       "title": "LoL Match Lookup & Champion Stats | METAPICK.ME",
       "description": "Look up your recent League of Legends matches on METAPICK and optimize your champion builds with in-depth champion analysis."
@@ -791,7 +1425,9 @@
           "heading": "Article 3 (Effect and Amendment of the Terms)",
           "listType": "number",
           "list": [
-            { "text": "These Terms take effect when posted within the Service." },
+            {
+              "text": "These Terms take effect when posted within the Service."
+            },
             {
               "text": "The Service may amend these Terms where there is a reasonable ground to do so, and will announce any amendment within the Service."
             },
@@ -802,14 +1438,26 @@
         },
         {
           "heading": "Article 4 (Provision of the Service)",
-          "body": ["The Service provides the following features."],
+          "body": [
+            "The Service provides the following features."
+          ],
           "listType": "bullet",
           "list": [
-            { "text": "League of Legends summoner match lookup" },
-            { "text": "Champion statistics and analysis" },
-            { "text": "Patch note information" },
-            { "text": "Leaderboard information" },
-            { "text": "Other features the Service may develop" }
+            {
+              "text": "League of Legends summoner match lookup"
+            },
+            {
+              "text": "Champion statistics and analysis"
+            },
+            {
+              "text": "Patch note information"
+            },
+            {
+              "text": "Leaderboard information"
+            },
+            {
+              "text": "Other features the Service may develop"
+            }
           ]
         },
         {
@@ -914,10 +1562,18 @@
           ],
           "listType": "bullet",
           "list": [
-            { "text": "Member identification and sign-in authentication" },
-            { "text": "Providing the League of Legends match-lookup service" },
-            { "text": "Usage analytics and quality improvement" },
-            { "text": "Preventing abuse and maintaining service stability" }
+            {
+              "text": "Member identification and sign-in authentication"
+            },
+            {
+              "text": "Providing the League of Legends match-lookup service"
+            },
+            {
+              "text": "Usage analytics and quality improvement"
+            },
+            {
+              "text": "Preventing abuse and maintaining service stability"
+            }
           ]
         },
         {
@@ -925,7 +1581,11 @@
           "groups": [
             {
               "heading": "a. Collected on Google OAuth sign-in",
-              "items": ["Email address", "Name (nickname)", "Profile image URL"]
+              "items": [
+                "Email address",
+                "Name (nickname)",
+                "Profile image URL"
+              ]
             },
             {
               "heading": "b. Collected automatically during use",
@@ -951,8 +1611,12 @@
           ],
           "listType": "bullet",
           "list": [
-            { "text": "Sign-in records: until the account is deleted" },
-            { "text": "Access logs: 3 months" }
+            {
+              "text": "Sign-in records: until the account is deleted"
+            },
+            {
+              "text": "Access logs: 3 months"
+            }
           ]
         },
         {
@@ -977,13 +1641,23 @@
         },
         {
           "heading": "6. User Rights and How to Exercise Them",
-          "body": ["Users may exercise the following rights at any time."],
+          "body": [
+            "Users may exercise the following rights at any time."
+          ],
           "listType": "bullet",
           "list": [
-            { "text": "Request access to personal information" },
-            { "text": "Request correction or deletion of personal information" },
-            { "text": "Request suspension of processing" },
-            { "text": "Request account deletion" }
+            {
+              "text": "Request access to personal information"
+            },
+            {
+              "text": "Request correction or deletion of personal information"
+            },
+            {
+              "text": "Request suspension of processing"
+            },
+            {
+              "text": "Request account deletion"
+            }
           ],
           "footer": [
             "You can exercise these rights through the contact below, and we will act without delay."
