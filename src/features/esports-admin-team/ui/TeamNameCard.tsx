@@ -27,7 +27,7 @@ import {
 } from "../model/teamForm";
 
 /** 현재 이름. 개명은 이력을 남기고(지금 이름은 지나간 이름으로), 오입력 정정은 이력 없이 고친다. */
-export default function TeamNameCard({ team }: { team: EsportsTeam }) {
+export default function TeamNameCard({ team }: Readonly<{ team: EsportsTeam }>) {
   const t = useTranslations("esportsAdmin.team.currentName");
   const tf = useTranslations("esportsAdmin.teams.fields");
   const [mode, setMode] = useState<TeamNameMode | null>(null);
@@ -89,7 +89,7 @@ function LogoPreview({ url, dark }: { url: string | null; dark?: boolean }) {
   );
 }
 
-function TeamNameForm({ team, mode, onDone }: { team: EsportsTeam; mode: TeamNameMode; onDone: () => void }) {
+function TeamNameForm({ team, mode, onDone }: Readonly<{ team: EsportsTeam; mode: TeamNameMode; onDone: () => void }>) {
   const t = useTranslations("esportsAdmin.team.currentName");
   const tf = useTranslations("esportsAdmin.teams.fields");
   const tt = useTranslations("esportsAdmin.teams");

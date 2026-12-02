@@ -20,7 +20,7 @@ import { PersonAdminHeader } from "./PersonAdminHeader";
 import { PersonTabs } from "./PersonTabs";
 
 /** 인물 계약: 사건 입력 · 계약 원본 정정·삭제 · 커리어 사건 삭제. */
-export default function AdminPersonContractsView({ personId }: { personId: string }) {
+export default function AdminPersonContractsView({ personId }: Readonly<{ personId: string }>) {
   const t = useTranslations("esportsAdmin.person");
   const tl = useTranslations("esportsAdmin.contracts.list");
   const profileQuery = usePersonProfile(personId);

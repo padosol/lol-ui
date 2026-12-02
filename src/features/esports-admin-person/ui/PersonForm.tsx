@@ -31,7 +31,7 @@ interface PersonFormProps {
 }
 
 /** 인물 등록·기본 정보 수정. 수정은 전체 덮어쓰기다. */
-export default function PersonForm({ profile, onDone, onCancel }: PersonFormProps) {
+export default function PersonForm({ profile, onDone, onCancel }: Readonly<PersonFormProps>) {
   const t = useTranslations("esportsAdmin.persons");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");

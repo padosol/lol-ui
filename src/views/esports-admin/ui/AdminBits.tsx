@@ -15,7 +15,7 @@ const TONE = {
 
 export type BadgeTone = keyof typeof TONE;
 
-export function Badge({ tone = "muted", children }: { tone?: BadgeTone; children: ReactNode }) {
+export function Badge({ tone = "muted", children }: Readonly<{ tone?: BadgeTone; children: ReactNode }>) {
   return (
     <span
       className={`inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-xs font-semibold ${TONE[tone]}`}
@@ -37,12 +37,12 @@ export function LoadState({
   empty,
   emptyText,
   children,
-}: {
+}: Readonly<{
   query: QueryLike;
   empty: boolean;
   emptyText: ReactNode;
   children: ReactNode;
-}) {
+}>) {
   const tc = useTranslations("esportsAdmin.common");
   if (query.isPending) {
     return <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{tc("loading")}</p>;
@@ -67,12 +67,12 @@ export function TeamTile({
   imageUrl,
   size = 28,
   dim,
-}: {
+}: Readonly<{
   code: string;
   imageUrl?: string | null;
   size?: number;
   dim?: boolean;
-}) {
+}>) {
   if (imageUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- 관리자 미리보기, 외부 URL 그대로

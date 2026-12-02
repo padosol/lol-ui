@@ -32,7 +32,7 @@ export function countryName(code: string | null, locale: string): string | null 
   }
 }
 
-export function PersonAvatar({ name, imageUrl, size = 28 }: { name: string; imageUrl: string | null; size?: number }) {
+export function PersonAvatar({ name, imageUrl, size = 28 }: Readonly<{ name: string; imageUrl: string | null; size?: number }>) {
   if (imageUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- 관리자 미리보기, 외부 URL 그대로
@@ -55,11 +55,11 @@ export function PersonAdminHeader({
   profile,
   teamsById,
   tabs,
-}: {
+}: Readonly<{
   profile: PersonProfile;
   teamsById: Map<string, EsportsTeam>;
   tabs?: ReactNode;
-}) {
+}>) {
   const t = useTranslations("esportsAdmin.person");
   const tc = useTranslations("esportsAdmin.common");
   const tStatus = useTranslations("domain.esports.personStatus");

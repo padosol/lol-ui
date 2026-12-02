@@ -5,7 +5,7 @@ import { adminEsportsHref } from "@/entities/esports";
 import { Link } from "@/shared/i18n/navigation";
 
 /** 인물 관리 두 탭: 기본 정보·소환사 계정 / 계약(사건 입력·정정). */
-export function PersonTabs({ personId, active }: { personId: string; active: "basic" | "contracts" }) {
+export function PersonTabs({ personId, active }: Readonly<{ personId: string; active: "basic" | "contracts" }>) {
   const t = useTranslations("esportsAdmin.person.tabs");
   const items = [
     { key: "basic", href: adminEsportsHref.person(personId) },

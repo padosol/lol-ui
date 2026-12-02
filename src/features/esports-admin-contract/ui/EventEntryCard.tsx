@@ -39,7 +39,7 @@ interface EventEntryCardProps {
 }
 
 /** 계약 사건 입력. date 는 효력 발생일이고 지난 날짜·미래 날짜 모두 받는다. 계약 규칙은 서버가 판단한다. */
-export default function EventEntryCard({ personId, teams, contracts, contractsLoading }: EventEntryCardProps) {
+export default function EventEntryCard({ personId, teams, contracts, contractsLoading }: Readonly<EventEntryCardProps>) {
   const t = useTranslations("esportsAdmin.contracts.events");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");
@@ -63,6 +63,9 @@ export default function EventEntryCard({ personId, teams, contracts, contractsLo
 
   const sortedTeams = useMemo(() => [...teams].sort((a, b) => a.name.localeCompare(b.name)), [teams]);
   const loans = activeLoanContracts(contracts);
+  let loanHint = t("hints.loanContract");
+  if (contractsLoading) loanHint = tc("loading");
+  else if (loans.length === 0) loanHint = t("hints.noLoan");
   const teamName = (id: string) => teams.find((x) => x.teamId === id)?.name ?? id;
 
   const pick = (k: EventKind) => {
@@ -158,9 +161,7 @@ export default function EventEntryCard({ personId, teams, contracts, contractsLo
               label={t("fields.loanContract")}
               htmlFor="e-loan"
               required
-              hint={
-                contractsLoading ? tc("loading") : loans.length === 0 ? t("hints.noLoan") : t("hints.loanContract")
-              }
+              hint={loanHint}
               error={errors.loanContractId?.message}
               className="sm:col-span-2"
             >

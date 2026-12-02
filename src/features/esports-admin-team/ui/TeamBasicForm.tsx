@@ -33,7 +33,7 @@ interface TeamBasicFormProps {
 }
 
 /** 기본 정보: 리그·상위 팀·창단일(PUT 은 이 셋만 받는다). 하위 팀이 있으면 상위 팀을 막는다. */
-export default function TeamBasicForm({ team, teams, leagues }: TeamBasicFormProps) {
+export default function TeamBasicForm({ team, teams, leagues }: Readonly<TeamBasicFormProps>) {
   const t = useTranslations("esportsAdmin.team.basic");
   const tf = useTranslations("esportsAdmin.teams.fields");
   const tc = useTranslations("esportsAdmin.common");
