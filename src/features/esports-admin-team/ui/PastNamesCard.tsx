@@ -34,7 +34,7 @@ import {
 } from "../model/teamForm";
 
 /** 지나간 이름. 공개 팀 상세의 pastNames(validFrom 내림차순)를 그대로 쓰고, 그 줄에서 고치거나 지운다. */
-export default function PastNamesCard({ teamId, pastNames }: { teamId: string; pastNames: EsportsTeamName[] }) {
+export default function PastNamesCard({ teamId, pastNames }: Readonly<{ teamId: string; pastNames: EsportsTeamName[] }>) {
   const t = useTranslations("esportsAdmin.team.pastNames");
   const tc = useTranslations("esportsAdmin.common");
   const [editing, setEditing] = useState<number | null>(null);
@@ -139,11 +139,11 @@ function PastNameForm({
   teamId,
   history,
   onDone,
-}: {
+}: Readonly<{
   teamId: string;
   history: EsportsTeamName;
   onDone: () => void;
-}) {
+}>) {
   const t = useTranslations("esportsAdmin.team.pastNames");
   const tf = useTranslations("esportsAdmin.teams.fields");
   const tt = useTranslations("esportsAdmin.teams");

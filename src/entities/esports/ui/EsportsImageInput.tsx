@@ -41,7 +41,7 @@ export function EsportsImageInput({
   dark,
   shape = "logo",
   "aria-describedby": describedBy,
-}: EsportsImageInputProps) {
+}: Readonly<EsportsImageInputProps>) {
   const t = useTranslations("esportsAdmin.image");
   const [problem, setProblem] = useState<string | null>(null);
   const upload = useMutation({
@@ -74,6 +74,10 @@ export function EsportsImageInput({
     setProblem(null);
     onChange("");
   };
+
+  let pickLabel = t("choose");
+  if (busy) pickLabel = t("uploading");
+  else if (value) pickLabel = t("change");
 
   return (
     <div className="flex items-center gap-3">
@@ -116,7 +120,7 @@ export function EsportsImageInput({
             ) : (
               <Upload aria-hidden="true" className="size-4" />
             )}
-            {busy ? t("uploading") : value ? t("change") : t("choose")}
+            {pickLabel}
           </label>
           {value && !busy && (
             <Button size="sm" variant="text" onClick={remove}>
