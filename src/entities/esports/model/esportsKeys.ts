@@ -1,4 +1,4 @@
-import type { PersonSearchParams, TeamListParams } from "../types";
+import type { AdminPersonSearchParams, PersonSearchParams, TeamListParams } from "../types";
 
 /**
  * e스포츠 쿼리 키. 관리자 화면에서 무엇이든 바꾸면 `esportsKeys.all` 을 통째로 무효화한다 —
@@ -20,6 +20,7 @@ export const esportsKeys = {
   summonerPerson: (puuid: string) => [...esportsKeys.all, "summoner", puuid, "person"] as const,
   admin: {
     all: () => [...esportsKeys.all, "admin"] as const,
+    persons: (params: AdminPersonSearchParams = {}) => [...esportsKeys.admin.all(), "persons", params] as const,
     summonerLinks: (personId: string) =>
       [...esportsKeys.admin.all(), "person", personId, "summoners"] as const,
     contracts: (personId: string) =>
