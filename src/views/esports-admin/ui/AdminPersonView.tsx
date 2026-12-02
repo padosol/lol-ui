@@ -9,6 +9,7 @@ import { getApiErrorStatus } from "@/shared/api/error";
 import { Link, useRouter } from "@/shared/i18n/navigation";
 import { LoadState } from "./AdminBits";
 import { PersonAdminHeader } from "./PersonAdminHeader";
+import { PersonTabs } from "./PersonTabs";
 
 /** 인물 기본 정보·소환사 계정·삭제. */
 export default function AdminPersonView({ personId }: Readonly<{ personId: string }>) {
@@ -35,7 +36,11 @@ export default function AdminPersonView({ personId }: Readonly<{ personId: strin
     <LoadState query={profileQuery} empty={false} emptyText="">
       {profile && (
         <>
-          <PersonAdminHeader profile={profile} teamsById={teamsById} />
+          <PersonAdminHeader
+            profile={profile}
+            teamsById={teamsById}
+            tabs={<PersonTabs personId={personId} active="basic" />}
+          />
           <div className="flex flex-col gap-6">
             <PersonForm
               key={[profile.nickName, profile.realName, profile.realNameEng, profile.birthDate, profile.nationality, profile.imageUrl].join("|")}

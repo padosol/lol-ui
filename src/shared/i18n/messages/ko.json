@@ -787,13 +787,133 @@
       "delete": {
         "title": "인물 삭제",
         "description": "계약·사건·소환사 연결이 하나라도 있으면 삭제할 수 없습니다. 잘못 등록한 인물을 지울 때만 씁니다."
-      }
+      },
+      "contracts": "계약"
     },
     "contracts": {
-      "title": "계약"
+      "title": "계약",
+      "events": {
+        "title": "사건 입력",
+        "description": "효력 발생일 기준으로 서버가 계약을 끝내고 새로 만듭니다. 사건마다 입력 칸이 다릅니다.",
+        "kindLegend": "사건 종류",
+        "groups": {
+          "contract": "계약",
+          "career": "커리어"
+        },
+        "kinds": {
+          "SIGNING": "입단",
+          "RENEWAL": "재계약",
+          "TRANSFER": "이적",
+          "MOVE": "팀 내 이동",
+          "LOAN": "임대",
+          "LOAN_RECALL": "임대 복귀",
+          "RELEASE": "방출",
+          "RETIREMENT": "은퇴",
+          "UNRETIREMENT": "은퇴 번복",
+          "HIATUS": "활동 중단",
+          "RETURN": "활동 복귀"
+        },
+        "help": {
+          "SIGNING": "입단 — 고른 팀과 새 계약을 만듭니다.",
+          "RENEWAL": "재계약 — 같은 팀의 지금 계약을 효력 발생일 전날로 끝내고 이어지는 새 계약을 만듭니다.",
+          "TRANSFER": "이적 — 효력 발생일에 진행 중인 계약을 그 전날로 끝내고, 고른 팀과 새 계약을 만듭니다.",
+          "MOVE": "팀 내 이동 — 같은 조직 안에서 콜업·샌드다운·역할·포지션을 바꿉니다. 만료일은 직전 계약 것을 잇습니다.",
+          "LOAN": "임대 — 원 계약은 그대로 두고 고른 팀으로 임대 계약을 만듭니다.",
+          "LOAN_RECALL": "임대 복귀 — 진행 중인 임대 계약을 효력 발생일까지로 끝냅니다(그날이 마지막 날).",
+          "RELEASE": "방출 — 진행 중인 계약(임대 포함)을 효력 발생일까지로 끝냅니다.",
+          "RETIREMENT": "은퇴 — 진행 중인 계약을 효력 발생일까지로 끝내고 은퇴 사건을 남깁니다.",
+          "UNRETIREMENT": "은퇴 번복 — 은퇴 뒤 다시 선수로 뛸 수 있게 합니다.",
+          "HIATUS": "활동 중단 — 계약은 그대로 두고 활동 중단을 남깁니다.",
+          "RETURN": "활동 복귀 — 활동 중단을 끝냅니다."
+        },
+        "fields": {
+          "team": "팀",
+          "role": "역할",
+          "position": "포지션",
+          "date": "효력 발생일",
+          "endDate": "계약 만료일",
+          "loanContract": "임대 계약",
+          "reason": "중단 사유",
+          "note": "메모",
+          "sourceUrl": "출처 URL"
+        },
+        "hints": {
+          "position": "선수만 고릅니다. 감독·코치면 칸이 사라집니다.",
+          "positionLoan": "비우면 원 계약 포지션을 씁니다.",
+          "date": "지난 날짜, 발표 후 효력 전 날짜 모두 됩니다.",
+          "endDateOptional": "계약서상 만료일. 미공개면 비웁니다.",
+          "endDateLoan": "임대 만료일",
+          "loanContract": "진행 중인 임대 계약",
+          "noLoan": "진행 중인 임대 계약이 없습니다."
+        },
+        "select": "고르세요",
+        "reset": "초기화",
+        "submit": "기록",
+        "rejected": "기록하지 못했습니다",
+        "recorded": "기록했습니다: {kind}"
+      },
+      "list": {
+        "title": "계약 원본",
+        "description": "최신 계약이 위. 사건을 잘못 넣었을 때만 고칩니다.",
+        "issuesLink": "검증 결과 보기",
+        "empty": "계약이 없습니다.",
+        "columns": {
+          "id": "#",
+          "type": "유형",
+          "team": "팀",
+          "rolePosition": "역할·포지션",
+          "start": "시작",
+          "end": "만료",
+          "actualEnd": "실제 종료",
+          "endReason": "종료 사유",
+          "status": "상태"
+        },
+        "correct": "정정",
+        "correctTitle": "계약 #{id} 정정",
+        "correctWarning": "정정은 사건 규칙을 거치지 않습니다. 저장한 뒤 검증 결과를 확인하세요.",
+        "fields": {
+          "startDate": "시작일",
+          "endDate": "만료일",
+          "actualEndDate": "실제 종료일",
+          "endReason": "종료 사유",
+          "position": "포지션",
+          "note": "메모"
+        },
+        "endReasonHint": "실제 종료일과 짝으로 넣습니다."
+      },
+      "careerEvents": {
+        "title": "커리어 사건",
+        "description": "은퇴·은퇴 번복·활동 중단·활동 복귀. 계약과 따로 지웁니다.",
+        "empty": "커리어 사건이 없습니다.",
+        "columns": {
+          "date": "날짜",
+          "type": "종류",
+          "reason": "사유",
+          "note": "메모",
+          "source": "출처"
+        },
+        "sourceLink": "출처"
+      }
     },
     "rosterIssues": {
-      "title": "검증 결과"
+      "title": "검증 결과",
+      "summary": "문제 {count}건 · {kinds}종",
+      "zero": "문제 0건",
+      "description": "계약 규칙에 어긋난 기록입니다. 0건이 정상입니다.",
+      "checkedAt": "{time} 검사",
+      "recheck": "다시 검사",
+      "count": "{count}건",
+      "columns": {
+        "target": "대상",
+        "contract": "계약",
+        "team": "팀",
+        "date": "기준일"
+      },
+      "go": "이동",
+      "goContracts": "계약 보기",
+      "goTeam": "팀 보기",
+      "emptyTitle": "문제가 없습니다",
+      "emptyBody": "모든 계약과 팀명 이력이 규칙에 맞습니다."
     },
     "validation": {
       "required": "필수 항목입니다.",
@@ -886,7 +1006,12 @@
     "person": {
       "back": "인물 검색",
       "notFound": "인물을 찾을 수 없습니다.",
-      "noHistory": "이력 없음"
+      "noHistory": "이력 없음",
+      "tabs": {
+        "label": "인물 관리 메뉴",
+        "basic": "기본 정보·소환사 계정",
+        "contracts": "계약"
+      }
     },
     "summoners": {
       "title": "소환사 계정 {count}",

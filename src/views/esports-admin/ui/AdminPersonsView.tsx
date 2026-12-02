@@ -82,6 +82,7 @@ export default function AdminPersonsView() {
                     <th scope="col" className={TH}>{t("columns.nationality")}</th>
                     <th scope="col" className={TH}>{t("columns.status")}</th>
                     <th scope="col" className={TH}>{t("columns.team")}</th>
+                    <th scope="col" className={TH}><span className="sr-only">{t("contracts")}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -111,6 +112,14 @@ export default function AdminPersonsView() {
                         )}
                       </td>
                       <td className={TD}>{p.teamCode ?? <Dash />}</td>
+                      <td className={`${TD} text-right`}>
+                        <Link
+                          href={adminEsportsHref.personContracts(p.personId)}
+                          className="text-sm font-medium text-primary hover:underline"
+                        >
+                          {t("contracts")}
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
