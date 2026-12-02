@@ -4,11 +4,10 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Footer, Header, Navigation } from "@/widgets/layout";
-import { EsportsSectionTabs, LeagueTabs } from "@/widgets/esports-teams";
+import { EsportsMain, EsportsSectionTabs, LeagueTabs } from "@/widgets/esports-teams";
 import { StoveRowList } from "@/widgets/esports-stove-league";
 import {
   STOVE_FILTERS,
-  formatDotDate,
   leagueLabel,
   parseStoveQuery,
   stoveCounts,
@@ -84,21 +83,14 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
   const counts = useMemo(() => (stove ? stoveCounts(stove, organizationId) : null), [stove, organizationId]);
   const rows = useMemo(() => (stove ? stoveRows(stove, filter, organizationId) : []), [stove, filter, organizationId]);
 
-  const period = stove?.from
-    ? stove.to
-      ? t("range", { from: formatDotDate(stove.from), to: formatDotDate(stove.to) })
-      : t("since", { from: formatDotDate(stove.from) })
-    : null;
-
   return (
     <div className="flex min-h-screen flex-col bg-surface">
       <Header />
       <Navigation />
-      <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
+      <EsportsMain>
         <EsportsSectionTabs active="stoveLeague" />
         <header className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="sr-only">{t("title", { league: label })}</h1>
-          {period && <p className="text-xs text-on-surface-medium">{period}</p>}
           <LeagueTabs leagues={leagues} activeLeagueId={leagueId} hrefFor={stoveLeagueHref} />
         </header>
 
@@ -157,7 +149,7 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
             )}
           </>
         )}
-      </main>
+      </EsportsMain>
       <Footer />
     </div>
   );

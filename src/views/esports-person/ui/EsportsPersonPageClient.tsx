@@ -2,7 +2,7 @@
 
 import { Footer, Header, Navigation } from "@/widgets/layout";
 import { CareerTimeline, PersonHeader, RosterSwitcher } from "@/widgets/esports-person";
-import { EsportsSectionTabs } from "@/widgets/esports-teams";
+import { EsportsMain, EsportsSectionTabs } from "@/widgets/esports-teams";
 import {
   indexTeams,
   stoveLeagueHref,
@@ -46,7 +46,7 @@ export default function EsportsPersonPageClient({
     <div className="flex min-h-screen flex-col bg-surface">
       <Header />
       <Navigation />
-      <main className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col gap-4 px-4 py-8 sm:px-6">
+      <EsportsMain>
         {/* 돌아가는 길 — 스토브리그에서 왔으면 그 목록으로, 아니면 소속 리그의 팀 리스트로 */}
         <EsportsSectionTabs
           active={from ? "stoveLeague" : "teams"}
@@ -58,7 +58,7 @@ export default function EsportsPersonPageClient({
         {team && roster && <RosterSwitcher team={team} roster={roster} currentPersonId={profile.personId} />}
         <PersonHeader profile={profile} teamsById={teamsById} today={today} />
         <CareerTimeline career={career} teamsById={teamsById} today={today} />
-      </main>
+      </EsportsMain>
       <Footer />
     </div>
   );

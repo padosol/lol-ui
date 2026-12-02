@@ -71,5 +71,6 @@ describe("EsportsTeamPageClient 탭", () => {
 
     const lck = render(team("t1", "lck"));
     expect(tab(lck, "팀").getAttribute("href")).toBe("/esports");
+    expect(lck.querySelector("main")!.className).toContain("max-w-[1200px]");
   });
 });

@@ -676,8 +676,6 @@
     },
     "stoveLeague": {
       "title": "{league} off-season",
-      "since": "Since {from}",
-      "range": "{from} – {to}",
       "filters": "Move type",
       "filter": {
         "ALL": "All",

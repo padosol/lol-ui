@@ -676,8 +676,6 @@
     },
     "stoveLeague": {
       "title": "{league} 스토브리그",
-      "since": "{from}부터",
-      "range": "{from} ~ {to}",
       "filters": "이동 종류",
       "filter": {
         "ALL": "전체",

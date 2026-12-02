@@ -154,7 +154,10 @@ describe("StoveLeaguePageClient", () => {
     expect(rows[0]).toContain("~2029.11");
     expect(rows[1]).toContain("코치 → 감독");
     expect(rows[1]).toContain("만료일 미공개");
-    expect(container.textContent).toContain("2026.09.14부터");
+    // 기간 문구(2026.09.14부터)는 두지 않는다
+    expect(container.textContent).not.toContain("2026.09.14");
+    // e스포츠 화면은 모두 같은 너비
+    expect(container.querySelector("main")!.className).toContain("max-w-[1200px]");
   });
 
   it("FA 칸을 누르면 FA 만 — 해지는 계약 해지로", () => {

@@ -123,4 +123,10 @@ describe("EsportsPersonPageClient 탭", () => {
     expect(doc.querySelector('nav[aria-label="현재 위치"]')).toBeNull();
     expect(doc.querySelector("ol")).toBeNull();
   });
+
+  it("팀 리스트·스토브리그·팀 상세와 같은 너비", () => {
+    const doc = render("t1", null);
+
+    expect(doc.querySelector("main")!.className).toContain("max-w-[1200px]");
+  });
 });
