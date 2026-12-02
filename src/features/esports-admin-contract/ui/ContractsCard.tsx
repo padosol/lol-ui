@@ -16,6 +16,7 @@ import {
 import { getApiErrorMessage } from "@/shared/api/error";
 import {
   AdminCard,
+  AdminTableHead,
   Button,
   ErrorAlert,
   Field,
@@ -24,7 +25,6 @@ import {
   SelectInput,
   TABLE,
   TD,
-  TH,
   TextInput,
 } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
@@ -86,22 +86,22 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
           <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className={TABLE}>
+            <table className={`${TABLE} min-w-[1120px]`}>
               <caption className="sr-only">{t("title")}</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className={TH}>{t("columns.id")}</th>
-                  <th scope="col" className={TH}>{t("columns.type")}</th>
-                  <th scope="col" className={TH}>{t("columns.team")}</th>
-                  <th scope="col" className={TH}>{t("columns.rolePosition")}</th>
-                  <th scope="col" className={TH}>{t("columns.start")}</th>
-                  <th scope="col" className={TH}>{t("columns.end")}</th>
-                  <th scope="col" className={TH}>{t("columns.actualEnd")}</th>
-                  <th scope="col" className={TH}>{t("columns.endReason")}</th>
-                  <th scope="col" className={TH}>{t("columns.status")}</th>
-                  <th scope="col" className={TH}><span className="sr-only">{t("correct")}</span></th>
-                </tr>
-              </thead>
+              <AdminTableHead
+                columns={[
+                  { id: "id", label: t("columns.id"), width: "w-[56px]" },
+                  { id: "type", label: t("columns.type"), width: "w-[120px]" },
+                  { id: "team", label: t("columns.team") },
+                  { id: "rolePosition", label: t("columns.rolePosition"), width: "w-[152px]" },
+                  { id: "start", label: t("columns.start"), width: "w-[104px]" },
+                  { id: "end", label: t("columns.end"), width: "w-[104px]" },
+                  { id: "actualEnd", label: t("columns.actualEnd"), width: "w-[104px]" },
+                  { id: "endReason", label: t("columns.endReason"), width: "w-[128px]" },
+                  { id: "status", label: t("columns.status"), width: "w-[104px]" },
+                  { id: "actions", label: t("correct"), width: "w-[144px]", srOnly: true },
+                ]}
+              />
               <tbody>
                 {rows.map((c) => {
                   const isEditing = editing === c.contractId;
@@ -118,7 +118,7 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
                         <td className={`${TD} whitespace-nowrap`}>{dotDate(c.startDate)}</td>
                         <td className={`${TD} whitespace-nowrap`}>{dotDate(c.endDate) ?? dash}</td>
                         <td className={`${TD} whitespace-nowrap`}>{dotDate(c.actualEndDate) ?? dash}</td>
-                        <td className={`${TD} whitespace-nowrap`}>{c.endReason ? tEnd(c.endReason) : dash}</td>
+                        <td className={TD}>{c.endReason ? tEnd(c.endReason) : dash}</td>
                         <td className={TD}>
                           <span
                             className={`inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-xs font-semibold ${STATUS_CLASS[c.status]}`}

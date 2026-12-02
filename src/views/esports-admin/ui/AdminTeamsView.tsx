@@ -94,8 +94,17 @@ export default function AdminTeamsView() {
         <AdminCard id="teams-title" title={t("listTitle", { count: rows.length })} description={t("description")} flush>
           <LoadState query={teamsQuery} empty={rows.length === 0} emptyText={t("empty")}>
             <div className="overflow-x-auto">
-              <table className={TABLE}>
+              <table className={`${TABLE} min-w-[960px]`}>
                 <caption className="sr-only">{t("title")}</caption>
+                <colgroup>
+                  <col />
+                  <col className="w-[136px]" />
+                  <col className="w-[80px]" />
+                  <col className="w-[120px]" />
+                  <col className="w-[140px]" />
+                  <col className="w-[104px]" />
+                  <col className="w-[184px]" />
+                </colgroup>
                 <thead>
                   <tr>
                     <th scope="col" className={TH}>{t("columns.team")}</th>

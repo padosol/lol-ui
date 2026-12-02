@@ -16,13 +16,13 @@ import {
 import { getApiErrorMessage, getApiErrorStatus } from "@/shared/api/error";
 import {
   AdminCard,
+  AdminTableHead,
   Button,
   ErrorAlert,
   Field,
   InlineConfirm,
   TABLE,
   TD,
-  TH,
   TextInput,
 } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
@@ -52,16 +52,16 @@ export default function PastNamesCard({ teamId, pastNames }: Readonly<{ teamId: 
         <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className={TABLE}>
+          <table className={`${TABLE} min-w-[600px]`}>
             <caption className="sr-only">{t("title")}</caption>
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>{t("columns.period")}</th>
-                <th scope="col" className={TH}>{t("columns.name")}</th>
-                <th scope="col" className={TH}>{t("columns.code")}</th>
-                <th scope="col" className={TH}><span className="sr-only">{tc("edit")}</span></th>
-              </tr>
-            </thead>
+            <AdminTableHead
+              columns={[
+                { id: "period", label: t("columns.period"), width: "w-[208px]" },
+                { id: "name", label: t("columns.name") },
+                { id: "code", label: t("columns.code"), width: "w-[96px]" },
+                { id: "actions", label: tc("edit"), width: "w-[144px]", srOnly: true },
+              ]}
+            />
             <tbody>
               {pastNames.map((h) => (
                 <Fragment key={h.historyId}>

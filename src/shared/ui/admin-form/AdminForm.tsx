@@ -222,8 +222,9 @@ export function InlineConfirm({
   pending?: boolean;
 }>) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <span className="text-xs text-error">{question}</span>
+    // 좁은 고정 칸(표의 작업 칸)에서는 질문이 윗줄, 버튼이 아랫줄로 접힌다
+    <span className="inline-flex flex-wrap items-center justify-end gap-1.5">
+      <span className="whitespace-nowrap text-xs text-error">{question}</span>
       <Button size="sm" onClick={onCancel} disabled={pending}>
         {cancelLabel}
       </Button>
@@ -235,7 +236,44 @@ export function InlineConfirm({
 }
 
 /** 표 공통 클래스. */
-/** relative: 표 안의 sr-only(absolute) 글자가 가로 스크롤 상자 밖으로 빠져 문서 폭을 늘리지 않게 한다. */
-export const TABLE = "relative w-full border-collapse text-sm tabular-nums";
+/**
+ * relative: 표 안의 sr-only(absolute) 글자가 가로 스크롤 상자 밖으로 빠져 문서 폭을 늘리지 않게 한다.
+ * table-fixed: 칸 너비는 표마다 <colgroup> 으로 정한다 — 내용 길이로 정하면 검색·페이지를 넘길 때마다 칸이 움직인다.
+ * 표마다 min-w-[…] 를 함께 줘, 좁은 화면에서는 칸을 줄이지 않고 가로로 스크롤한다.
+ */
+export const TABLE = "relative w-full table-fixed border-collapse text-sm tabular-nums";
 export const TH = "whitespace-nowrap bg-surface-2 px-3 py-2 text-left text-xs font-medium text-on-surface-medium";
-export const TD = "border-t border-divider px-3 py-2.5 align-middle text-on-surface";
+/** 고정 칸을 넘는 긴 ID·이름은 칸 안에서 줄을 바꾼다(옆 칸으로 넘치지 않게). */
+export const TD = "border-t border-divider px-3 py-2.5 align-middle text-on-surface [overflow-wrap:anywhere]";
+
+export interface AdminTableColumn {
+  /** 칸 식별자(React key). */
+  id: string;
+  label: ReactNode;
+  /** 칸 너비 클래스(예: w-[88px]). 비우면 남는 폭을 가져간다. */
+  width?: string;
+  /** 작업 칸처럼 제목을 화면 낭독기에만 들려줄 때 */
+  srOnly?: boolean;
+}
+
+/** 표 머리: <colgroup> 으로 칸 너비를 고정하고(TABLE 의 table-fixed 와 짝), 같은 순서로 제목 줄을 그린다. */
+export function AdminTableHead({ columns }: Readonly<{ columns: readonly AdminTableColumn[] }>) {
+  return (
+    <>
+      <colgroup>
+        {columns.map((c) => (
+          <col key={c.id} className={c.width} />
+        ))}
+      </colgroup>
+      <thead>
+        <tr>
+          {columns.map((c) => (
+            <th key={c.id} scope="col" className={TH}>
+              {c.srOnly ? <span className="sr-only">{c.label}</span> : c.label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+    </>
+  );
+}
