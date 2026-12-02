@@ -75,7 +75,7 @@ export default function TeamNameCard({ team }: Readonly<{ team: EsportsTeam }>) 
   );
 }
 
-function LogoPreview({ url, dark }: { url: string | null; dark?: boolean }) {
+function LogoPreview({ url, dark }: Readonly<{ url: string | null; dark?: boolean }>) {
   if (!url) return "—";
   return (
     <span
