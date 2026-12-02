@@ -610,6 +610,11 @@
       "logo": "{name} logo",
       "photo": "Photo of {name}"
     },
+    "sections": {
+      "label": "Esports menu",
+      "teams": "Teams",
+      "stoveLeague": "Off-season"
+    },
     "list": {
       "eyebrow": "e-sports",
       "title": "{league} teams",
@@ -671,9 +676,40 @@
       "tenure": "Time at {team}"
     },
     "stoveLeague": {
-      "title": "Off-season",
-      "freeAgents": "Free agents",
-      "expiring": "Expiring contracts"
+      "title": "{league} off-season",
+      "since": "Since {from}",
+      "range": "{from} – {to}",
+      "filters": "Move type",
+      "filter": {
+        "ALL": "All",
+        "TRANSFER": "Transfers",
+        "RENEWAL": "Re-signings",
+        "CALL_UP": "Call-ups",
+        "FREE_AGENT": "Free agents",
+        "RETIRE": "Retired"
+      },
+      "type": {
+        "RENEWAL": "Re-signed",
+        "TRANSFER": "Transfer",
+        "JOIN": "Signed",
+        "CALL_UP": "Call-up",
+        "SEND_DOWN": "Sent down",
+        "RETIRE": "Retired",
+        "FREE_AGENT": "FA"
+      },
+      "teamFilter": "Team",
+      "allTeams": "All teams",
+      "until": "until {date}",
+      "untilUnknown": "End date undisclosed",
+      "newcomer": "New face",
+      "expired": "Contract expired {date}",
+      "released": "Contract terminated {date}",
+      "retiredOn": "Retired {date}",
+      "roleChange": "{from} → {to}",
+      "listLabel": "{filter}: {count}",
+      "empty": "No moves announced yet",
+      "noSeason": "The off-season hasn't started — no season has ended yet",
+      "unavailable": "Couldn't load the off-season"
     },
     "badge": {
       "viewProfile": "View {name}'s profile"
@@ -889,8 +925,8 @@
       "description": "Current team and career of {name}."
     },
     "stoveLeague": {
-      "title": "Off-season Free Agents & Expiring Contracts | METAPICK.ME",
-      "description": "Free agents and players with expiring contracts during the off-season."
+      "title": "Off-season Transfers, Re-signings & Free Agents | METAPICK.ME",
+      "description": "LCK off-season transfers, re-signings and free agents by date."
     },
     "esportsAdmin": {
       "title": "Esports Admin | METAPICK.ME"
@@ -989,7 +1025,9 @@
           "heading": "Article 3 (Effect and Amendment of the Terms)",
           "listType": "number",
           "list": [
-            { "text": "These Terms take effect when posted within the Service." },
+            {
+              "text": "These Terms take effect when posted within the Service."
+            },
             {
               "text": "The Service may amend these Terms where there is a reasonable ground to do so, and will announce any amendment within the Service."
             },
@@ -1000,14 +1038,26 @@
         },
         {
           "heading": "Article 4 (Provision of the Service)",
-          "body": ["The Service provides the following features."],
+          "body": [
+            "The Service provides the following features."
+          ],
           "listType": "bullet",
           "list": [
-            { "text": "League of Legends summoner match lookup" },
-            { "text": "Champion statistics and analysis" },
-            { "text": "Patch note information" },
-            { "text": "Leaderboard information" },
-            { "text": "Other features the Service may develop" }
+            {
+              "text": "League of Legends summoner match lookup"
+            },
+            {
+              "text": "Champion statistics and analysis"
+            },
+            {
+              "text": "Patch note information"
+            },
+            {
+              "text": "Leaderboard information"
+            },
+            {
+              "text": "Other features the Service may develop"
+            }
           ]
         },
         {
@@ -1112,10 +1162,18 @@
           ],
           "listType": "bullet",
           "list": [
-            { "text": "Member identification and sign-in authentication" },
-            { "text": "Providing the League of Legends match-lookup service" },
-            { "text": "Usage analytics and quality improvement" },
-            { "text": "Preventing abuse and maintaining service stability" }
+            {
+              "text": "Member identification and sign-in authentication"
+            },
+            {
+              "text": "Providing the League of Legends match-lookup service"
+            },
+            {
+              "text": "Usage analytics and quality improvement"
+            },
+            {
+              "text": "Preventing abuse and maintaining service stability"
+            }
           ]
         },
         {
@@ -1123,7 +1181,11 @@
           "groups": [
             {
               "heading": "a. Collected on Google OAuth sign-in",
-              "items": ["Email address", "Name (nickname)", "Profile image URL"]
+              "items": [
+                "Email address",
+                "Name (nickname)",
+                "Profile image URL"
+              ]
             },
             {
               "heading": "b. Collected automatically during use",
@@ -1149,8 +1211,12 @@
           ],
           "listType": "bullet",
           "list": [
-            { "text": "Sign-in records: until the account is deleted" },
-            { "text": "Access logs: 3 months" }
+            {
+              "text": "Sign-in records: until the account is deleted"
+            },
+            {
+              "text": "Access logs: 3 months"
+            }
           ]
         },
         {
@@ -1175,13 +1241,23 @@
         },
         {
           "heading": "6. User Rights and How to Exercise Them",
-          "body": ["Users may exercise the following rights at any time."],
+          "body": [
+            "Users may exercise the following rights at any time."
+          ],
           "listType": "bullet",
           "list": [
-            { "text": "Request access to personal information" },
-            { "text": "Request correction or deletion of personal information" },
-            { "text": "Request suspension of processing" },
-            { "text": "Request account deletion" }
+            {
+              "text": "Request access to personal information"
+            },
+            {
+              "text": "Request correction or deletion of personal information"
+            },
+            {
+              "text": "Request suspension of processing"
+            },
+            {
+              "text": "Request account deletion"
+            }
           ],
           "footer": [
             "You can exercise these rights through the contact below, and we will act without delay."

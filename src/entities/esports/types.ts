@@ -330,6 +330,65 @@ export interface TeamListParams {
   includeDisbanded?: boolean;
 }
 
+/**
+ * 스토브리그 이동 유형 — 계약 종류가 아니라 직전 소속과 새 소속을 비교해 서버가 정한다.
+ * JOIN 은 직전 소속이 없다(리그 밖에서 왔거나 오래 쉬었다). SEND_DOWN 은 1군 → 같은 구단 2군.
+ */
+export const STOVE_MOVE_TYPES = ["RENEWAL", "TRANSFER", "JOIN", "CALL_UP", "SEND_DOWN"] as const;
+export type StoveMoveType = (typeof STOVE_MOVE_TYPES)[number];
+
+export interface StoveMove {
+  personId: string;
+  nickName: string;
+  imageUrl: string | null;
+  role: EsportsRole;
+  position: EsportsPosition | null;
+  type: StoveMoveType;
+  /** 새 계약 시작일 = 발표일 */
+  date: LocalDate;
+  /** null = 직전 소속 없음(영입) */
+  fromTeamId: string | null;
+  fromRole: EsportsRole | null;
+  toTeamId: string;
+  /** 새 계약 마지막 날. null = 미공개 */
+  lastDay: LocalDate | null;
+}
+
+/** 계약이 끝났고 아직 새 계약이 없는 사람 */
+export interface StoveFreeAgent {
+  personId: string;
+  nickName: string;
+  imageUrl: string | null;
+  role: EsportsRole;
+  position: EsportsPosition | null;
+  lastTeamId: string;
+  lastDay: LocalDate;
+  /** EXPIRED(만료)·RELEASED(해지) 등 */
+  endReason: EndReason | null;
+}
+
+export interface StoveRetirement {
+  personId: string;
+  nickName: string;
+  imageUrl: string | null;
+  date: LocalDate;
+  lastTeamId: string;
+}
+
+/** 리그 스토브리그. 팀은 ID 로만 오고 teams 에 한 번씩 담긴다. 끝난 시즌이 없으면 from 이 null. */
+export interface StoveLeague {
+  leagueId: string;
+  /** 가장 최근에 끝난 시즌의 다음 날 */
+  from: LocalDate | null;
+  /** 다음 시즌 시작 전날. null = 끝이 없다 */
+  to: LocalDate | null;
+  /** 날짜 내림차순 */
+  moves: StoveMove[];
+  freeAgents: StoveFreeAgent[];
+  retirements: StoveRetirement[];
+  teams: EsportsTeam[];
+}
+
 // ---------------------------------------------------------------------------
 // 관리자 응답 — /api/v1/admin/esports/** (ADMIN)
 // ---------------------------------------------------------------------------

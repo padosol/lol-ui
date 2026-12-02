@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { esportsHomeHref, esportsPersonHref, esportsTeamHref } from "./routes";
+import { esportsHomeHref, esportsPersonHref, esportsTeamHref, stoveLeagueHref } from "./routes";
 
 describe("esportsHomeHref", () => {
   it("리그를 고르지 않으면 e-sports 첫 화면이다", () => {
@@ -12,6 +12,13 @@ describe("esportsHomeHref", () => {
 
   it("리그 ID 의 특수 문자를 인코딩한다", () => {
     expect(esportsHomeHref("a b&c")).toBe("/esports?league=a%20b%26c");
+  });
+});
+
+describe("stoveLeagueHref", () => {
+  it("리그를 고르지 않으면 쿼리 없이, 고르면 league 쿼리로", () => {
+    expect(stoveLeagueHref()).toBe("/esports/stove-league");
+    expect(stoveLeagueHref("lck_cl")).toBe("/esports/stove-league?league=lck_cl");
   });
 });
 

@@ -12,6 +12,7 @@ import type {
   PersonSearchParams,
   PersonSummary,
   SeasonRosterRow,
+  StoveLeague,
   TeamListParams,
   TeamMember,
   TeamRoster,
@@ -87,6 +88,11 @@ export function getSeasonRosters(
   client: AxiosInstance = apiClient
 ): Promise<SeasonRosterRow[]> {
   return get(client, `/v1/esports/seasons/${enc(seasonId)}/rosters`, teamId ? { teamId } : undefined);
+}
+
+/** 리그 스토브리그 — 가장 최근에 끝난 시즌 뒤의 이동·FA·은퇴. 리그가 없으면 404. */
+export function getStoveLeague(leagueId: string, client: AxiosInstance = apiClient): Promise<StoveLeague> {
+  return get(client, `/v1/esports/leagues/${enc(leagueId)}/stove-league`);
 }
 
 /** 인물 검색(nickName 순 고정). 포지션 필터는 서버에 없다. */

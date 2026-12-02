@@ -7,6 +7,7 @@ export {
   getTeamRoster,
   getTeamMembers,
   getSeasonRosters,
+  getStoveLeague,
   searchPersons,
   getPersonProfile,
   getPersonCareer,
@@ -95,6 +96,8 @@ export type { StartingLineup } from "./lib/lineup";
 export { buildCareerTimeline, tenurePeriod } from "./lib/career";
 export type { CareerItem, CareerRow } from "./lib/career";
 export { publicLeagues, pickLeague, leagueLabel, latestSeasonYear } from "./lib/leagues";
+export { STOVE_FILTERS, stoveFilterOf, stoveRows, stoveCounts, stoveTeamOptions } from "./lib/stove";
+export type { StoveFilter, StoveRow } from "./lib/stove";
 
 // ui
 export { default as TeamLogo } from "./ui/TeamLogo";
@@ -112,5 +115,6 @@ export {
   CAREER_EVENT_TYPES,
   HIATUS_REASONS,
   ROSTER_PROBLEMS,
+  STOVE_MOVE_TYPES,
 } from "./types";
 export type * from "./types";

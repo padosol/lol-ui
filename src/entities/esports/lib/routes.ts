@@ -22,9 +22,9 @@ export function esportsPersonHref(personId: string): string {
   return `/esports/persons/${enc(personId)}`;
 }
 
-/** 스토브리그(FA·계약 만료 예정) — MP-195 */
-export function stoveLeagueHref(): string {
-  return "/esports/stove-league";
+/** 스토브리그(이적·재계약·FA) — MP-195. 리그를 고르지 않으면 기본 리그 */
+export function stoveLeagueHref(leagueId?: string): string {
+  return leagueId ? `/esports/stove-league?league=${enc(leagueId)}` : "/esports/stove-league";
 }
 
 /** 관리자 화면 — MP-188~191 */
