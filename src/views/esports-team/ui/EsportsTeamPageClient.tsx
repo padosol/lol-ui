@@ -32,7 +32,7 @@ export default function EsportsTeamPageClient({
   roster,
   members,
   leagues,
-}: EsportsTeamPageClientProps) {
+}: Readonly<EsportsTeamPageClientProps>) {
   const t = useTranslations("esports.team");
   const { team, organizationTeams } = detail;
   const today = todayInSeoul();

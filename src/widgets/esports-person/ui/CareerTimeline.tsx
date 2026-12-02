@@ -46,7 +46,7 @@ const EVENT_TONE: Record<CareerEventType, string> = {
 };
 
 /** 커리어 — 소속 기간 카드(계약·사건 최신순)와, 어느 기간에도 들지 않는 사건 한 줄. */
-export default function CareerTimeline({ career, teamsById, today }: CareerTimelineProps) {
+export default function CareerTimeline({ career, teamsById, today }: Readonly<CareerTimelineProps>) {
   const t = useTranslations("esports.person");
   const items = buildCareerTimeline(career);
 
@@ -91,13 +91,13 @@ function TenureCard({
   position,
   teamsById,
   today,
-}: {
+}: Readonly<{
   tenure: Tenure;
   rows: CareerRow[];
   position: EsportsPosition | null;
   teamsById: Map<string, EsportsTeam>;
   today: LocalDate;
-}) {
+}>) {
   const t = useTranslations("esports.person");
   const tRole = useTranslations("domain.esports.role");
   const tPosition = useTranslations("domain.esports.position");
@@ -153,7 +153,7 @@ function TenureCard({
   );
 }
 
-function ContractRow({ contract, teamsById }: { contract: Contract; teamsById: Map<string, EsportsTeam> }) {
+function ContractRow({ contract, teamsById }: Readonly<{ contract: Contract; teamsById: Map<string, EsportsTeam> }>) {
   const t = useTranslations("esports.person");
   const tType = useTranslations("domain.esports.contractType");
   const tStatus = useTranslations("domain.esports.contractStatus");
@@ -163,11 +163,12 @@ function ContractRow({ contract, teamsById }: { contract: Contract; teamsById: M
 
   const teamLabel = teamsById.get(contract.teamId)?.name ?? contract.teamCode;
   const what = contract.position ? tPosition(contract.position) : tRole(contract.role);
-  const expiry = !contract.endDate
-    ? t("expiresUnknown")
-    : contract.actualEndDate && contract.actualEndDate !== contract.endDate
-      ? t("expiresEarly", { date: formatDotDate(contract.endDate), actual: formatDotDate(contract.actualEndDate) })
-      : t("expires", { date: formatDotDate(contract.endDate) });
+  let expiry = t("expiresUnknown");
+  if (contract.endDate && contract.actualEndDate && contract.actualEndDate !== contract.endDate) {
+    expiry = t("expiresEarly", { date: formatDotDate(contract.endDate), actual: formatDotDate(contract.actualEndDate) });
+  } else if (contract.endDate) {
+    expiry = t("expires", { date: formatDotDate(contract.endDate) });
+  }
 
   return (
     <li className={`${ROW} tabular-nums`}>
@@ -207,7 +208,7 @@ function ContractRow({ contract, teamsById }: { contract: Contract; teamsById: M
   );
 }
 
-function EventRow({ event }: { event: CareerEvent }) {
+function EventRow({ event }: Readonly<{ event: CareerEvent }>) {
   const tEvent = useTranslations("domain.esports.careerEventType");
   const tHiatus = useTranslations("domain.esports.hiatusReason");
   const detail = [event.reason ? tHiatus(event.reason) : null, event.note].filter(Boolean).join(" · ");
@@ -227,7 +228,7 @@ function EventRow({ event }: { event: CareerEvent }) {
   );
 }
 
-function Duration({ from, to }: { from: LocalDate; to: LocalDate }) {
+function Duration({ from, to }: Readonly<{ from: LocalDate; to: LocalDate }>) {
   const t = useTranslations("esports.person");
   const { years, months } = durationParts(from, to);
   if (years > 0 && months > 0) return <>{t("durationYearsMonths", { years, months })}</>;

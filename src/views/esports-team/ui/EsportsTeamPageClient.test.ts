@@ -3,27 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import ko from "@/shared/i18n/messages/ko.json";
-import type { EsportsLeague, EsportsTeam } from "@/entities/esports";
+import type { EsportsTeam } from "@/entities/esports";
+import { leagueFixture as league } from "@/entities/esports/lib/fixtures.test-util";
 import EsportsTeamPageClient from "./EsportsTeamPageClient";
 
 vi.mock("@/widgets/layout", () => ({ Header: () => null, Navigation: () => null, Footer: () => null }));
 vi.mock("@/shared/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => h("a", { href, ...rest }, children),
 }));
-
-function league(leagueId: string, sortOrder: number): EsportsLeague {
-  return {
-    leagueId,
-    name: leagueId.toUpperCase(),
-    nameAcronym: leagueId.toUpperCase(),
-    region: "KR",
-    international: false,
-    imageUrl: null,
-    darkImageUrl: null,
-    sortOrder,
-    active: true,
-  };
-}
 
 function team(teamId: string, homeLeagueId: string): EsportsTeam {
   return {

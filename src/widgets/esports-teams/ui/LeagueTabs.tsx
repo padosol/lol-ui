@@ -12,7 +12,7 @@ interface LeagueTabsProps {
 }
 
 /** 리그 전환(LCK / LCK CL). 첫 리그는 쿼리 없는 주소로 보내 주소가 하나로 모이게 한다. */
-export default function LeagueTabs({ leagues, activeLeagueId, hrefFor = esportsHomeHref }: LeagueTabsProps) {
+export default function LeagueTabs({ leagues, activeLeagueId, hrefFor = esportsHomeHref }: Readonly<LeagueTabsProps>) {
   const t = useTranslations("esports.list");
   if (leagues.length < 2) return null;
 

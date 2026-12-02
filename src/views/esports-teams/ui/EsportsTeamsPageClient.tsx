@@ -19,7 +19,7 @@ export default function EsportsTeamsPageClient({
   leagueId,
   teams,
   rosters,
-}: EsportsTeamsPageClientProps) {
+}: Readonly<EsportsTeamsPageClientProps>) {
   const t = useTranslations("esports.list");
   const league = leagues.find((item) => item.leagueId === leagueId) ?? null;
   const loaded = teams.flatMap((team) => rosters[team.teamId] ?? []);

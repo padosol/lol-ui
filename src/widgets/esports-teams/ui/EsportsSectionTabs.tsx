@@ -18,7 +18,7 @@ interface EsportsSectionTabsProps {
 }
 
 /** e스포츠 화면 위 탭 — 팀 리스트 / 스토브리그. 팀 상세·선수 상세에서는 돌아가는 길이기도 하다. */
-export default function EsportsSectionTabs({ active, hrefs }: EsportsSectionTabsProps) {
+export default function EsportsSectionTabs({ active, hrefs }: Readonly<EsportsSectionTabsProps>) {
   const t = useTranslations("esports.sections");
 
   return (

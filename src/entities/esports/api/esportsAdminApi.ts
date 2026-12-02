@@ -1,8 +1,9 @@
 import { apiClient } from "@/shared/api/client";
-import type { ApiResponse } from "@/shared/api/types";
+import type { ApiResponse, PageResponse } from "@/shared/api/types";
 import type {
   AdminLeague,
   AdminPerson,
+  AdminPersonSearchParams,
   AdminSeason,
   AdminSummonerLink,
   AdminTeam,
@@ -22,6 +23,7 @@ import type {
   LinkSummonerRequest,
   LoanRequest,
   MoveRequest,
+  PersonSummary,
   RenameTeamRequest,
   RosterIssue,
   TeamNameHistoryRequest,
@@ -34,7 +36,7 @@ import type {
 /**
  * 관리자 API — /api/v1/admin/esports/** (ADMIN, 쿠키 인증).
  *
- * - 목록 조회 API 는 따로 없다. 리그·시즌·팀·인물 목록과 팀 상세·커리어는 공개 조회(esportsApi)를 쓴다.
+ * - 목록 조회 API 는 인물 목록(`searchAdminPersons`)뿐이다. 리그·시즌·팀 목록과 팀 상세·커리어는 공개 조회(esportsApi)를 쓴다.
  * - 거부 사유는 errorCode(E400·E409)가 아니라 서버 문구로만 구분된다 → `getApiErrorMessage` 로 그대로 보여준다.
  * - DELETE 는 204·바디 없음이다.
  * - USER 가 부르면 403(ApiResponse 아닌 바디) 또는 401 이 올 수 있다. 화면은 둘 다 권한 없음으로 본다.
@@ -125,6 +127,32 @@ export function disbandTeam(teamId: string, body: DisbandTeamRequest): Promise<A
 }
 
 // --- 인물·소환사 연결 ----------------------------------------------------------
+
+/**
+ * 로고·인물 사진 업로드(multipart `file`). 전용 버킷에 올라가고 static.metapick.me/esports/... 공개 URL 을 돌려준다.
+ * 돌려받은 URL 을 등록·수정 요청의 imageUrl·darkImageUrl 에 넣는다. 형식·용량이 맞지 않으면 400.
+ */
+export async function uploadEsportsImage(file: File): Promise<string> {
+  const form = new FormData();
+  form.append("file", file);
+  // 클라이언트 기본 Content-Type(application/json)이 남으면 axios 가 FormData 를 JSON 으로 바꾼다.
+  // multipart/form-data 로 덮으면 브라우저가 boundary 를 붙여 보낸다.
+  const response = await apiClient.post<ApiResponse<{ url: string }>>(`${BASE}/images`, form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response.data.data.url;
+}
+
+/**
+ * 관리 목록(활동명 순). 공개 검색과 달리 검색어가 없어도 계약·사건 이력이 없는 인물까지 준다 —
+ * 그런 인물은 status·teamCode 가 null 이다.
+ */
+export async function searchAdminPersons(
+  params: AdminPersonSearchParams = {}
+): Promise<PageResponse<PersonSummary>> {
+  const response = await apiClient.get<ApiResponse<PageResponse<PersonSummary>>>(`${BASE}/persons`, { params });
+  return response.data.data;
+}
 
 export function createPerson(body: CreatePersonRequest): Promise<AdminPerson> {
   return post(`${BASE}/persons`, body);

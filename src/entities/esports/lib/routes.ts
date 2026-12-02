@@ -63,7 +63,7 @@ export function esportsPersonHref(personId: string, from?: StoveQuery): string {
   const path = `/esports/persons/${enc(personId)}`;
   if (!from) return path;
   const rest = stoveQueryString(from);
-  return `${path}?from=stove${rest ? `&${rest}` : ""}`;
+  return rest ? `${path}?from=stove&${rest}` : `${path}?from=stove`;
 }
 
 /** 스토브리그(이적·재계약·FA) — MP-195. 리그를 고르지 않으면 기본 리그, 칸·구단은 type·team 쿼리 */

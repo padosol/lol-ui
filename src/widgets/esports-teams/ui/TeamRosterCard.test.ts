@@ -84,7 +84,8 @@ describe("TeamRosterCard 칸 맞춤", () => {
 
   it("주전 줄의 포지션 칸은 고정 너비 — 가장 긴 'Support' 가 들어간다", () => {
     const doc = render(roster([]));
-    const rows = [...doc.querySelectorAll('[role="group"] > div')];
+    // 카드 안 마지막 목록이 주전 다섯 줄이다(코치진 목록이 있으면 그 앞에 온다)
+    const rows = [...doc.querySelectorAll("a > ul:last-of-type > li")];
 
     expect(rows).toHaveLength(5);
     for (const row of rows) expect(row.className).toContain("grid-cols-[56px_minmax(0,1fr)]");

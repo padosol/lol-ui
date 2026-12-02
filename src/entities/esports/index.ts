@@ -28,6 +28,8 @@ export {
   updateTeamNameHistory,
   deleteTeamNameHistory,
   disbandTeam,
+  uploadEsportsImage,
+  searchAdminPersons,
   createPerson,
   updatePerson,
   deletePerson,
@@ -68,6 +70,7 @@ export {
   useSummonerPerson,
 } from "./model/useEsportsQueries";
 export {
+  useAdminPersonSearch,
   usePersonSummonerLinks,
   usePersonContracts,
   useRosterIssues,
@@ -102,6 +105,23 @@ export type { CareerItem, CareerRow } from "./lib/career";
 export { publicLeagues, pickLeague, leagueLabel, latestSeasonYear, teamListHref } from "./lib/leagues";
 export { STOVE_FILTERS, stoveFilterOf, stoveRows, stoveCounts, stoveTeamOptions } from "./lib/stove";
 export type { StoveFilter, StoveRow } from "./lib/stove";
+
+export {
+  ADMIN_ID_PATTERNS,
+  blankToNull,
+  isIntegerText,
+  parseIntOrNull,
+  isOnOrAfter,
+  dotDate,
+  ESPORTS_IMAGE_TYPES,
+  ESPORTS_IMAGE_MAX_BYTES,
+  checkEsportsImageFile,
+  type EsportsImageProblem,
+  type AdminValidationKey,
+  type AdminValidationT,
+} from "./lib/admin";
+export { useEsportsAdminMutation } from "./model/useEsportsAdminMutation";
+export { EsportsImageInput, useEsportsImageUploading } from "./ui/EsportsImageInput";
 
 // ui
 export { default as TeamLogo } from "./ui/TeamLogo";

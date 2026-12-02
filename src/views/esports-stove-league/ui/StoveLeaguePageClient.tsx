@@ -43,7 +43,7 @@ function toRecord(params: URLSearchParams): Record<string, string | string[]> {
  * 필터(type·team)는 주소가 기준이다: 바꿀 때는 history.replaceState 로 주소만 고치고(서버를 다시 부르지 않는다),
  * 탭·뒤로 가기처럼 쿼리만 바뀌는 이동에서는 화면 필터를 주소에 다시 맞춘다.
  */
-export default function StoveLeaguePageClient({ leagues, leagueId, stove }: StoveLeaguePageClientProps) {
+export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Readonly<StoveLeaguePageClientProps>) {
   const t = useTranslations("esports.stoveLeague");
   const searchParams = useSearchParams();
   const queryKey = searchParams.toString();
@@ -51,12 +51,12 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
 
   const [syncedKey, setSyncedKey] = useState(queryKey);
   const [filter, setFilter] = useState<StoveFilter>(fromUrl.filter ?? "ALL");
-  const [requestedOrganizationId, setOrganizationId] = useState<string | null>(fromUrl.organizationId ?? null);
+  const [requestedOrganizationId, setRequestedOrganizationId] = useState<string | null>(fromUrl.organizationId ?? null);
   if (syncedKey !== queryKey) {
     // 쿼리만 바뀌면 Next 는 이 컴포넌트를 다시 마운트하지 않는다 — 렌더 중에 상태를 주소에 맞춘다
     setSyncedKey(queryKey);
     setFilter(fromUrl.filter ?? "ALL");
-    setOrganizationId(fromUrl.organizationId ?? null);
+    setRequestedOrganizationId(fromUrl.organizationId ?? null);
   }
 
   const league = leagues.find((item) => item.leagueId === leagueId) ?? null;
@@ -75,13 +75,73 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
 
   const applyFilters = (nextFilter: StoveFilter, nextOrganizationId: string | null) => {
     setFilter(nextFilter);
-    setOrganizationId(nextOrganizationId);
+    setRequestedOrganizationId(nextOrganizationId);
     const qs = stoveQueryString({ leagueId: urlLeagueId, filter: nextFilter, organizationId: nextOrganizationId ?? undefined });
     // 경로(로케일 포함)는 그대로, 쿼리만 바꾼다. Next 는 이 호출을 useSearchParams 에 반영한다.
-    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+    const search = qs ? `?${qs}` : "";
+    window.history.replaceState(null, "", `${window.location.pathname}${search}`);
   };
   const counts = useMemo(() => (stove ? stoveCounts(stove, organizationId) : null), [stove, organizationId]);
   const rows = useMemo(() => (stove ? stoveRows(stove, filter, organizationId) : []), [stove, filter, organizationId]);
+
+  let body: ReactNode;
+  if (!stove) {
+    body = <Notice>{t("unavailable")}</Notice>;
+  } else if (!stove.from || !counts) {
+    body = <Notice>{t("noSeason")}</Notice>;
+  } else {
+    body = (
+      <>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <fieldset aria-label={t("filters")} className="inline-flex min-w-0 flex-wrap gap-1 rounded-lg bg-surface-2 p-1">
+            {STOVE_FILTERS.map((key) => {
+              const active = key === filter;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => applyFilters(key, organizationId)}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    active ? "bg-surface-8 text-on-surface" : "text-on-surface-medium hover:text-on-surface"
+                  }`}
+                >
+                  {t(`filter.${key}`)}
+                  <span className="text-xs tabular-nums text-on-surface-medium">{counts[key]}</span>
+                </button>
+              );
+            })}
+          </fieldset>
+          <label className="inline-flex items-center gap-2 text-sm text-on-surface-medium">
+            {t("teamFilter")}
+            <select
+              value={organizationId ?? ""}
+              onChange={(event) => applyFilters(filter, event.target.value || null)}
+              className="h-9 rounded-md border border-divider bg-surface-1 px-2 text-sm text-on-surface"
+            >
+              <option value="">{t("allTeams")}</option>
+              {teamOptions.map((team) => (
+                <option key={team.teamId} value={team.teamId}>
+                  {team.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {rows.length === 0 ? (
+          <Notice>{t("empty")}</Notice>
+        ) : (
+          <ul
+            aria-label={t("listLabel", { filter: t(`filter.${filter}`), count: rows.length })}
+            className="divide-y divide-divider rounded-xl border border-divider bg-surface-1"
+          >
+            <StoveRowList rows={rows} teamsById={teamsById} from={from} />
+          </ul>
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
@@ -94,68 +154,14 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
           <LeagueTabs leagues={leagues} activeLeagueId={leagueId} hrefFor={stoveLeagueHref} />
         </header>
 
-        {!stove ? (
-          <Notice>{t("unavailable")}</Notice>
-        ) : !stove.from || !counts ? (
-          <Notice>{t("noSeason")}</Notice>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div role="group" aria-label={t("filters")} className="inline-flex flex-wrap gap-1 rounded-lg bg-surface-2 p-1">
-                {STOVE_FILTERS.map((key) => {
-                  const active = key === filter;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => applyFilters(key, organizationId)}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                        active ? "bg-surface-8 text-on-surface" : "text-on-surface-medium hover:text-on-surface"
-                      }`}
-                    >
-                      {t(`filter.${key}`)}
-                      <span className="text-xs tabular-nums text-on-surface-medium">{counts[key]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <label className="inline-flex items-center gap-2 text-sm text-on-surface-medium">
-                {t("teamFilter")}
-                <select
-                  value={organizationId ?? ""}
-                  onChange={(event) => applyFilters(filter, event.target.value || null)}
-                  className="h-9 rounded-md border border-divider bg-surface-1 px-2 text-sm text-on-surface"
-                >
-                  <option value="">{t("allTeams")}</option>
-                  {teamOptions.map((team) => (
-                    <option key={team.teamId} value={team.teamId}>
-                      {team.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            {rows.length === 0 ? (
-              <Notice>{t("empty")}</Notice>
-            ) : (
-              <ul
-                aria-label={t("listLabel", { filter: t(`filter.${filter}`), count: rows.length })}
-                className="divide-y divide-divider rounded-xl border border-divider bg-surface-1"
-              >
-                <StoveRowList rows={rows} teamsById={teamsById} from={from} />
-              </ul>
-            )}
-          </>
-        )}
+        {body}
       </EsportsMain>
       <Footer />
     </div>
   );
 }
 
-function Notice({ children }: { children: ReactNode }) {
+function Notice({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <p className="rounded-xl border border-divider bg-surface-1 px-4 py-12 text-center text-sm text-on-surface-medium">
       {children}
