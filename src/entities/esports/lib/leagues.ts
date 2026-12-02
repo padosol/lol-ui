@@ -1,4 +1,5 @@
 import type { EsportsLeague, EsportsSeason } from "../types";
+import { esportsHomeHref } from "./routes";
 
 /** 공개 화면의 리그 선택지 — 운영 중인 지역 리그(LCK, LCK CL …)만, sortOrder 순. 국제 대회는 팀 소속 리그가 아니다. */
 export function publicLeagues(leagues: readonly EsportsLeague[]): EsportsLeague[] {
@@ -13,6 +14,12 @@ export function pickLeague(
   leagueId: string | undefined
 ): EsportsLeague | null {
   return leagues.find((league) => league.leagueId === leagueId) ?? leagues[0] ?? null;
+}
+
+/** 리그의 팀 리스트 주소 — 첫 공개 리그(또는 리그 없음)는 쿼리 없이, 그 밖은 `?league=`. 상세 화면의 "팀" 탭이 쓴다. */
+export function teamListHref(leagueId: string | null | undefined, leagues: readonly EsportsLeague[]): string {
+  if (!leagueId || leagueId === publicLeagues(leagues)[0]?.leagueId) return esportsHomeHref();
+  return esportsHomeHref(leagueId);
 }
 
 export function leagueLabel(league: Pick<EsportsLeague, "name" | "nameAcronym">): string {

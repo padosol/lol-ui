@@ -5,7 +5,48 @@
  * 예: 배지(MP-194)·로스터(MP-192)가 인물 프로필(MP-193)로 링크한다.
  */
 
+import { STOVE_FILTERS, type StoveFilter } from "./stove";
+
 const enc = encodeURIComponent;
+
+/** 스토브리그 목록의 리그·칸·구단 — 주소 쿼리 league·type·team. 기본값(기본 리그·전체·모든 팀)은 비운다. */
+export interface StoveQuery {
+  leagueId?: string;
+  filter?: StoveFilter;
+  organizationId?: string;
+}
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function single(value: string | string[] | undefined): string | undefined {
+  return typeof value === "string" && value !== "" ? value : undefined;
+}
+
+/** 주소 쿼리 → 스토브리그 필터. 모르는 칸·배열·빈 값은 버리고, 기본 리그는 비운다. */
+export function parseStoveQuery(params: SearchParams, defaultLeagueId?: string): StoveQuery {
+  const query: StoveQuery = {};
+  const league = single(params.league);
+  if (league && league !== defaultLeagueId) query.leagueId = league;
+  const type = single(params.type);
+  if (type && type !== "ALL" && (STOVE_FILTERS as readonly string[]).includes(type)) query.filter = type as StoveFilter;
+  const team = single(params.team);
+  if (team) query.organizationId = team;
+  return query;
+}
+
+/** 스토브리그 필터 → `league=…&type=…&team=…` (? 없이, 비면 ""). */
+export function stoveQueryString({ leagueId, filter, organizationId }: StoveQuery): string {
+  const parts: string[] = [];
+  if (leagueId) parts.push(`league=${enc(leagueId)}`);
+  if (filter && filter !== "ALL") parts.push(`type=${enc(filter)}`);
+  if (organizationId) parts.push(`team=${enc(organizationId)}`);
+  return parts.join("&");
+}
+
+/** 인물 상세를 스토브리그에서 열었는가(`from=stove`). */
+export function isFromStove(params: SearchParams): boolean {
+  return params.from === "stove";
+}
 
 /** e-sports 메뉴 첫 화면(리그별 팀 리스트). 리그를 고르지 않으면 기본 리그를 보여준다. */
 export function esportsHomeHref(leagueId?: string): string {
@@ -17,14 +58,21 @@ export function esportsTeamHref(teamId: string): string {
   return `/esports/teams/${enc(teamId)}`;
 }
 
-/** 인물 프로필·커리어 — MP-193 */
-export function esportsPersonHref(personId: string): string {
-  return `/esports/persons/${enc(personId)}`;
+/** 인물 프로필·커리어 — MP-193. 스토브리그 목록에서 열면 from=stove 와 그 목록의 쿼리를 붙인다(돌아가는 탭용). */
+export function esportsPersonHref(personId: string, from?: StoveQuery): string {
+  const path = `/esports/persons/${enc(personId)}`;
+  if (!from) return path;
+  const rest = stoveQueryString(from);
+  return rest ? `${path}?from=stove&${rest}` : `${path}?from=stove`;
 }
 
-/** 스토브리그(이적·재계약·FA) — MP-195. 리그를 고르지 않으면 기본 리그 */
-export function stoveLeagueHref(leagueId?: string): string {
-  return leagueId ? `/esports/stove-league?league=${enc(leagueId)}` : "/esports/stove-league";
+/** 스토브리그(이적·재계약·FA) — MP-195. 리그를 고르지 않으면 기본 리그, 칸·구단은 type·team 쿼리 */
+export function stoveLeagueHref(
+  leagueId?: string,
+  query: { filter?: StoveFilter; organizationId?: string | null } = {},
+): string {
+  const qs = stoveQueryString({ leagueId, filter: query.filter, organizationId: query.organizationId ?? undefined });
+  return qs ? `/esports/stove-league?${qs}` : "/esports/stove-league";
 }
 
 /** 관리자 화면 — MP-188~191 */

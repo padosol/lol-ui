@@ -29,13 +29,15 @@ export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCard
   const bench = staff ? [...staff.headCoaches, ...staff.coaches] : [];
   const lineup = roster ? startingLineup(roster.players) : null;
 
+  // 카드는 리스트 격자의 네 행(이름 · 코치진 · 주전 · 하단)을 이어 받는다(subgrid).
+  // 이름이 두 줄이 되거나 코치진이 줄바꿈된 카드가 있어도, 같은 줄 카드들의 주전 다섯 줄이 같은 높이에서 시작한다.
   return (
-    <li className="flex">
+    <li className="row-span-4 grid grid-rows-subgrid">
       <Link
         href={esportsTeamHref(team.teamId)}
-        className="flex min-w-0 flex-1 flex-col gap-4 rounded-xl border border-divider bg-surface-1 p-5 text-on-surface transition-colors hover:bg-surface-4"
+        className="row-span-4 grid min-w-0 grid-rows-subgrid rounded-xl border border-divider bg-surface-1 p-5 text-on-surface transition-colors hover:bg-surface-4"
       >
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-3.5 self-start">
           <TeamLogo team={team} size="lg" />
           <h2 className="min-w-0 break-words text-xl font-black uppercase leading-[22px] tracking-tight">
             {team.name}
@@ -44,10 +46,12 @@ export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCard
 
         {lineup ? (
           <>
-            {bench.length > 0 && (
+            {bench.length === 0 ? (
+              <div aria-hidden="true" />
+            ) : (
               <ul
                 aria-label={t("staffGroup")}
-                className="flex flex-wrap gap-x-3.5 gap-y-0.5 rounded-lg bg-surface-2 px-2.5 py-2"
+                className="flex flex-wrap content-start gap-x-3.5 gap-y-0.5 self-start rounded-lg bg-surface-2 px-2.5 py-2"
               >
                 {bench.map((person) => (
                   <li key={person.personId} className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
@@ -61,8 +65,11 @@ export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCard
             )}
             <ul aria-label={t("startersGroup", { team: team.name })}>
               {ESPORTS_POSITIONS.map((position) => (
-                <li key={position} className="flex items-baseline gap-3 border-t border-divider py-1.5">
-                  <span className="w-12 shrink-0 text-[11px] font-bold tracking-[0.08em] text-on-surface-medium">
+                <li
+                  key={position}
+                  className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-3 border-t border-divider py-1.5"
+                >
+                  <span className="text-[11px] font-bold tracking-[0.08em] text-on-surface-medium">
                     {tPosition(position)}
                   </span>
                   <span className="min-w-0 truncate text-[15px] font-extrabold uppercase leading-5">
@@ -73,10 +80,13 @@ export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCard
             </ul>
           </>
         ) : (
-          <p className="text-sm text-on-surface-medium">{t("rosterUnavailable")}</p>
+          <>
+            <div aria-hidden="true" />
+            <p className="text-sm text-on-surface-medium">{t("rosterUnavailable")}</p>
+          </>
         )}
 
-        <div className="mt-auto flex items-center justify-between text-xs font-bold tracking-[0.08em] text-primary">
+        <div className="flex items-center justify-between self-end text-xs font-bold tracking-[0.08em] text-primary">
           <span>{t("viewLineup")}</span>
           <ArrowRight aria-hidden="true" className="size-4" />
         </div>

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getEsportsLeagues,
   getStoveLeague,
+  parseStoveQuery,
   pickLeague,
   publicLeagues,
   stoveLeagueHref,
@@ -15,7 +16,7 @@ import { StoveLeaguePageClient } from "@/views/esports-stove-league";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ league?: string | string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -31,10 +32,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function StoveLeaguePage({ params, searchParams }: Readonly<PageProps>) {
   const { locale } = await params;
   setRequestLocale(toLocale(locale));
-  const { league: requested } = await searchParams;
+  const query = await searchParams;
 
   const leagues = publicLeagues(await getEsportsLeagues(serverApiClient));
-  const league = pickLeague(leagues, typeof requested === "string" ? requested : undefined);
+  // 리그만 서버가 고른다. 칸·구단(type·team)은 클라이언트가 주소에서 읽고 고친다(서버를 다시 부르지 않는다).
+  const { leagueId: requested } = parseStoveQuery(query);
+  const league = pickLeague(leagues, requested);
 
   // 리그가 없으면 끝난 시즌이 없는 빈 스토브리그로 그린다. 조회 실패는 null — 화면이 안내한다.
   const stove: StoveLeague | null = league

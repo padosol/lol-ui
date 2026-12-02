@@ -651,7 +651,6 @@
       "status": "Current status",
       "career": "Career",
       "accounts": "Summoner accounts",
-      "breadcrumb": "Breadcrumb",
       "rosterNav": "{team} roster",
       "age": "Age {age}",
       "contractEnds": "Contract ends",
@@ -677,8 +676,6 @@
     },
     "stoveLeague": {
       "title": "{league} off-season",
-      "since": "Since {from}",
-      "range": "{from} – {to}",
       "filters": "Move type",
       "filter": {
         "ALL": "All",

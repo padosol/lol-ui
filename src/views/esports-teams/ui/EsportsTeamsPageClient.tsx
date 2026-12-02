@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Footer, Header, Navigation } from "@/widgets/layout";
-import { EsportsSectionTabs, LeagueTabs, TeamRosterCard } from "@/widgets/esports-teams";
+import { EsportsMain, EsportsSectionTabs, LeagueTabs, TeamRosterCard } from "@/widgets/esports-teams";
 import { leagueLabel, type EsportsLeague, type EsportsTeam, type TeamRoster } from "@/entities/esports";
 
 interface EsportsTeamsPageClientProps {
@@ -30,7 +30,7 @@ export default function EsportsTeamsPageClient({
     <div className="flex min-h-screen flex-col bg-surface">
       <Header />
       <Navigation />
-      <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
+      <EsportsMain>
         <EsportsSectionTabs active="teams" />
         <header className="border-b-4 border-primary pb-4">
           {/* 화면에는 큰 제목을 두지 않는다 — 리그는 탭이 보여 주고, 제목은 낭독기에만 */}
@@ -58,7 +58,7 @@ export default function EsportsTeamsPageClient({
             ))}
           </ul>
         )}
-      </main>
+      </EsportsMain>
       <Footer />
     </div>
   );

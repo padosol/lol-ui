@@ -10,6 +10,9 @@ vi.mock("@/widgets/layout", () => ({ Header: () => null, Navigation: () => null,
 vi.mock("@/shared/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => h("a", { href, ...rest }, children),
 }));
+// 주소 쿼리 — Next 는 history.replaceState 를 useSearchParams 에 반영한다. 테스트에서는 이 변수가 그 역할이다.
+let currentParams = new URLSearchParams();
+vi.mock("next/navigation", () => ({ useSearchParams: () => currentParams }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -106,6 +109,14 @@ function render(props: { stove: StoveLeague | null }) {
   });
 }
 
+/** 탭·뒤로 가기처럼 쿼리만 바뀌는 이동 — 컴포넌트는 다시 마운트되지 않고 같은 props 로 다시 그려진다 */
+function navigate(query: string) {
+  currentParams = new URLSearchParams(query);
+  render({ stove });
+}
+
+let replaceState: ReturnType<typeof vi.spyOn>;
+
 function items() {
   return [...container.querySelectorAll("ul > li")].map((li) => li.textContent ?? "");
 }
@@ -116,12 +127,18 @@ function click(label: string) {
 }
 
 beforeEach(() => {
+  window.history.pushState(null, "", "/ko/esports/stove-league");
+  currentParams = new URLSearchParams();
+  replaceState = vi.spyOn(window.history, "replaceState").mockImplementation((_state, _unused, url) => {
+    currentParams = new URLSearchParams(String(url).split("?")[1] ?? "");
+  });
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
 });
 
 afterEach(() => {
+  replaceState.mockRestore();
   act(() => root.unmount());
   container.remove();
 });
@@ -137,7 +154,10 @@ describe("StoveLeaguePageClient", () => {
     expect(rows[0]).toContain("~2029.11");
     expect(rows[1]).toContain("코치 → 감독");
     expect(rows[1]).toContain("만료일 미공개");
-    expect(container.textContent).toContain("2026.09.14부터");
+    // 기간 문구(2026.09.14부터)는 두지 않는다
+    expect(container.textContent).not.toContain("2026.09.14");
+    // e스포츠 화면은 모두 같은 너비
+    expect(container.querySelector("main")!.className).toContain("max-w-[1200px]");
   });
 
   it("FA 칸을 누르면 FA 만 — 해지는 계약 해지로", () => {
@@ -161,6 +181,58 @@ describe("StoveLeaguePageClient", () => {
     expect(items()[0]).toContain("Zeus");
     const renewal = [...container.querySelectorAll("button")].find((b) => b.textContent?.startsWith("재계약"))!;
     expect(renewal.textContent).toBe("재계약0");
+  });
+
+  it("칸을 바꾸면 서버를 다시 부르지 않고 주소의 type 만 바꾸고, 전체로 되돌리면 뺀다", () => {
+    render({ stove });
+
+    click("이적");
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/ko/esports/stove-league?type=TRANSFER");
+
+    click("전체");
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/ko/esports/stove-league");
+  });
+
+  it("팀을 고르면 주소에 team 을 붙인다", () => {
+    render({ stove });
+    const select = container.querySelector("select")!;
+
+    act(() => {
+      select.value = "t1";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(replaceState).toHaveBeenLastCalledWith(null, "", "/ko/esports/stove-league?team=t1");
+  });
+
+  it("주소의 칸·팀으로 시작하고, 인물 링크에 from=stove 와 지금 필터를 싣는다", () => {
+    currentParams = new URLSearchParams("type=TRANSFER&team=t1");
+    render({ stove });
+
+    expect(items()).toHaveLength(1);
+    const zeus = [...container.querySelectorAll("a")].find((a) => a.textContent?.includes("Zeus"))!;
+    expect(zeus.getAttribute("href")).toBe("/esports/persons/zeus?from=stove&type=TRANSFER&team=t1");
+  });
+
+  it("쿼리만 바뀌는 이동(탭·뒤로 가기)이면 화면 필터도 주소를 따라간다", () => {
+    render({ stove });
+    click("이적");
+    expect(items()).toHaveLength(1);
+
+    navigate("");
+
+    expect(items()).toHaveLength(2);
+    const all = [...container.querySelectorAll("button")].find((b) => b.textContent?.startsWith("전체"))!;
+    expect(all.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("목록에 없는 구단(team=)은 모든 팀으로 읽는다", () => {
+    currentParams = new URLSearchParams("team=bogus");
+    render({ stove });
+
+    expect(items()).toHaveLength(2);
+    const zeus = [...container.querySelectorAll("a")].find((a) => a.textContent?.includes("Zeus"))!;
+    expect(zeus.getAttribute("href")).toBe("/esports/persons/zeus?from=stove");
   });
 
   it("끝난 시즌이 없으면 안내만, 불러오지 못하면 실패 안내", () => {

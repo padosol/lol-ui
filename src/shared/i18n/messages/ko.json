@@ -651,7 +651,6 @@
       "status": "현재 상태",
       "career": "커리어",
       "accounts": "소환사 계정",
-      "breadcrumb": "현재 위치",
       "rosterNav": "{team} 로스터",
       "age": "만 {age}세",
       "contractEnds": "계약 만료",
@@ -677,8 +676,6 @@
     },
     "stoveLeague": {
       "title": "{league} 스토브리그",
-      "since": "{from}부터",
-      "range": "{from} ~ {to}",
       "filters": "이동 종류",
       "filter": {
         "ALL": "전체",

@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
 import type { EsportsLeague, EsportsSeason } from "../types";
-import { latestSeasonYear, leagueLabel, pickLeague, publicLeagues } from "./leagues";
+import { latestSeasonYear, leagueLabel, pickLeague, publicLeagues, teamListHref } from "./leagues";
+
+describe("teamListHref", () => {
+  const leagues = [
+    league("msi", { international: true, sortOrder: 0 }),
+    league("lck_cl", { sortOrder: 2 }),
+    league("lck", { sortOrder: 1 }),
+  ];
+
+  it("첫 공개 리그(또는 리그 없음)는 쿼리 없는 팀 리스트, 그 밖은 league 쿼리", () => {
+    expect(teamListHref("lck", leagues)).toBe("/esports");
+    expect(teamListHref(null, leagues)).toBe("/esports");
+    expect(teamListHref("lck_cl", leagues)).toBe("/esports?league=lck_cl");
+  });
+});
 
 function league(leagueId: string, over: Partial<EsportsLeague> = {}): EsportsLeague {
   return {

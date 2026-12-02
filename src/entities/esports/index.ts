@@ -83,7 +83,11 @@ export {
   esportsPersonHref,
   stoveLeagueHref,
   adminEsportsHref,
+  parseStoveQuery,
+  stoveQueryString,
+  isFromStove,
 } from "./lib/routes";
+export type { StoveQuery } from "./lib/routes";
 export {
   parseLocalDate,
   todayInSeoul,
@@ -98,7 +102,7 @@ export { startingLineup, splitStaff, currentTenureStarts } from "./lib/lineup";
 export type { StartingLineup } from "./lib/lineup";
 export { buildCareerTimeline, tenurePeriod } from "./lib/career";
 export type { CareerItem, CareerRow } from "./lib/career";
-export { publicLeagues, pickLeague, leagueLabel, latestSeasonYear } from "./lib/leagues";
+export { publicLeagues, pickLeague, leagueLabel, latestSeasonYear, teamListHref } from "./lib/leagues";
 export { STOVE_FILTERS, stoveFilterOf, stoveRows, stoveCounts, stoveTeamOptions } from "./lib/stove";
 export type { StoveFilter, StoveRow } from "./lib/stove";
 
