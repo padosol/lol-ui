@@ -88,12 +88,9 @@ export default function AdminRosterIssuesView() {
                       {group.issues.map((issue, i) => {
                         const target = issueTarget(issue);
                         const team = issue.teamId ? teamsById.get(issue.teamId) : undefined;
-                        const href =
-                          target?.kind === "person"
-                            ? adminEsportsHref.personContracts(target.id)
-                            : target
-                              ? adminEsportsHref.team(target.id)
-                              : null;
+                        let href: string | null = null;
+                        if (target?.kind === "person") href = adminEsportsHref.personContracts(target.id);
+                        else if (target) href = adminEsportsHref.team(target.id);
                         return (
                           <tr key={`${issue.personId}-${issue.contractId}-${issue.teamId}-${i}`}>
                             <td className={`${TD} truncate`}>

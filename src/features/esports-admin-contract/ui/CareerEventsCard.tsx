@@ -22,7 +22,7 @@ const TONE: Record<CareerEventType, string> = {
 };
 
 /** 커리어 사건(은퇴·은퇴 번복·활동 중단·활동 복귀). 관리자 목록 API 가 없어 공개 커리어의 events 를 쓴다. */
-export default function CareerEventsCard({ events, loading }: { events: readonly CareerEvent[]; loading?: ReactNode }) {
+export default function CareerEventsCard({ events, loading }: Readonly<{ events: readonly CareerEvent[]; loading?: ReactNode }>) {
   const t = useTranslations("esportsAdmin.contracts.careerEvents");
   const tc = useTranslations("esportsAdmin.common");
   const tEvent = useTranslations("domain.esports.careerEventType");

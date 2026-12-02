@@ -43,6 +43,13 @@ const STATUS_CLASS: Record<ContractStatus, string> = {
   ENDED: "bg-surface-8 text-on-surface-medium",
 };
 
+/** 삭제 확인 중인 줄 > 정정 중인 줄 순으로 배경을 칠한다. */
+function rowTone(confirming: boolean, editing: boolean) {
+  if (confirming) return "bg-error/[0.06]";
+  if (editing) return "bg-primary/[0.06]";
+  return "";
+}
+
 interface ContractsCardProps {
   /** 관리자 계약 원본. 카드가 최신순으로 다시 정렬한다. */
   contracts: readonly Contract[];
@@ -53,7 +60,7 @@ interface ContractsCardProps {
 }
 
 /** 계약 원본. 정정은 사건 규칙을 거치지 않으므로, 어긋나면 검증 결과에 나온다. */
-export default function ContractsCard({ contracts, teamName, actions, loading }: ContractsCardProps) {
+export default function ContractsCard({ contracts, teamName, actions, loading }: Readonly<ContractsCardProps>) {
   const t = useTranslations("esportsAdmin.contracts.list");
   const tc = useTranslations("esportsAdmin.common");
   const tType = useTranslations("domain.esports.contractType");
@@ -101,7 +108,7 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
                   const isConfirming = confirming === c.contractId;
                   return (
                     <Fragment key={c.contractId}>
-                      <tr className={isConfirming ? "bg-error/[0.06]" : isEditing ? "bg-primary/[0.06]" : ""}>
+                      <tr className={rowTone(isConfirming, isEditing)}>
                         <td className={TD}>{c.contractId}</td>
                         <td className={`${TD} whitespace-nowrap`}>{tType(c.contractType)}</td>
                         <td className={TD}>{teamName(c.teamId)}</td>
@@ -176,7 +183,7 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
   );
 }
 
-function CorrectForm({ contract, onDone }: { contract: Contract; onDone: () => void }) {
+function CorrectForm({ contract, onDone }: Readonly<{ contract: Contract; onDone: () => void }>) {
   const t = useTranslations("esportsAdmin.contracts.list");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");
