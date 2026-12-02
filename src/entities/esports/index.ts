@@ -77,6 +77,7 @@ export {
 
 // lib
 export {
+  esportsHomeHref,
   esportsTeamHref,
   esportsPersonHref,
   stoveLeagueHref,
@@ -88,7 +89,16 @@ export {
   globalContractEndDate,
   nextGlobalContractEndDate,
 } from "./lib/date";
-export { organizationIdOf, indexTeams } from "./lib/teams";
+export { organizationIdOf, indexTeams, isDisbanded } from "./lib/teams";
+export { statusDetails } from "./lib/status";
+export type { StatusDetail } from "./lib/status";
+export { formatDotDate, formatDotYearMonth, fullYearsBetween, durationParts } from "./lib/format";
+export { startingLineup, splitStaff, currentTenureStarts } from "./lib/lineup";
+export type { StartingLineup } from "./lib/lineup";
+export { buildCareerTimeline, tenurePeriod } from "./lib/career";
+export type { CareerItem, CareerRow } from "./lib/career";
+export { publicLeagues, pickLeague, leagueLabel, latestSeasonYear } from "./lib/leagues";
+
 export {
   ADMIN_ID_PATTERNS,
   blankToNull,
@@ -105,6 +115,11 @@ export {
 } from "./lib/admin";
 export { useEsportsAdminMutation } from "./model/useEsportsAdminMutation";
 export { EsportsImageInput, useEsportsImageUploading } from "./ui/EsportsImageInput";
+
+// ui
+export { default as TeamLogo } from "./ui/TeamLogo";
+export { default as PersonPhoto } from "./ui/PersonPhoto";
+export { default as PersonStatusBadge } from "./ui/PersonStatusBadge";
 
 // 타입·코드값
 export {
