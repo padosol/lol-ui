@@ -36,6 +36,14 @@ const BADGE_CLASS: Record<BadgeKind, string> = {
   RETIRE: "bg-error/15 text-error",
 };
 
+/**
+ * 줄 배치 — 칸 너비를 고정해, 배지·이름 길이가 줄마다 달라도 다음 칸이 밀리지 않는다.
+ * 넓은 화면: 날짜 | 인물 | 유형 | 팀 | 계약 다섯 칸. 폰: 1줄 "날짜 | 인물 | 유형", 2줄 팀, 3줄 계약.
+ * 유형 칸 80px 은 가장 긴 배지(영문 "Re-signed"), 계약 칸 136px 은 "2026.11.17 계약 해지" 기준이다.
+ */
+const ROW =
+  "grid grid-cols-[78px_minmax(0,1fr)_80px] items-center gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-[78px_minmax(0,1fr)_80px_minmax(0,1.3fr)_136px]";
+
 /** 스토브리그 목록 — 날짜 · 인물 · 유형 · 이전 팀 → 새 팀 · 계약 기간. 줄마다 인물 상세로 간다. */
 export default function StoveRowList({ rows, teamsById, from }: StoveRowListProps) {
   return (
@@ -96,13 +104,13 @@ function StoveRowItem({ row, teamsById, from }: { row: StoveRow; teamsById: Map<
   }
 
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-      <time dateTime={row.date} className="w-[78px] shrink-0 text-xs tabular-nums text-on-surface-medium">
+    <li className={ROW}>
+      <time dateTime={row.date} className="text-xs tabular-nums text-on-surface-medium">
         {formatDotDate(row.date)}
       </time>
       <Link
         href={esportsPersonHref(person.personId, from)}
-        className="flex min-w-[150px] flex-1 items-center gap-2.5 text-on-surface hover:text-primary"
+        className="flex min-w-0 items-center gap-2.5 text-on-surface hover:text-primary"
       >
         <PersonPhoto imageUrl={person.imageUrl} name={person.nickName} className="size-9" />
         <span className="flex min-w-0 flex-col">
@@ -111,12 +119,12 @@ function StoveRowItem({ row, teamsById, from }: { row: StoveRow; teamsById: Map<
         </span>
       </Link>
       <span
-        className={`inline-flex h-5 shrink-0 items-center rounded-full px-2 text-xs font-semibold ${BADGE_CLASS[badge.kind]}`}
+        className={`inline-flex h-5 items-center justify-self-end whitespace-nowrap rounded-full px-2 text-xs font-semibold sm:justify-self-start ${BADGE_CLASS[badge.kind]}`}
       >
         {badge.label}
       </span>
-      <span className="flex min-w-[180px] flex-[1.3]">{teams}</span>
-      <span className="w-full text-xs text-on-surface-medium sm:w-32 sm:text-right">{detail}</span>
+      <span className="col-span-3 flex min-w-0 sm:col-span-1">{teams}</span>
+      <span className="col-span-3 text-xs text-on-surface-medium sm:col-span-1 sm:text-right">{detail}</span>
     </li>
   );
 }

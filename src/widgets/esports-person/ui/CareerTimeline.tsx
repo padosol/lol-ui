@@ -27,14 +27,16 @@ interface CareerTimelineProps {
 }
 
 /**
- * 행 배치. 넓은 화면: 날짜 | 유형 | 내용 | 상태 네 칸.
+ * 행 배치. 넓은 화면: 날짜 | 유형 | 내용 | 상태 네 칸 — 칸 너비를 고정해, 상태 문구 길이가 줄마다 달라도 내용 칸이 같다.
+ * 유형 칸 104px 은 가장 긴 배지(영문 "Internal move"), 상태 칸 144px 은 "종료 · 임대 복귀" 기준(더 길면 줄바꿈).
  * 폰: 1줄 "날짜·유형 | 상태", 2줄 "내용" — 날짜·유형 묶음은 넓은 화면에서 contents 로 풀려 각자 칸에 들어간다.
  */
 const ROW =
-  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-divider px-4 py-2.5 sm:grid-cols-[84px_84px_minmax(0,1fr)_auto]";
+  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-divider px-4 py-2.5 sm:grid-cols-[84px_104px_minmax(0,1fr)_144px]";
 const ROW_LEAD = "flex items-center gap-2 sm:contents";
 const ROW_BODY = "col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:row-start-auto";
-const ROW_TAIL = "col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto";
+const ROW_TAIL =
+  "col-start-2 row-start-1 justify-self-end text-right sm:col-start-4 sm:row-start-auto sm:whitespace-normal";
 
 const EVENT_TONE: Record<CareerEventType, string> = {
   HIATUS: "bg-warning/15 text-warning",
