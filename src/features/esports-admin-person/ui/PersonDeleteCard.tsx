@@ -8,7 +8,7 @@ import { AdminCard, Button, ErrorAlert, InlineConfirm } from "@/shared/ui/admin-
 import { toast } from "@/shared/ui/toast";
 
 /** 인물 삭제. 계약·사건·소환사 연결이 하나라도 있으면 서버가 409(PERSON_IN_USE)로 거부한다. */
-export default function PersonDeleteCard({ personId, onDeleted }: { personId: string; onDeleted: () => void }) {
+export default function PersonDeleteCard({ personId, onDeleted }: Readonly<{ personId: string; onDeleted: () => void }>) {
   const t = useTranslations("esportsAdmin.persons.delete");
   const tc = useTranslations("esportsAdmin.common");
   const [confirming, setConfirming] = useState(false);

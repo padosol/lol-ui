@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useIsMutating, useMutation, useQueries } from "@tanstack/react-query";
 import { UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -49,12 +49,12 @@ type LinkVars = SummonerLinkStep;
 const linksMutationKey = (personId: string) => ["esports", "admin", "summoner-links", personId] as const;
 
 /** 차례로 보낸다. 중간에 실패하면 멈추고, 무효화는 완료 시점(onSettled)이라 목록이 실제 상태로 다시 그려진다. */
-async function runSteps(personId: string, steps: SummonerLinkStep[]) {
-  let last: unknown;
-  for (const step of steps) {
-    last = await linkSummoner(personId, step.puuid, { main: step.main, visible: step.visible, note: step.note });
-  }
-  return last;
+function runSteps(personId: string, steps: SummonerLinkStep[]) {
+  return steps.reduce<Promise<unknown>>(
+    (prev, step) =>
+      prev.then(() => linkSummoner(personId, step.puuid, { main: step.main, visible: step.visible, note: step.note })),
+    Promise.resolve(undefined)
+  );
 }
 
 /**
@@ -62,7 +62,7 @@ async function runSteps(personId: string, steps: SummonerLinkStep[]) {
  * 목록의 Riot ID·티어도 lol-repository 에서 받는다(저장된 소환사가 없으면 "소환사 정보 없음").
  * puuid 는 Riot API 키(환경)마다 다르니 환경마다 Riot ID 로 다시 찾는다.
  */
-export default function SummonerLinksCard({ personId, regions }: { personId: string; regions: RegionOption[] }) {
+export default function SummonerLinksCard({ personId, regions }: Readonly<{ personId: string; regions: RegionOption[] }>) {
   const t = useTranslations("esportsAdmin.summoners");
   const tc = useTranslations("esportsAdmin.common");
   const linksQuery = usePersonSummonerLinks(personId);
@@ -84,6 +84,74 @@ export default function SummonerLinksCard({ personId, regions }: { personId: str
   const busy = useIsMutating({ mutationKey: key }) > 0;
   const rowError = [save, unlink, setMain].find((m) => m.isError)?.error;
 
+  let listBody: ReactNode;
+  if (linksQuery.isPending) {
+    listBody = (
+      <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{tc("loading")}</p>
+    );
+  } else if (linksQuery.isError) {
+    listBody = (
+      <div role="alert" className="flex flex-col items-center gap-2 px-5 py-8">
+        <p className="text-sm text-on-surface">{tc("loadFailed")}</p>
+        <Button size="sm" onClick={() => linksQuery.refetch()}>
+          {tc("retry")}
+        </Button>
+      </div>
+    );
+  } else if (links.length === 0) {
+    listBody = (
+      <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
+    );
+  } else {
+    listBody = (
+      <div className="overflow-x-auto">
+        <table className={TABLE}>
+          <caption className="sr-only">{t("listCaption")}</caption>
+          <thead>
+            <tr>
+              <th scope="col" className={TH}>{t("columns.account")}</th>
+              <th scope="col" className={TH}>{t("columns.tier")}</th>
+              <th scope="col" className={TH}>{t("columns.main")}</th>
+              <th scope="col" className={TH}>{t("columns.visible")}</th>
+              <th scope="col" className={TH}>{t("columns.note")}</th>
+              <th scope="col" className={TH}><span className="sr-only">{t("unlink")}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {links.map((link, i) => (
+              <LinkRow
+                key={`${link.puuid}-${link.note ?? ""}`}
+                link={link}
+                summoner={summoners[i]?.data}
+                summonerPending={summoners[i]?.isPending ?? false}
+                summonerFailed={summoners[i]?.isError ?? false}
+                busy={busy}
+                onSave={(v) => {
+                  unlink.reset();
+                  setMain.reset();
+                  save.mutate(v, { onSuccess: () => toast.success(tc("saved")) });
+                }}
+                onMain={() => {
+                  save.reset();
+                  unlink.reset();
+                  setMain.mutate(link, { onSuccess: () => toast.success(tc("saved")) });
+                }}
+                onUnlink={(done) => {
+                  save.reset();
+                  setMain.reset();
+                  unlink.mutate(link.puuid, {
+                    onSuccess: () => toast.success(t("unlinked")),
+                    onSettled: done,
+                  });
+                }}
+              />
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   return (
     <AdminCard
       id="summoners-title"
@@ -97,69 +165,12 @@ export default function SummonerLinksCard({ personId, regions }: { personId: str
           <ErrorAlert title={tc("rejected.save")} message={getApiErrorMessage(rowError) ?? tc("requestFailed")} />
         </div>
       )}
-      {linksQuery.isPending ? (
-        <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{tc("loading")}</p>
-      ) : linksQuery.isError ? (
-        <div role="alert" className="flex flex-col items-center gap-2 px-5 py-8">
-          <p className="text-sm text-on-surface">{tc("loadFailed")}</p>
-          <Button size="sm" onClick={() => linksQuery.refetch()}>
-            {tc("retry")}
-          </Button>
-        </div>
-      ) : links.length === 0 ? (
-        <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className={TABLE}>
-            <caption className="sr-only">{t("listCaption")}</caption>
-            <thead>
-              <tr>
-                <th scope="col" className={TH}>{t("columns.account")}</th>
-                <th scope="col" className={TH}>{t("columns.tier")}</th>
-                <th scope="col" className={TH}>{t("columns.main")}</th>
-                <th scope="col" className={TH}>{t("columns.visible")}</th>
-                <th scope="col" className={TH}>{t("columns.note")}</th>
-                <th scope="col" className={TH}><span className="sr-only">{t("unlink")}</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {links.map((link, i) => (
-                <LinkRow
-                  key={`${link.puuid}-${link.note ?? ""}`}
-                  link={link}
-                  summoner={summoners[i]?.data}
-                  summonerPending={summoners[i]?.isPending ?? false}
-                  summonerFailed={summoners[i]?.isError ?? false}
-                  busy={busy}
-                  onSave={(v) => {
-                    unlink.reset();
-                    setMain.reset();
-                    save.mutate(v, { onSuccess: () => toast.success(tc("saved")) });
-                  }}
-                  onMain={() => {
-                    save.reset();
-                    unlink.reset();
-                    setMain.mutate(link, { onSuccess: () => toast.success(tc("saved")) });
-                  }}
-                  onUnlink={(done) => {
-                    save.reset();
-                    setMain.reset();
-                    unlink.mutate(link.puuid, {
-                      onSuccess: () => toast.success(t("unlinked")),
-                      onSettled: done,
-                    });
-                  }}
-                />
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {listBody}
     </AdminCard>
   );
 }
 
-function SummonerIcon({ profile, size = 28 }: { profile?: SummonerProfile | null; size?: number }) {
+function SummonerIcon({ profile, size = 28 }: Readonly<{ profile?: SummonerProfile | null; size?: number }>) {
   if (profile) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- 정적 이미지 호스트의 아이콘
@@ -183,7 +194,7 @@ function SummonerIcon({ profile, size = 28 }: { profile?: SummonerProfile | null
   );
 }
 
-function RiotId({ profile }: { profile: SummonerProfile }) {
+function RiotId({ profile }: Readonly<{ profile: SummonerProfile }>) {
   return (
     <span className="font-semibold text-on-surface">
       {profile.gameName}
@@ -201,7 +212,7 @@ function LinkRow({
   onSave,
   onMain,
   onUnlink,
-}: {
+}: Readonly<{
   link: AdminSummonerLink;
   summoner: SummonerProfile | null | undefined;
   summonerPending: boolean;
@@ -211,7 +222,7 @@ function LinkRow({
   onSave: (v: LinkVars) => void;
   onMain: () => void;
   onUnlink: (done: () => void) => void;
-}) {
+}>) {
   const t = useTranslations("esportsAdmin.summoners");
   const tc = useTranslations("esportsAdmin.common");
   const tierName = useTierName();
@@ -220,6 +231,9 @@ function LinkRow({
   const noteChanged = note.trim() !== (link.note ?? "");
   const id = link.puuid.slice(0, 12);
   const tier = summoner ? tierText(summoner, tierName) : null;
+  let unknownLabel = t("unknown");
+  if (summonerPending) unknownLabel = tc("loading");
+  else if (summonerFailed) unknownLabel = t("lookupFailed");
 
   return (
     <tr className={confirming ? "bg-error/[0.06]" : ""}>
@@ -230,7 +244,7 @@ function LinkRow({
             <RiotId profile={summoner} />
           ) : (
             <span className="min-w-0">
-              <span className="block text-on-surface-medium">{summonerPending ? tc("loading") : summonerFailed ? t("lookupFailed") : t("unknown")}</span>
+              <span className="block text-on-surface-medium">{unknownLabel}</span>
               <span className="block text-xs text-on-surface-medium">
                 puuid {link.puuid.slice(0, 4)}…{link.puuid.slice(-3)}
               </span>
@@ -309,11 +323,11 @@ function SummonerSearch({
   personId,
   regions,
   links,
-}: {
+}: Readonly<{
   personId: string;
   regions: RegionOption[];
   links: AdminSummonerLink[];
-}) {
+}>) {
   const t = useTranslations("esportsAdmin.summoners");
   const tc = useTranslations("esportsAdmin.common");
   const tierName = useTierName();
@@ -333,6 +347,8 @@ function SummonerSearch({
   const found = lookup.data;
   const conflict = getApiErrorStatus(link.error) === 409 ? found?.puuid : undefined;
   const owner = useSummonerPerson(conflict);
+  let conflictDetail: string | undefined;
+  if (conflict) conflictDetail = owner.data ? t("linkedTo", { name: owner.data.nickName }) : t("linkedToHidden");
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -398,13 +414,7 @@ function SummonerSearch({
             <ErrorAlert
               title={t("linkRejected")}
               message={getApiErrorMessage(link.error) ?? tc("requestFailed")}
-              detail={
-                conflict
-                  ? owner.data
-                    ? t("linkedTo", { name: owner.data.nickName })
-                    : t("linkedToHidden")
-                  : undefined
-              }
+              detail={conflictDetail}
             />
           )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
