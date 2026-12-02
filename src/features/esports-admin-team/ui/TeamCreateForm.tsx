@@ -1,10 +1,17 @@
 "use client";
 
 import { useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { createTeam, useEsportsAdminMutation, type EsportsLeague, type EsportsTeam } from "@/entities/esports";
+import {
+  createTeam,
+  EsportsImageInput,
+  useEsportsAdminMutation,
+  useEsportsImageUploading,
+  type EsportsLeague,
+  type EsportsTeam,
+} from "@/entities/esports";
 import { getApiErrorMessage, getApiErrorStatus } from "@/shared/api/error";
 import { AdminCard, Button, ErrorAlert, Field, SelectInput, TextInput } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
@@ -32,9 +39,11 @@ export default function TeamCreateForm({ teams, leagues, onDone, onCancel }: Rea
   const schema = useMemo(() => createTeamCreateSchema(tv), [tv]);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<TeamCreateFormValues>({ resolver: zodResolver(schema), defaultValues: teamCreateDefaults() });
+  const uploading = useEsportsImageUploading();
   const mutation = useEsportsAdminMutation((v: TeamCreateFormValues) => createTeam(toCreateTeamRequest(v)));
   const parents = useMemo(() => parentTeamCandidates(teams), [teams]);
 
@@ -77,12 +86,24 @@ export default function TeamCreateForm({ teams, leagues, onDone, onCancel }: Rea
             <TextInput id="team-name-eng" placeholder={tc("optionalPlaceholder")} {...register("nameEng")} />
           </Field>
         </div>
-        <Field label={t("fields.imageUrl")} htmlFor="team-logo">
-          <TextInput id="team-logo" type="url" placeholder="https://" {...register("imageUrl")} />
-        </Field>
-        <Field label={t("fields.darkImageUrl")} htmlFor="team-logo-dark">
-          <TextInput id="team-logo-dark" type="url" placeholder="https://" {...register("darkImageUrl")} />
-        </Field>
+        <Controller
+          control={control}
+          name="imageUrl"
+          render={({ field }) => (
+            <Field label={t("fields.imageUrl")} htmlFor="team-logo">
+              <EsportsImageInput id="team-logo" value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
+        <Controller
+          control={control}
+          name="darkImageUrl"
+          render={({ field }) => (
+            <Field label={t("fields.darkImageUrl")} htmlFor="team-logo-dark">
+              <EsportsImageInput id="team-logo-dark" dark value={field.value} onChange={field.onChange} />
+            </Field>
+          )}
+        />
         <Field label={t("fields.homeLeagueId")} htmlFor="team-home">
           <SelectInput id="team-home" {...register("homeLeagueId")}>
             <option value="">{tc("none")}</option>
@@ -105,7 +126,7 @@ export default function TeamCreateForm({ teams, leagues, onDone, onCancel }: Rea
         </div>
         <div className="flex justify-end gap-2">
           <Button onClick={onCancel}>{tc("cancel")}</Button>
-          <Button type="submit" variant="primary" disabled={mutation.isPending}>
+          <Button type="submit" variant="primary" disabled={mutation.isPending || uploading}>
             {tc("register")}
           </Button>
         </div>

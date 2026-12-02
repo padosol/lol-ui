@@ -12,7 +12,7 @@ import {
   searchPersons,
   SUMMONER_PERSON_TIMEOUT_MS,
 } from "./esportsApi";
-import { recordLoanRecall, deleteContract, searchAdminPersons } from "./esportsAdminApi";
+import { recordLoanRecall, deleteContract, searchAdminPersons, uploadEsportsImage } from "./esportsAdminApi";
 
 let seen: InternalAxiosRequestConfig[] = [];
 let reply: { status: number; data?: unknown } = { status: 200 };
@@ -116,6 +116,22 @@ describe("관리자 API", () => {
     await expect(searchAdminPersons({ q: "fa", page: 1 })).resolves.toEqual(page);
 
     expect(get).toHaveBeenCalledWith("/v1/admin/esports/persons", { params: { q: "fa", page: 1 } });
+  });
+
+  it("이미지는 multipart file 로 올리고 공개 URL 을 돌려준다", async () => {
+    const post = vi.spyOn(apiClient, "post").mockResolvedValue({
+      data: { result: "SUCCESS", data: { url: "https://static.metapick.me/esports/dev/a.png" }, errorMessage: null },
+    });
+    const file = new File([new Uint8Array([0x89, 0x50])], "t1.png", { type: "image/png" });
+
+    await expect(uploadEsportsImage(file)).resolves.toBe("https://static.metapick.me/esports/dev/a.png");
+
+    const [url, body, config] = post.mock.calls[0];
+    expect(url).toBe("/v1/admin/esports/images");
+    expect(body).toBeInstanceOf(FormData);
+    expect((body as FormData).get("file")).toBe(file);
+    // 클라이언트 기본값(application/json)이면 axios 가 FormData 를 JSON 으로 바꿔 보낸다
+    expect(config?.headers).toEqual({ "Content-Type": "multipart/form-data" });
   });
 
   it("DELETE 는 바디 없는 204 라 응답을 읽지 않는다", async () => {

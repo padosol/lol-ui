@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   ADMIN_ID_PATTERNS,
   blankToNull,
+  checkEsportsImageFile,
   dotDate,
+  ESPORTS_IMAGE_MAX_BYTES,
   isIntegerText,
   isOnOrAfter,
   parseIntOrNull,
@@ -67,5 +69,19 @@ describe("dotDate", () => {
   it("2024-11-19 → 2024.11.19, 없으면 null", () => {
     expect(dotDate("2024-11-19")).toBe("2024.11.19");
     expect(dotDate(null)).toBeNull();
+  });
+});
+
+describe("checkEsportsImageFile", () => {
+  it("PNG·JPEG·WebP 이고 2MB 이하면 문제 없음", () => {
+    expect(checkEsportsImageFile({ type: "image/png", size: 10 })).toBeNull();
+    expect(checkEsportsImageFile({ type: "image/jpeg", size: ESPORTS_IMAGE_MAX_BYTES })).toBeNull();
+    expect(checkEsportsImageFile({ type: "image/webp", size: 1 })).toBeNull();
+  });
+
+  it("SVG·GIF 등은 type, 2MB 를 넘으면 size — 서버에 보내기 전에 막는다", () => {
+    expect(checkEsportsImageFile({ type: "image/svg+xml", size: 10 })).toBe("type");
+    expect(checkEsportsImageFile({ type: "image/gif", size: 10 })).toBe("type");
+    expect(checkEsportsImageFile({ type: "image/png", size: ESPORTS_IMAGE_MAX_BYTES + 1 })).toBe("size");
   });
 });
