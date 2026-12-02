@@ -9,6 +9,7 @@ import { apiClient } from "@/shared/api/client";
 import {
   getPersonBySummoner,
   getSeasonRosters,
+  getStoveLeague,
   searchPersons,
   SUMMONER_PERSON_TIMEOUT_MS,
 } from "./esportsApi";
@@ -60,6 +61,19 @@ describe("공개 조회", () => {
 
     expect(seen[0].params).toBeUndefined();
     expect(seen[1].params).toEqual({ teamId: "t1" });
+  });
+
+  it("스토브리그는 리그 경로 아래에서 공개로 읽는다", async () => {
+    reply = {
+      status: 200,
+      data: { result: "SUCCESS", data: { leagueId: "lck", moves: [] }, errorMessage: null },
+    };
+
+    const result = await getStoveLeague("lck", client);
+
+    expect(seen[0].url).toBe("/v1/esports/leagues/lck/stove-league");
+    expect(seen[0].skipAuthRedirect).toBe(true);
+    expect(result.leagueId).toBe("lck");
   });
 });
 

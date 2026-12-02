@@ -610,6 +610,11 @@
       "logo": "{name} 로고",
       "photo": "{name} 사진"
     },
+    "sections": {
+      "label": "e스포츠 메뉴",
+      "teams": "팀",
+      "stoveLeague": "스토브리그"
+    },
     "list": {
       "eyebrow": "e스포츠",
       "title": "{league} 팀",
@@ -671,9 +676,40 @@
       "tenure": "{team} 소속 기간"
     },
     "stoveLeague": {
-      "title": "스토브리그",
-      "freeAgents": "FA 선수",
-      "expiring": "계약 만료 예정"
+      "title": "{league} 스토브리그",
+      "since": "{from}부터",
+      "range": "{from} ~ {to}",
+      "filters": "이동 종류",
+      "filter": {
+        "ALL": "전체",
+        "TRANSFER": "이적",
+        "RENEWAL": "재계약",
+        "CALL_UP": "콜업",
+        "FREE_AGENT": "FA",
+        "RETIRE": "은퇴"
+      },
+      "type": {
+        "RENEWAL": "재계약",
+        "TRANSFER": "이적",
+        "JOIN": "영입",
+        "CALL_UP": "콜업",
+        "SEND_DOWN": "2군행",
+        "RETIRE": "은퇴",
+        "FREE_AGENT": "FA"
+      },
+      "teamFilter": "팀",
+      "allTeams": "전체 팀",
+      "until": "~{date}",
+      "untilUnknown": "만료일 미공개",
+      "newcomer": "새 얼굴",
+      "expired": "{date} 계약 만료",
+      "released": "{date} 계약 해지",
+      "retiredOn": "{date} 은퇴",
+      "roleChange": "{from} → {to}",
+      "listLabel": "{filter} {count}건",
+      "empty": "아직 발표된 이동이 없습니다",
+      "noSeason": "끝난 시즌이 없어 스토브리그가 아직 열리지 않았습니다",
+      "unavailable": "스토브리그를 불러오지 못했습니다"
     },
     "badge": {
       "viewProfile": "{name} 프로필 보기"
@@ -1292,8 +1328,8 @@
       "description": "{name}의 현재 소속과 커리어를 확인하세요."
     },
     "stoveLeague": {
-      "title": "스토브리그 FA·계약 만료 예정 | METAPICK.ME",
-      "description": "스토브리그 FA 선수와 계약 만료 예정 선수를 확인하세요."
+      "title": "스토브리그 이적·재계약·FA | METAPICK.ME",
+      "description": "LCK 스토브리그의 이적·재계약·FA 소식을 날짜순으로 확인하세요."
     },
     "esportsAdmin": {
       "title": "e스포츠 관리 | METAPICK.ME"
