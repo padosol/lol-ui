@@ -9,11 +9,11 @@ export type StatusDetail =
   | { kind: "rights"; teamId: string; date: LocalDate | null };
 
 /** 계약을 가진 상태 — 만료일이 비어 있으면 "미공개"로 보여야 한다(빠진 정보로 보이면 안 된다). */
-const HOLDS_CONTRACT: readonly PersonStatus[] = ["CONTRACTED", "ON_LOAN"];
+const HOLDS_CONTRACT: ReadonlySet<PersonStatus> = new Set<PersonStatus>(["CONTRACTED", "ON_LOAN"]);
 
 export function statusDetails(status: PersonStatusInfo): StatusDetail[] {
   const details: StatusDetail[] = [];
-  if (status.contractLastDay !== null || HOLDS_CONTRACT.includes(status.status)) {
+  if (status.contractLastDay !== null || HOLDS_CONTRACT.has(status.status)) {
     details.push({ kind: "contractEnds", date: status.contractLastDay });
   }
   if (status.inactive) {

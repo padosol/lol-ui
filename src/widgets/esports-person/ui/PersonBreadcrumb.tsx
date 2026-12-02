@@ -12,7 +12,7 @@ interface PersonBreadcrumbProps {
   leagueLabel: string | null;
 }
 
-export default function PersonBreadcrumb({ nickName, team, leagueLabel }: PersonBreadcrumbProps) {
+export default function PersonBreadcrumb({ nickName, team, leagueLabel }: Readonly<PersonBreadcrumbProps>) {
   const t = useTranslations("esports.person");
   const tList = useTranslations("esports.list");
 

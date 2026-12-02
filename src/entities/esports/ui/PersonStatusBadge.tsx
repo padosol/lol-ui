@@ -11,7 +11,7 @@ const TONE: Record<PersonStatus, string> = {
   RETIRED: "bg-surface-8 text-on-surface-medium",
 };
 
-export default function PersonStatusBadge({ status }: { status: PersonStatus }) {
+export default function PersonStatusBadge({ status }: Readonly<{ status: PersonStatus }>) {
   const t = useTranslations("domain.esports.personStatus");
   return (
     <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${TONE[status]}`}>

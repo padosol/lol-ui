@@ -13,34 +13,40 @@ interface BenchBarProps {
 }
 
 /** 벤치 — 후보 선수, 같은 조직 팀(LCK CL 등) 로스터 링크. 감독·코치는 머리글(TeamHero)에 있다. */
-export default function BenchBar({ subs, organizationTeams }: BenchBarProps) {
+export default function BenchBar({ subs, organizationTeams }: Readonly<BenchBarProps>) {
   const t = useTranslations("esports.team");
   const tPosition = useTranslations("domain.esports.position");
 
   // 한 줄: "후보 A (미드), B (정글) · LCK CL 로스터 보기"
-  const extras: ReactNode[] = [];
+  const extras: { key: string; node: ReactNode }[] = [];
   if (subs.length > 0) {
-    extras.push(
-      <span key="subs">
-        {t("subs")}{" "}
-        {subs.map((sub, index) => (
-          <Fragment key={sub.personId}>
-            {index > 0 && ", "}
-            <Link href={esportsPersonHref(sub.personId)} className="text-on-surface hover:text-primary">
-              {sub.nickName}
-            </Link>
-            {sub.position && ` (${tPosition(sub.position)})`}
-          </Fragment>
-        ))}
-      </span>
-    );
+    extras.push({
+      key: "subs",
+      node: (
+        <span>
+          {t("subs")}{" "}
+          {subs.map((sub, index) => (
+            <Fragment key={sub.personId}>
+              {index > 0 && ", "}
+              <Link href={esportsPersonHref(sub.personId)} className="text-on-surface hover:text-primary">
+                {sub.nickName}
+              </Link>
+              {sub.position && ` (${tPosition(sub.position)})`}
+            </Fragment>
+          ))}
+        </span>
+      ),
+    });
   }
   for (const { team, leagueLabel } of organizationTeams) {
-    extras.push(
-      <Link key={team.teamId} href={esportsTeamHref(team.teamId)} className="text-primary hover:underline">
-        {t("viewOrgRoster", { league: leagueLabel ?? team.name })}
-      </Link>
-    );
+    extras.push({
+      key: team.teamId,
+      node: (
+        <Link href={esportsTeamHref(team.teamId)} className="text-primary hover:underline">
+          {t("viewOrgRoster", { league: leagueLabel ?? team.name })}
+        </Link>
+      ),
+    });
   }
 
   if (extras.length === 0) return null;
@@ -52,8 +58,8 @@ export default function BenchBar({ subs, organizationTeams }: BenchBarProps) {
     >
       <span className="text-xs font-bold tracking-[0.16em] text-primary">{t("bench")}</span>
       <span className="text-xs text-on-surface-medium">
-        {extras.map((node, index) => (
-          <Fragment key={index}>
+        {extras.map(({ key, node }, index) => (
+          <Fragment key={key}>
             {index > 0 && " · "}
             {node}
           </Fragment>

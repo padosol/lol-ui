@@ -28,7 +28,7 @@ const SURFACES = ["bg-surface-1", "bg-surface-2", "bg-surface-4", "bg-surface-2"
 const CARD =
   "relative flex h-[225px] min-w-0 flex-[1_1_160px] flex-col justify-between overflow-hidden px-4 py-4 text-on-surface sm:h-[390px] sm:px-[18px] sm:py-5";
 
-export default function StartingFive({ lineup, joinDates, today }: StartingFiveProps) {
+export default function StartingFive({ lineup, joinDates, today }: Readonly<StartingFiveProps>) {
   const t = useTranslations("esports.team");
 
   return (
@@ -62,13 +62,13 @@ function PlayerCard({
   joined,
   today,
   className,
-}: {
+}: Readonly<{
   player: RosterEntry;
   position: EsportsPosition;
   joined: LocalDate;
   today: LocalDate;
   className: string;
-}) {
+}>) {
   const t = useTranslations("esports.team");
   const tHiatus = useTranslations("domain.esports.hiatusReason");
   const joinedLabel = formatDotYearMonth(joined);
@@ -108,7 +108,7 @@ function PlayerCard({
   );
 }
 
-function PositionLabel({ position }: { position: EsportsPosition }) {
+function PositionLabel({ position }: Readonly<{ position: EsportsPosition }>) {
   const tPosition = useTranslations("domain.esports.position");
   return (
     <span className="relative text-[13px] font-bold leading-5 tracking-[0.12em] text-primary">
