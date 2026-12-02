@@ -9,6 +9,9 @@ import {
   getPersonCareer,
   getPersonProfile,
   getTeamRoster,
+  isFromStove,
+  parseStoveQuery,
+  publicLeagues,
   type PersonCareer,
 } from "@/entities/esports";
 import { getApiErrorStatus } from "@/shared/api/error";
@@ -21,6 +24,8 @@ const getCachedProfile = cache((personId: string) => getPersonProfile(personId, 
 
 interface PageProps {
   params: Promise<{ locale: string; personId: string }>;
+  /** from=stove 면 스토브리그 목록(league·type·team)에서 왔다 — 탭이 그 목록으로 돌아간다 */
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -37,8 +42,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function EsportsPersonPage({ params }: PageProps) {
+export default async function EsportsPersonPage({ params, searchParams }: PageProps) {
   const { locale, personId: rawPersonId } = await params;
+  const query = await searchParams;
   setRequestLocale(toLocale(locale));
   const personId = decodeURIComponent(rawPersonId);
 
@@ -64,6 +70,7 @@ export default async function EsportsPersonPage({ params }: PageProps) {
       teams={teams}
       leagues={leagues}
       roster={roster}
+      from={isFromStove(query) ? parseStoveQuery(query, publicLeagues(leagues)[0]?.leagueId) : null}
     />
   );
 }

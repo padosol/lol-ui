@@ -3,12 +3,14 @@
 import { useTranslations } from "next-intl";
 import { Footer, Header, Navigation } from "@/widgets/layout";
 import { BenchBar, StartingFive, TeamHero, type OrganizationTeamLink } from "@/widgets/esports-team";
+import { EsportsSectionTabs } from "@/widgets/esports-teams";
 import {
   currentTenureStarts,
   isDisbanded,
   leagueLabel,
   splitStaff,
   startingLineup,
+  teamListHref,
   todayInSeoul,
   type EsportsLeague,
   type EsportsTeamDetail,
@@ -52,6 +54,7 @@ export default function EsportsTeamPageClient({
       <Header />
       <Navigation />
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-5 px-4 py-8 sm:px-6">
+        <EsportsSectionTabs active="teams" hrefs={{ teams: teamListHref(team.homeLeagueId, leagues) }} />
         <TeamHero
           team={team}
           headCoaches={headCoaches}

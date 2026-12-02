@@ -28,7 +28,7 @@ export default function PersonBreadcrumb({ nickName, team, leagueLabel }: Person
 
   return (
     <nav aria-label={t("breadcrumb")}>
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs text-on-surface-medium">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm text-on-surface-medium">
         {trail.map((item) => (
           <Fragment key={item.key}>
             <li>
