@@ -11,7 +11,7 @@ import { toast } from "@/shared/ui/toast";
 import { createDisbandSchema, type DisbandFormValues } from "../model/teamForm";
 
 /** 해체. 해체일 이후까지 이어지는 계약이 있으면 서버가 거부하고, 그 문구를 그대로 보여준다. 되돌리는 API 는 없다. */
-export default function DisbandCard({ team }: { team: EsportsTeam }) {
+export default function DisbandCard({ team }: Readonly<{ team: EsportsTeam }>) {
   const t = useTranslations("esportsAdmin.team.disband");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");

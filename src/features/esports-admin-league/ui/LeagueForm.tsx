@@ -37,7 +37,7 @@ interface LeagueFormProps {
 }
 
 /** 리그 등록·수정 패널. 수정은 전체 덮어쓰기라 모든 칸을 보낸다. */
-export default function LeagueForm({ league, onDone, onCancel }: LeagueFormProps) {
+export default function LeagueForm({ league, onDone, onCancel }: Readonly<LeagueFormProps>) {
   const t = useTranslations("esportsAdmin.leagues");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");
