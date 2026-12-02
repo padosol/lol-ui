@@ -245,3 +245,35 @@ export const TABLE = "relative w-full table-fixed border-collapse text-sm tabula
 export const TH = "whitespace-nowrap bg-surface-2 px-3 py-2 text-left text-xs font-medium text-on-surface-medium";
 /** 고정 칸을 넘는 긴 ID·이름은 칸 안에서 줄을 바꾼다(옆 칸으로 넘치지 않게). */
 export const TD = "border-t border-divider px-3 py-2.5 align-middle text-on-surface [overflow-wrap:anywhere]";
+
+export interface AdminTableColumn {
+  /** 칸 식별자(React key). */
+  id: string;
+  label: ReactNode;
+  /** 칸 너비 클래스(예: w-[88px]). 비우면 남는 폭을 가져간다. */
+  width?: string;
+  /** 작업 칸처럼 제목을 화면 낭독기에만 들려줄 때 */
+  srOnly?: boolean;
+}
+
+/** 표 머리: <colgroup> 으로 칸 너비를 고정하고(TABLE 의 table-fixed 와 짝), 같은 순서로 제목 줄을 그린다. */
+export function AdminTableHead({ columns }: Readonly<{ columns: readonly AdminTableColumn[] }>) {
+  return (
+    <>
+      <colgroup>
+        {columns.map((c) => (
+          <col key={c.id} className={c.width} />
+        ))}
+      </colgroup>
+      <thead>
+        <tr>
+          {columns.map((c) => (
+            <th key={c.id} scope="col" className={TH}>
+              {c.srOnly ? <span className="sr-only">{c.label}</span> : c.label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+    </>
+  );
+}

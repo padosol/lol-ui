@@ -10,7 +10,7 @@ import {
   type CareerEventType,
 } from "@/entities/esports";
 import { getApiErrorMessage } from "@/shared/api/error";
-import { AdminCard, Button, ErrorAlert, InlineConfirm, TABLE, TD, TH } from "@/shared/ui/admin-form";
+import { AdminCard, AdminTableHead, Button, ErrorAlert, InlineConfirm, TABLE, TD } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
 import { newestCareerEventsFirst } from "../model/eventForm";
 
@@ -46,24 +46,16 @@ export default function CareerEventsCard({ events, loading }: Readonly<{ events:
           <div className="overflow-x-auto">
             <table className={`${TABLE} min-w-[768px]`}>
               <caption className="sr-only">{t("title")}</caption>
-              <colgroup>
-                <col className="w-[112px]" />
-                <col className="w-[128px]" />
-                <col className="w-[136px]" />
-                <col />
-                <col className="w-[88px]" />
-                <col className="w-[144px]" />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th scope="col" className={TH}>{t("columns.date")}</th>
-                  <th scope="col" className={TH}>{t("columns.type")}</th>
-                  <th scope="col" className={TH}>{t("columns.reason")}</th>
-                  <th scope="col" className={TH}>{t("columns.note")}</th>
-                  <th scope="col" className={TH}>{t("columns.source")}</th>
-                  <th scope="col" className={TH}><span className="sr-only">{tc("delete")}</span></th>
-                </tr>
-              </thead>
+              <AdminTableHead
+                columns={[
+                  { id: "date", label: t("columns.date"), width: "w-[112px]" },
+                  { id: "type", label: t("columns.type"), width: "w-[128px]" },
+                  { id: "reason", label: t("columns.reason"), width: "w-[136px]" },
+                  { id: "note", label: t("columns.note") },
+                  { id: "source", label: t("columns.source"), width: "w-[88px]" },
+                  { id: "actions", label: tc("delete"), width: "w-[144px]", srOnly: true },
+                ]}
+              />
               <tbody>
                 {sorted.map((e) => (
                   <tr key={e.eventId} className={confirming === e.eventId ? "bg-error/[0.06]" : ""}>

@@ -18,6 +18,7 @@ import { getProfileIconImageUrl } from "@/shared/lib/profile";
 import { useTierName } from "@/shared/lib/useTierName";
 import {
   AdminCard,
+  AdminTableHead,
   Button,
   Checkbox,
   ErrorAlert,
@@ -27,7 +28,6 @@ import {
   SelectInput,
   TABLE,
   TD,
-  TH,
   TextInput,
 } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
@@ -107,24 +107,16 @@ export default function SummonerLinksCard({ personId, regions }: Readonly<{ pers
       <div className="overflow-x-auto">
         <table className={`${TABLE} min-w-[980px]`}>
           <caption className="sr-only">{t("listCaption")}</caption>
-          <colgroup>
-            <col />
-            <col className="w-[176px]" />
-            <col className="w-[112px]" />
-            <col className="w-[96px]" />
-            <col className="w-[256px]" />
-            <col className="w-[144px]" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col" className={TH}>{t("columns.account")}</th>
-              <th scope="col" className={TH}>{t("columns.tier")}</th>
-              <th scope="col" className={TH}>{t("columns.main")}</th>
-              <th scope="col" className={TH}>{t("columns.visible")}</th>
-              <th scope="col" className={TH}>{t("columns.note")}</th>
-              <th scope="col" className={TH}><span className="sr-only">{t("unlink")}</span></th>
-            </tr>
-          </thead>
+          <AdminTableHead
+            columns={[
+              { id: "account", label: t("columns.account") },
+              { id: "tier", label: t("columns.tier"), width: "w-[176px]" },
+              { id: "main", label: t("columns.main"), width: "w-[112px]" },
+              { id: "visible", label: t("columns.visible"), width: "w-[96px]" },
+              { id: "note", label: t("columns.note"), width: "w-[256px]" },
+              { id: "actions", label: t("unlink"), width: "w-[144px]", srOnly: true },
+            ]}
+          />
           <tbody>
             {links.map((link, i) => (
               <LinkRow

@@ -36,6 +36,15 @@ describe("관리자 표 칸 너비", () => {
   });
 
   it.each(tables)("$name — 머리 칸마다 <col> 이 있고, 너비 없는 칸(남는 폭을 받는 칸)은 하나뿐", ({ source }) => {
+    // AdminTableHead 는 columns 하나로 <col> 과 <th> 를 함께 그리므로 칸 수는 늘 맞다 → 너비만 본다.
+    const head = /<AdminTableHead[\s\S]*?\/>/.exec(source)?.[0];
+    if (head) {
+      const columns = head.match(/\{ id: [^}]*\}/g) ?? [];
+      expect(columns.length).toBeGreaterThan(0);
+      expect(columns.filter((column) => !column.includes("width:")).length).toBeLessThanOrEqual(1);
+      return;
+    }
+
     const cols = source.match(/<col\b(?!group)[^>]*>/g) ?? [];
     const headers = source.match(/<th\b/g) ?? [];
 

@@ -16,6 +16,7 @@ import {
 import { getApiErrorMessage } from "@/shared/api/error";
 import {
   AdminCard,
+  AdminTableHead,
   Button,
   ErrorAlert,
   Field,
@@ -24,7 +25,6 @@ import {
   SelectInput,
   TABLE,
   TD,
-  TH,
   TextInput,
 } from "@/shared/ui/admin-form";
 import { toast } from "@/shared/ui/toast";
@@ -88,32 +88,20 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
           <div className="overflow-x-auto">
             <table className={`${TABLE} min-w-[1120px]`}>
               <caption className="sr-only">{t("title")}</caption>
-              <colgroup>
-                <col className="w-[56px]" />
-                <col className="w-[120px]" />
-                <col />
-                <col className="w-[152px]" />
-                <col className="w-[104px]" />
-                <col className="w-[104px]" />
-                <col className="w-[104px]" />
-                <col className="w-[128px]" />
-                <col className="w-[104px]" />
-                <col className="w-[144px]" />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th scope="col" className={TH}>{t("columns.id")}</th>
-                  <th scope="col" className={TH}>{t("columns.type")}</th>
-                  <th scope="col" className={TH}>{t("columns.team")}</th>
-                  <th scope="col" className={TH}>{t("columns.rolePosition")}</th>
-                  <th scope="col" className={TH}>{t("columns.start")}</th>
-                  <th scope="col" className={TH}>{t("columns.end")}</th>
-                  <th scope="col" className={TH}>{t("columns.actualEnd")}</th>
-                  <th scope="col" className={TH}>{t("columns.endReason")}</th>
-                  <th scope="col" className={TH}>{t("columns.status")}</th>
-                  <th scope="col" className={TH}><span className="sr-only">{t("correct")}</span></th>
-                </tr>
-              </thead>
+              <AdminTableHead
+                columns={[
+                  { id: "id", label: t("columns.id"), width: "w-[56px]" },
+                  { id: "type", label: t("columns.type"), width: "w-[120px]" },
+                  { id: "team", label: t("columns.team") },
+                  { id: "rolePosition", label: t("columns.rolePosition"), width: "w-[152px]" },
+                  { id: "start", label: t("columns.start"), width: "w-[104px]" },
+                  { id: "end", label: t("columns.end"), width: "w-[104px]" },
+                  { id: "actualEnd", label: t("columns.actualEnd"), width: "w-[104px]" },
+                  { id: "endReason", label: t("columns.endReason"), width: "w-[128px]" },
+                  { id: "status", label: t("columns.status"), width: "w-[104px]" },
+                  { id: "actions", label: t("correct"), width: "w-[144px]", srOnly: true },
+                ]}
+              />
               <tbody>
                 {rows.map((c) => {
                   const isEditing = editing === c.contractId;

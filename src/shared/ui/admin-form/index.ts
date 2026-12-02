@@ -13,5 +13,7 @@ export {
   TABLE,
   TH,
   TD,
+  AdminTableHead,
   type ButtonVariant,
+  type AdminTableColumn,
 } from "./AdminForm";
