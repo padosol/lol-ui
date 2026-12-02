@@ -15,12 +15,15 @@ import {
   type EsportsPosition,
   type EsportsRole,
   type EsportsTeam,
+  type StoveQuery,
   type StoveRow,
 } from "@/entities/esports";
 
 interface StoveRowListProps {
   rows: StoveRow[];
   teamsById: Map<string, EsportsTeam>;
+  /** 지금 목록의 리그·칸·구단 — 인물 링크에 실어, 인물 상세의 스토브리그 탭이 이 목록으로 돌아오게 한다 */
+  from: StoveQuery;
 }
 
 type BadgeKind = "TRANSFER" | "RENEWAL" | "CALL_UP" | "FREE_AGENT" | "RETIRE";
@@ -34,17 +37,17 @@ const BADGE_CLASS: Record<BadgeKind, string> = {
 };
 
 /** 스토브리그 목록 — 날짜 · 인물 · 유형 · 이전 팀 → 새 팀 · 계약 기간. 줄마다 인물 상세로 간다. */
-export default function StoveRowList({ rows, teamsById }: StoveRowListProps) {
+export default function StoveRowList({ rows, teamsById, from }: StoveRowListProps) {
   return (
     <>
       {rows.map((row) => (
-        <StoveRowItem key={row.key} row={row} teamsById={teamsById} />
+        <StoveRowItem key={row.key} row={row} teamsById={teamsById} from={from} />
       ))}
     </>
   );
 }
 
-function StoveRowItem({ row, teamsById }: { row: StoveRow; teamsById: Map<string, EsportsTeam> }) {
+function StoveRowItem({ row, teamsById, from }: { row: StoveRow; teamsById: Map<string, EsportsTeam>; from: StoveQuery }) {
   const t = useTranslations("esports.stoveLeague");
   const tRole = useTranslations("domain.esports.role");
 
@@ -98,7 +101,7 @@ function StoveRowItem({ row, teamsById }: { row: StoveRow; teamsById: Map<string
         {formatDotDate(row.date)}
       </time>
       <Link
-        href={esportsPersonHref(person.personId)}
+        href={esportsPersonHref(person.personId, from)}
         className="flex min-w-[150px] flex-1 items-center gap-2.5 text-on-surface hover:text-primary"
       >
         <PersonPhoto imageUrl={person.imageUrl} name={person.nickName} className="size-9" />

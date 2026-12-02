@@ -3,12 +3,14 @@ import { createRoot, type Root } from "react-dom/client";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ko from "@/shared/i18n/messages/ko.json";
-import type { EsportsLeague, EsportsTeam, StoveLeague } from "@/entities/esports";
+import type { EsportsLeague, EsportsTeam, StoveFilter, StoveLeague } from "@/entities/esports";
 import StoveLeaguePageClient from "./StoveLeaguePageClient";
 
 vi.mock("@/widgets/layout", () => ({ Header: () => null, Navigation: () => null, Footer: () => null }));
+const replace = vi.fn();
 vi.mock("@/shared/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => h("a", { href, ...rest }, children),
+  useRouter: () => ({ replace }),
 }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -94,13 +96,19 @@ const stove: StoveLeague = {
 let container: HTMLDivElement;
 let root: Root;
 
-function render(props: { stove: StoveLeague | null }) {
+function render(props: { stove: StoveLeague | null; initialFilter?: StoveFilter; initialOrganizationId?: string | null }) {
   act(() => {
     root.render(
       h(NextIntlClientProvider, {
         locale: "ko",
         messages: ko,
-        children: h(StoveLeaguePageClient, { leagues, leagueId: "lck", stove: props.stove }),
+        children: h(StoveLeaguePageClient, {
+          leagues,
+          leagueId: "lck",
+          stove: props.stove,
+          initialFilter: props.initialFilter ?? "ALL",
+          initialOrganizationId: props.initialOrganizationId ?? null,
+        }),
       })
     );
   });
@@ -116,6 +124,7 @@ function click(label: string) {
 }
 
 beforeEach(() => {
+  replace.mockClear();
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -161,6 +170,36 @@ describe("StoveLeaguePageClient", () => {
     expect(items()[0]).toContain("Zeus");
     const renewal = [...container.querySelectorAll("button")].find((b) => b.textContent?.startsWith("재계약"))!;
     expect(renewal.textContent).toBe("재계약0");
+  });
+
+  it("칸을 바꾸면 주소의 type 을 바꾸고, 전체로 되돌리면 뺀다 — 스크롤은 그대로", () => {
+    render({ stove });
+
+    click("이적");
+    expect(replace).toHaveBeenLastCalledWith("/esports/stove-league?type=TRANSFER", { scroll: false });
+
+    click("전체");
+    expect(replace).toHaveBeenLastCalledWith("/esports/stove-league", { scroll: false });
+  });
+
+  it("팀을 고르면 주소에 team 을 붙인다", () => {
+    render({ stove });
+    const select = container.querySelector("select")!;
+
+    act(() => {
+      select.value = "t1";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+
+    expect(replace).toHaveBeenLastCalledWith("/esports/stove-league?team=t1", { scroll: false });
+  });
+
+  it("주소에서 받은 칸으로 시작하고, 인물 링크에 from=stove 와 지금 필터를 싣는다", () => {
+    render({ stove, initialFilter: "TRANSFER", initialOrganizationId: "t1" });
+
+    expect(items()).toHaveLength(1);
+    const zeus = [...container.querySelectorAll("a")].find((a) => a.textContent?.includes("Zeus"))!;
+    expect(zeus.getAttribute("href")).toBe("/esports/persons/zeus?from=stove&type=TRANSFER&team=t1");
   });
 
   it("끝난 시즌이 없으면 안내만, 불러오지 못하면 실패 안내", () => {
