@@ -29,7 +29,7 @@ interface SeasonFormProps {
 }
 
 /** 시즌 카드 안에서 바로 여는 등록·수정 폼. */
-export default function SeasonForm({ leagueId, season, onDone }: SeasonFormProps) {
+export default function SeasonForm({ leagueId, season, onDone }: Readonly<SeasonFormProps>) {
   const t = useTranslations("esportsAdmin.seasons");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");

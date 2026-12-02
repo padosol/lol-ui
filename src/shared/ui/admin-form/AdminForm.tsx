@@ -16,6 +16,13 @@ function controlClass(invalid: boolean | undefined, extra = "") {
   return `${CONTROL} ${invalid ? "border-error" : "border-divider"} ${extra}`;
 }
 
+/** 안내 문구 색: 오류 > 경고 > 일반 안내 순. */
+function descTone(error: string | undefined, warning: ReactNode) {
+  if (error) return "text-error";
+  if (warning) return "text-warning";
+  return "text-on-surface-medium";
+}
+
 interface FieldProps {
   label: ReactNode;
   htmlFor: string;
@@ -29,7 +36,7 @@ interface FieldProps {
   children: ReactNode;
 }
 
-export function Field({ label, htmlFor, required, hint, error, warning, className = "", children }: FieldProps) {
+export function Field({ label, htmlFor, required, hint, error, warning, className = "", children }: Readonly<FieldProps>) {
   const describedBy = error || warning || hint ? `${htmlFor}-desc` : undefined;
   return (
     <div className={`min-w-0 ${className}`}>
@@ -52,7 +59,7 @@ export function Field({ label, htmlFor, required, hint, error, warning, classNam
         <p
           id={describedBy}
           role={error ? "alert" : undefined}
-          className={`mt-1 break-keep text-xs ${error ? "text-error" : warning ? "text-warning" : "text-on-surface-medium"}`}
+          className={`mt-1 break-keep text-xs ${descTone(error, warning)}`}
         >
           {error ?? warning ?? hint}
         </p>
@@ -102,7 +109,7 @@ export function Checkbox({ label, small, id, className = "", ...props }: Checkbo
 }
 
 /** 잠긴 값(등록 후 바꿀 수 없는 ID 등). */
-export function ReadonlyField({ label, value, hint }: { label: ReactNode; value: ReactNode; hint?: ReactNode }) {
+export function ReadonlyField({ label, value, hint }: Readonly<{ label: ReactNode; value: ReactNode; hint?: ReactNode }>) {
   return (
     <div className="min-w-0">
       <span className="mb-1 block text-xs font-medium text-on-surface-medium">{label}</span>
@@ -142,7 +149,7 @@ export function Button({ variant = "secondary", size = "md", className = "", typ
 }
 
 /** 서버가 거부했을 때. message 는 서버 문구를 그대로 넣는다. */
-export function ErrorAlert({ title, message, detail }: { title: ReactNode; message: ReactNode; detail?: ReactNode }) {
+export function ErrorAlert({ title, message, detail }: Readonly<{ title: ReactNode; message: ReactNode; detail?: ReactNode }>) {
   return (
     <div role="alert" className="flex gap-2.5 rounded-md border border-error/45 bg-error/10 px-3 py-2.5">
       <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-error" />
@@ -155,7 +162,7 @@ export function ErrorAlert({ title, message, detail }: { title: ReactNode; messa
   );
 }
 
-export function Notice({ children, tone = "info" }: { children: ReactNode; tone?: "info" | "warning" }) {
+export function Notice({ children, tone = "info" }: Readonly<{ children: ReactNode; tone?: "info" | "warning" }>) {
   const Icon = tone === "warning" ? AlertCircle : Info;
   return (
     <p
@@ -178,7 +185,7 @@ interface AdminCardProps {
   children: ReactNode;
 }
 
-export function AdminCard({ id, title, description, actions, danger, flush, children }: AdminCardProps) {
+export function AdminCard({ id, title, description, actions, danger, flush, children }: Readonly<AdminCardProps>) {
   return (
     <section
       aria-labelledby={id}
@@ -206,14 +213,14 @@ export function InlineConfirm({
   onCancel,
   onConfirm,
   pending,
-}: {
+}: Readonly<{
   question: ReactNode;
   cancelLabel: ReactNode;
   confirmLabel: ReactNode;
   onCancel: () => void;
   onConfirm: () => void;
   pending?: boolean;
-}) {
+}>) {
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
       <span className="text-xs text-error">{question}</span>

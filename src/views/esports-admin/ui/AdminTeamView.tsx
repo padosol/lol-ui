@@ -29,7 +29,7 @@ import { buttonClass } from "@/shared/ui/admin-form";
 import { Badge, LoadState, TeamTile } from "./AdminBits";
 
 /** 팀 편집: 기본 정보·현재 이름(개명·정정)·지나간 이름·해체. */
-export default function AdminTeamView({ teamId }: { teamId: string }) {
+export default function AdminTeamView({ teamId }: Readonly<{ teamId: string }>) {
   const t = useTranslations("esportsAdmin.team");
   const detailQuery = useTeamDetail(teamId);
   const teamsQuery = useEsportsTeams({ includeDisbanded: true });
@@ -80,11 +80,11 @@ function TeamBody({
   detail,
   teams,
   leagues,
-}: {
+}: Readonly<{
   detail: EsportsTeamDetail;
   teams: EsportsTeam[];
   leagues: EsportsLeague[];
-}) {
+}>) {
   const t = useTranslations("esportsAdmin.team");
   const tt = useTranslations("esportsAdmin.teams");
   const tc = useTranslations("esportsAdmin.common");

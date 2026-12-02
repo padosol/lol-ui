@@ -12,7 +12,7 @@ import { PersonAdminHeader } from "./PersonAdminHeader";
 import { PersonTabs } from "./PersonTabs";
 
 /** 인물 기본 정보·소환사 계정·삭제. */
-export default function AdminPersonView({ personId }: { personId: string }) {
+export default function AdminPersonView({ personId }: Readonly<{ personId: string }>) {
   const t = useTranslations("esportsAdmin.person");
   const router = useRouter();
   const profileQuery = usePersonProfile(personId);
