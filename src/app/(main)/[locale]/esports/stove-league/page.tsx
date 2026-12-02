@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function StoveLeaguePage({ params, searchParams }: PageProps) {
+export default async function StoveLeaguePage({ params, searchParams }: Readonly<PageProps>) {
   const { locale } = await params;
   setRequestLocale(toLocale(locale));
   const { league: requested } = await searchParams;

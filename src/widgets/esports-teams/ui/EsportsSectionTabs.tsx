@@ -12,7 +12,7 @@ const SECTIONS: { key: EsportsSection; href: string }[] = [
 ];
 
 /** e스포츠 화면 위 탭 — 팀 리스트 / 스토브리그. */
-export default function EsportsSectionTabs({ active }: { active: EsportsSection }) {
+export default function EsportsSectionTabs({ active }: Readonly<{ active: EsportsSection }>) {
   const t = useTranslations("esports.sections");
 
   return (

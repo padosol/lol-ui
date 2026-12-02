@@ -34,7 +34,7 @@ const BADGE_CLASS: Record<BadgeKind, string> = {
 };
 
 /** 스토브리그 목록 — 날짜 · 인물 · 유형 · 이전 팀 → 새 팀 · 계약 기간. 줄마다 인물 상세로 간다. */
-export default function StoveRowList({ rows, teamsById }: StoveRowListProps) {
+export default function StoveRowList({ rows, teamsById }: Readonly<StoveRowListProps>) {
   return (
     <>
       {rows.map((row) => (
@@ -44,12 +44,19 @@ export default function StoveRowList({ rows, teamsById }: StoveRowListProps) {
   );
 }
 
-function StoveRowItem({ row, teamsById }: { row: StoveRow; teamsById: Map<string, EsportsTeam> }) {
-  const t = useTranslations("esports.stoveLeague");
-  const tRole = useTranslations("domain.esports.role");
+type StoveMove = Extract<StoveRow, { kind: "move" }>["move"];
 
-  const person =
-    row.kind === "move" ? row.move : row.kind === "retire" ? { ...row.retirement, role: null, position: null } : row.agent;
+/** 줄의 인물. 은퇴 기록에는 역할·포지션이 없다. */
+function personOf(row: StoveRow) {
+  if (row.kind === "move") return row.move;
+  if (row.kind === "retire") return { ...row.retirement, role: null, position: null };
+  return row.agent;
+}
+
+function StoveRowItem({ row, teamsById }: Readonly<{ row: StoveRow; teamsById: Map<string, EsportsTeam> }>) {
+  const t = useTranslations("esports.stoveLeague");
+
+  const person = personOf(row);
 
   let badge: { kind: BadgeKind; label: string };
   let teams: ReactNode;
@@ -57,28 +64,7 @@ function StoveRowItem({ row, teamsById }: { row: StoveRow; teamsById: Map<string
   if (row.kind === "move") {
     const { move } = row;
     badge = { kind: stoveFilterOf(move.type), label: t(`type.${move.type}`) };
-    const roleChanged = move.fromRole && move.fromRole !== move.role;
-    teams =
-      move.type === "RENEWAL" ? (
-        <span className="inline-flex min-w-0 items-center gap-2">
-          <TeamChip teamId={move.toTeamId} teamsById={teamsById} />
-          {roleChanged && (
-            <span className="whitespace-nowrap text-xs text-on-surface-medium">
-              {t("roleChange", { from: tRole(move.fromRole!), to: tRole(move.role) })}
-            </span>
-          )}
-        </span>
-      ) : (
-        <span className="inline-flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          {move.fromTeamId ? (
-            <TeamChip teamId={move.fromTeamId} teamsById={teamsById} muted />
-          ) : (
-            <span className="text-xs text-on-surface-medium">{t("newcomer")}</span>
-          )}
-          <ArrowRight aria-hidden="true" className="size-3.5 shrink-0 text-on-surface-medium" />
-          <TeamChip teamId={move.toTeamId} teamsById={teamsById} />
-        </span>
-      );
+    teams = <MoveTeams move={move} teamsById={teamsById} />;
     detail = move.lastDay ? t("until", { date: formatDotYearMonth(move.lastDay) }) : t("untilUnknown");
   } else if (row.kind === "retire") {
     badge = { kind: "RETIRE", label: t("type.RETIRE") };
@@ -118,7 +104,38 @@ function StoveRowItem({ row, teamsById }: { row: StoveRow; teamsById: Map<string
   );
 }
 
-function PersonRoleLabel({ role, position }: { role: EsportsRole | null; position: EsportsPosition | null }) {
+/** 재계약은 한 팀(역할이 바뀌었으면 함께), 그 밖의 이동은 이전 팀 → 새 팀. */
+function MoveTeams({ move, teamsById }: Readonly<{ move: StoveMove; teamsById: Map<string, EsportsTeam> }>) {
+  const t = useTranslations("esports.stoveLeague");
+  const tRole = useTranslations("domain.esports.role");
+
+  if (move.type === "RENEWAL") {
+    const roleChanged = move.fromRole && move.fromRole !== move.role;
+    return (
+      <span className="inline-flex min-w-0 items-center gap-2">
+        <TeamChip teamId={move.toTeamId} teamsById={teamsById} />
+        {roleChanged && (
+          <span className="whitespace-nowrap text-xs text-on-surface-medium">
+            {t("roleChange", { from: tRole(move.fromRole!), to: tRole(move.role) })}
+          </span>
+        )}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+      {move.fromTeamId ? (
+        <TeamChip teamId={move.fromTeamId} teamsById={teamsById} muted />
+      ) : (
+        <span className="text-xs text-on-surface-medium">{t("newcomer")}</span>
+      )}
+      <ArrowRight aria-hidden="true" className="size-3.5 shrink-0 text-on-surface-medium" />
+      <TeamChip teamId={move.toTeamId} teamsById={teamsById} />
+    </span>
+  );
+}
+
+function PersonRoleLabel({ role, position }: Readonly<{ role: EsportsRole | null; position: EsportsPosition | null }>) {
   const tRole = useTranslations("domain.esports.role");
   const tPosition = useTranslations("domain.esports.position");
   if (!role) return null;
@@ -133,11 +150,11 @@ function TeamChip({
   teamId,
   teamsById,
   muted = false,
-}: {
+}: Readonly<{
   teamId: string;
   teamsById: Map<string, EsportsTeam>;
   muted?: boolean;
-}) {
+}>) {
   const team = teamsById.get(teamId);
   return (
     <Link

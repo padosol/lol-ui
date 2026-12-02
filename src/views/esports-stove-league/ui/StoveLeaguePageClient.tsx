@@ -26,7 +26,7 @@ interface StoveLeaguePageClientProps {
 }
 
 /** 스토브리그 — 이적·재계약·콜업·은퇴를 최신순으로, FA 는 따로. 종류와 구단으로 거른다. */
-export default function StoveLeaguePageClient({ leagues, leagueId, stove }: StoveLeaguePageClientProps) {
+export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Readonly<StoveLeaguePageClientProps>) {
   const t = useTranslations("esports.stoveLeague");
   const [filter, setFilter] = useState<StoveFilter>("ALL");
   const [organizationId, setOrganizationId] = useState<string | null>(null);
@@ -38,11 +38,71 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
   const counts = useMemo(() => (stove ? stoveCounts(stove, organizationId) : null), [stove, organizationId]);
   const rows = useMemo(() => (stove ? stoveRows(stove, filter, organizationId) : []), [stove, filter, organizationId]);
 
-  const period = stove?.from
-    ? stove.to
+  let period: string | null = null;
+  if (stove?.from) {
+    period = stove.to
       ? t("range", { from: formatDotDate(stove.from), to: formatDotDate(stove.to) })
-      : t("since", { from: formatDotDate(stove.from) })
-    : null;
+      : t("since", { from: formatDotDate(stove.from) });
+  }
+
+  let body: ReactNode;
+  if (!stove) {
+    body = <Notice>{t("unavailable")}</Notice>;
+  } else if (!stove.from || !counts) {
+    body = <Notice>{t("noSeason")}</Notice>;
+  } else {
+    body = (
+      <>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <fieldset aria-label={t("filters")} className="inline-flex min-w-0 flex-wrap gap-1 rounded-lg bg-surface-2 p-1">
+            {STOVE_FILTERS.map((key) => {
+              const active = key === filter;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(key)}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    active ? "bg-surface-8 text-on-surface" : "text-on-surface-medium hover:text-on-surface"
+                  }`}
+                >
+                  {t(`filter.${key}`)}
+                  <span className="text-xs tabular-nums text-on-surface-medium">{counts[key]}</span>
+                </button>
+              );
+            })}
+          </fieldset>
+          <label className="inline-flex items-center gap-2 text-sm text-on-surface-medium">
+            {t("teamFilter")}
+            <select
+              value={organizationId ?? ""}
+              onChange={(event) => setOrganizationId(event.target.value || null)}
+              className="h-9 rounded-md border border-divider bg-surface-1 px-2 text-sm text-on-surface"
+            >
+              <option value="">{t("allTeams")}</option>
+              {teamOptions.map((team) => (
+                <option key={team.teamId} value={team.teamId}>
+                  {team.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {rows.length === 0 ? (
+          <Notice>{t("empty")}</Notice>
+        ) : (
+          <ul
+            aria-label={t("listLabel", { filter: t(`filter.${filter}`), count: rows.length })}
+            className="divide-y divide-divider rounded-xl border border-divider bg-surface-1"
+          >
+            <StoveRowList rows={rows} teamsById={teamsById} />
+          </ul>
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
@@ -56,68 +116,14 @@ export default function StoveLeaguePageClient({ leagues, leagueId, stove }: Stov
           <LeagueTabs leagues={leagues} activeLeagueId={leagueId} hrefFor={stoveLeagueHref} />
         </header>
 
-        {!stove ? (
-          <Notice>{t("unavailable")}</Notice>
-        ) : !stove.from || !counts ? (
-          <Notice>{t("noSeason")}</Notice>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div role="group" aria-label={t("filters")} className="inline-flex flex-wrap gap-1 rounded-lg bg-surface-2 p-1">
-                {STOVE_FILTERS.map((key) => {
-                  const active = key === filter;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setFilter(key)}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                        active ? "bg-surface-8 text-on-surface" : "text-on-surface-medium hover:text-on-surface"
-                      }`}
-                    >
-                      {t(`filter.${key}`)}
-                      <span className="text-xs tabular-nums text-on-surface-medium">{counts[key]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <label className="inline-flex items-center gap-2 text-sm text-on-surface-medium">
-                {t("teamFilter")}
-                <select
-                  value={organizationId ?? ""}
-                  onChange={(event) => setOrganizationId(event.target.value || null)}
-                  className="h-9 rounded-md border border-divider bg-surface-1 px-2 text-sm text-on-surface"
-                >
-                  <option value="">{t("allTeams")}</option>
-                  {teamOptions.map((team) => (
-                    <option key={team.teamId} value={team.teamId}>
-                      {team.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            {rows.length === 0 ? (
-              <Notice>{t("empty")}</Notice>
-            ) : (
-              <ul
-                aria-label={t("listLabel", { filter: t(`filter.${filter}`), count: rows.length })}
-                className="divide-y divide-divider rounded-xl border border-divider bg-surface-1"
-              >
-                <StoveRowList rows={rows} teamsById={teamsById} />
-              </ul>
-            )}
-          </>
-        )}
+        {body}
       </main>
       <Footer />
     </div>
   );
 }
 
-function Notice({ children }: { children: ReactNode }) {
+function Notice({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <p className="rounded-xl border border-divider bg-surface-1 px-4 py-12 text-center text-sm text-on-surface-medium">
       {children}
