@@ -117,9 +117,10 @@ describe("EsportsPersonPageClient 탭", () => {
     expect(tab(doc, "팀").getAttribute("href")).toBe("/esports");
   });
 
-  it("경로 줄은 text-sm 으로 읽기 쉽게", () => {
+  it("돌아가는 길은 탭이 맡는다 — 경로 줄(브레드크럼)은 없다", () => {
     const doc = render("t1", null);
 
-    expect(doc.querySelector("ol")!.className).toContain("text-sm");
+    expect(doc.querySelector('nav[aria-label="현재 위치"]')).toBeNull();
+    expect(doc.querySelector("ol")).toBeNull();
   });
 });

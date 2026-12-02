@@ -1,11 +1,10 @@
 "use client";
 
 import { Footer, Header, Navigation } from "@/widgets/layout";
-import { CareerTimeline, PersonBreadcrumb, PersonHeader, RosterSwitcher } from "@/widgets/esports-person";
+import { CareerTimeline, PersonHeader, RosterSwitcher } from "@/widgets/esports-person";
 import { EsportsSectionTabs } from "@/widgets/esports-teams";
 import {
   indexTeams,
-  leagueLabel,
   stoveLeagueHref,
   teamListHref,
   type StoveQuery,
@@ -42,7 +41,6 @@ export default function EsportsPersonPageClient({
   const teamsById = indexTeams(teams);
   const teamId = profile.status?.teamId ?? null;
   const team = teamId ? (teamsById.get(teamId) ?? null) : null;
-  const league = team ? leagues.find((item) => item.leagueId === team.homeLeagueId) : undefined;
 
   return (
     <div className="flex min-h-screen flex-col bg-surface">
@@ -56,11 +54,6 @@ export default function EsportsPersonPageClient({
             teams: teamListHref(team?.homeLeagueId, leagues),
             stoveLeague: from ? stoveLeagueHref(from.leagueId, from) : stoveLeagueHref(),
           }}
-        />
-        <PersonBreadcrumb
-          nickName={profile.nickName}
-          team={team}
-          leagueLabel={league ? leagueLabel(league) : null}
         />
         {team && roster && <RosterSwitcher team={team} roster={roster} currentPersonId={profile.personId} />}
         <PersonHeader profile={profile} teamsById={teamsById} today={today} />
