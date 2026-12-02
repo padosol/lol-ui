@@ -25,7 +25,7 @@ interface TeamCreateFormProps {
 }
 
 /** 팀 등록 패널. LCK 팀과 CL 팀은 따로 등록하고, CL 팀에는 같은 조직의 상위 팀을 고른다. */
-export default function TeamCreateForm({ teams, leagues, onDone, onCancel }: TeamCreateFormProps) {
+export default function TeamCreateForm({ teams, leagues, onDone, onCancel }: Readonly<TeamCreateFormProps>) {
   const t = useTranslations("esportsAdmin.teams");
   const tc = useTranslations("esportsAdmin.common");
   const tv = useTranslations("esportsAdmin.validation");

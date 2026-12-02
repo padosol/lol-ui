@@ -1,7 +1,7 @@
 import type { EsportsLeague, EsportsTeam } from "@/entities/esports";
 
 /** <select> 안의 리그 선택지(정렬 순서대로). */
-export function LeagueOptions({ leagues }: { leagues: readonly EsportsLeague[] }) {
+export function LeagueOptions({ leagues }: Readonly<{ leagues: readonly EsportsLeague[] }>) {
   return (
     <>
       {[...leagues]
@@ -15,7 +15,7 @@ export function LeagueOptions({ leagues }: { leagues: readonly EsportsLeague[] }
   );
 }
 
-export function TeamOptions({ teams }: { teams: readonly EsportsTeam[] }) {
+export function TeamOptions({ teams }: Readonly<{ teams: readonly EsportsTeam[] }>) {
   return (
     <>
       {teams.map((x) => (
