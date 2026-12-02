@@ -644,13 +644,109 @@
     "common": {
       "idImmutable": "This cannot be changed after it is created.",
       "idPattern": "Use lowercase letters, numbers and underscores (_) only.",
-      "requestFailed": "We couldn't process the request. Please try again shortly."
+      "requestFailed": "We couldn't process the request. Please try again shortly.",
+      "idHint": "Lowercase letters, digits and underscores only. Cannot be changed after registration.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "register": "Register",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this?",
+      "saved": "Saved.",
+      "created": "Registered.",
+      "deleted": "Deleted.",
+      "loading": "Loading…",
+      "loadFailed": "Could not load the list.",
+      "retry": "Retry",
+      "none": "None",
+      "optionalPlaceholder": "Optional",
+      "publicPage": "View public page",
+      "active": "Active",
+      "inactive": "Inactive",
+      "sortOrderHint": "Lower numbers come first.",
+      "rejected": {
+        "create": "Could not register",
+        "save": "Could not save",
+        "delete": "Could not delete"
+      }
     },
     "leagues": {
-      "title": "Leagues & seasons"
+      "title": "Leagues & seasons",
+      "description": "The public e-sports menu shows only active, non-international leagues.",
+      "add": "Add league",
+      "newTitle": "New league",
+      "editTitle": "Edit league",
+      "empty": "No leagues registered.",
+      "columns": {
+        "id": "ID",
+        "name": "Name",
+        "acronym": "Acronym",
+        "region": "Region",
+        "kind": "Type",
+        "order": "Order",
+        "status": "Status"
+      },
+      "kind": {
+        "regional": "Regional",
+        "international": "International"
+      },
+      "fields": {
+        "leagueId": "League ID",
+        "name": "Name",
+        "nameAcronym": "Acronym",
+        "region": "Region",
+        "imageUrl": "Logo URL",
+        "darkImageUrl": "Dark mode logo URL",
+        "sortOrder": "Sort order",
+        "international": "International",
+        "active": "Active"
+      },
+      "activeHint": "International or inactive leagues are hidden from the public menu.",
+      "darkLogoPlaceholder": "Falls back to the default logo"
     },
     "teams": {
-      "title": "Teams"
+      "title": "Teams",
+      "listTitle": "Teams {count}",
+      "description": "Click a name to edit the team. Teams are never deleted; teams that stop competing are disbanded.",
+      "search": "Search teams",
+      "searchPlaceholder": "Team ID, code or name",
+      "leagueAll": "All leagues",
+      "leagueNone": "No league",
+      "includeDisbanded": "Include disbanded",
+      "add": "Register team",
+      "empty": "No teams match.",
+      "newTitle": "Register team",
+      "created": "Registered {name}.",
+      "duplicateDetail": "The team ID or team code is already used by another team.",
+      "teamCodeHint": "Up to 20 characters. Must be unique.",
+      "parentHint": "For a CL team, pick the main team of the same organization. Only teams without a parent are listed.",
+      "nameSinceHint": "When the current name started",
+      "columns": {
+        "team": "Team",
+        "id": "ID",
+        "code": "Code",
+        "league": "League",
+        "parent": "Parent team",
+        "founded": "Founded",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Active",
+        "disbanded": "Disbanded {date}"
+      },
+      "fields": {
+        "teamId": "Team ID",
+        "teamCode": "Team code",
+        "name": "Name",
+        "nameEng": "English name",
+        "imageUrl": "Logo URL",
+        "darkImageUrl": "Dark mode logo URL",
+        "homeLeagueId": "League",
+        "parentTeamId": "Parent team",
+        "foundedAt": "Founded",
+        "nameSince": "Name since"
+      },
+      "codeDuplicateDetail": "The team code is already used by another team."
     },
     "persons": {
       "title": "People"
@@ -660,6 +756,94 @@
     },
     "rosterIssues": {
       "title": "Roster checks"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "idPattern": "Use lowercase letters, digits and underscores only.",
+      "integer": "Enter a whole number.",
+      "endBeforeStart": "Cannot be earlier than the start date.",
+      "tooLong": "Too long.",
+      "nationality": "Enter a two-letter uppercase country code.",
+      "pairRequired": "Enter the actual end date and the end reason together."
+    },
+    "seasons": {
+      "title": "Seasons · {league}",
+      "description": "Seasons of the league selected above.",
+      "add": "Add season",
+      "newTitle": "New season",
+      "editTitle": "Edit season · {id}",
+      "empty": "No seasons registered.",
+      "columns": {
+        "id": "ID",
+        "name": "Name",
+        "year": "Year",
+        "period": "Period",
+        "order": "Order"
+      },
+      "fields": {
+        "seasonId": "Season ID",
+        "name": "Name",
+        "nameAcronym": "Acronym",
+        "year": "Year",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "sortOrder": "Sort order"
+      },
+      "endHint": "Cannot be earlier than the start date."
+    },
+    "team": {
+      "back": "Teams",
+      "notFound": "Team not found.",
+      "founded": "Founded {date}",
+      "parent": "Parent {name}",
+      "children": "Sub-teams {names}",
+      "basic": {
+        "title": "Basics",
+        "parentBlocked": "This team has sub-teams ({names}), so it cannot have a parent team.",
+        "nameNotice": "Change the name, team code or logo under 'Current name' by renaming or correcting it."
+      },
+      "currentName": {
+        "title": "Current name",
+        "description": "Renaming keeps history; correcting fixes the current name without history.",
+        "rename": "Rename",
+        "correct": "Correct typo",
+        "renameTitle": "Rename",
+        "renameHint": "The current name ({name}) becomes a past name ending the day before the rename date.",
+        "correctTitle": "Correct typo",
+        "correctHint": "Fixes the current name without keeping history.",
+        "renamedOn": "Rename date",
+        "renamedOnHint": "The day the new name starts",
+        "previousNameFrom": "Current name since",
+        "previousNameFromHint": "There is no record of when the current name started. Must be before the rename date.",
+        "note": "Note",
+        "nameSince": "Name since",
+        "renamed": "Renamed.",
+        "corrected": "Corrected."
+      },
+      "pastNames": {
+        "title": "Past names",
+        "description": "Renames accumulate here and show on the public team page.",
+        "empty": "No past names.",
+        "editTitle": "Edit past name",
+        "validFrom": "From",
+        "validTo": "To",
+        "note": "Note",
+        "noteHint": "The existing note cannot be loaded. Saving replaces it with this value.",
+        "columns": {
+          "period": "Period",
+          "name": "Name",
+          "code": "Code"
+        }
+      },
+      "disband": {
+        "title": "Disband",
+        "description": "Disbanded teams stay in the list as 'Disbanded' and leave the public e-sports menu. There is no undo screen.",
+        "disbandedOn": "Disbanded on {date}.",
+        "date": "Disband date",
+        "submit": "Disband",
+        "rejected": "Could not disband",
+        "done": "Disbanded."
+      }
     }
   },
   "domain": {
@@ -933,7 +1117,9 @@
           "heading": "Article 3 (Effect and Amendment of the Terms)",
           "listType": "number",
           "list": [
-            { "text": "These Terms take effect when posted within the Service." },
+            {
+              "text": "These Terms take effect when posted within the Service."
+            },
             {
               "text": "The Service may amend these Terms where there is a reasonable ground to do so, and will announce any amendment within the Service."
             },
@@ -944,14 +1130,26 @@
         },
         {
           "heading": "Article 4 (Provision of the Service)",
-          "body": ["The Service provides the following features."],
+          "body": [
+            "The Service provides the following features."
+          ],
           "listType": "bullet",
           "list": [
-            { "text": "League of Legends summoner match lookup" },
-            { "text": "Champion statistics and analysis" },
-            { "text": "Patch note information" },
-            { "text": "Leaderboard information" },
-            { "text": "Other features the Service may develop" }
+            {
+              "text": "League of Legends summoner match lookup"
+            },
+            {
+              "text": "Champion statistics and analysis"
+            },
+            {
+              "text": "Patch note information"
+            },
+            {
+              "text": "Leaderboard information"
+            },
+            {
+              "text": "Other features the Service may develop"
+            }
           ]
         },
         {
@@ -1056,10 +1254,18 @@
           ],
           "listType": "bullet",
           "list": [
-            { "text": "Member identification and sign-in authentication" },
-            { "text": "Providing the League of Legends match-lookup service" },
-            { "text": "Usage analytics and quality improvement" },
-            { "text": "Preventing abuse and maintaining service stability" }
+            {
+              "text": "Member identification and sign-in authentication"
+            },
+            {
+              "text": "Providing the League of Legends match-lookup service"
+            },
+            {
+              "text": "Usage analytics and quality improvement"
+            },
+            {
+              "text": "Preventing abuse and maintaining service stability"
+            }
           ]
         },
         {
@@ -1067,7 +1273,11 @@
           "groups": [
             {
               "heading": "a. Collected on Google OAuth sign-in",
-              "items": ["Email address", "Name (nickname)", "Profile image URL"]
+              "items": [
+                "Email address",
+                "Name (nickname)",
+                "Profile image URL"
+              ]
             },
             {
               "heading": "b. Collected automatically during use",
@@ -1093,8 +1303,12 @@
           ],
           "listType": "bullet",
           "list": [
-            { "text": "Sign-in records: until the account is deleted" },
-            { "text": "Access logs: 3 months" }
+            {
+              "text": "Sign-in records: until the account is deleted"
+            },
+            {
+              "text": "Access logs: 3 months"
+            }
           ]
         },
         {
@@ -1119,13 +1333,23 @@
         },
         {
           "heading": "6. User Rights and How to Exercise Them",
-          "body": ["Users may exercise the following rights at any time."],
+          "body": [
+            "Users may exercise the following rights at any time."
+          ],
           "listType": "bullet",
           "list": [
-            { "text": "Request access to personal information" },
-            { "text": "Request correction or deletion of personal information" },
-            { "text": "Request suspension of processing" },
-            { "text": "Request account deletion" }
+            {
+              "text": "Request access to personal information"
+            },
+            {
+              "text": "Request correction or deletion of personal information"
+            },
+            {
+              "text": "Request suspension of processing"
+            },
+            {
+              "text": "Request account deletion"
+            }
           ],
           "footer": [
             "You can exercise these rights through the contact below, and we will act without delay."

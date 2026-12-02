@@ -86,6 +86,17 @@ export {
   nextGlobalContractEndDate,
 } from "./lib/date";
 export { organizationIdOf, indexTeams } from "./lib/teams";
+export {
+  ADMIN_ID_PATTERNS,
+  blankToNull,
+  isIntegerText,
+  parseIntOrNull,
+  isOnOrAfter,
+  dotDate,
+  type AdminValidationKey,
+  type AdminValidationT,
+} from "./lib/admin";
+export { useEsportsAdminMutation } from "./model/useEsportsAdminMutation";
 
 // 타입·코드값
 export {
