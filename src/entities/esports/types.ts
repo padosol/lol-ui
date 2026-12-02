@@ -324,6 +324,9 @@ export interface PersonSearchParams {
   size?: number;
 }
 
+/** 관리자 인물 목록. 검색어가 없어도 이력 없는 인물까지 나온다. */
+export type AdminPersonSearchParams = Pick<PersonSearchParams, "q" | "page" | "size">;
+
 export interface TeamListParams {
   leagueId?: string;
   /** 기본 false — disbandedAt 이 오늘 이전인 팀만 빠진다 */

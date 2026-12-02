@@ -19,7 +19,7 @@ interface TeamLogoProps {
  * 팀 로고. 로고가 없으면 팀 코드 타일을 그린다.
  * 팀 이름이 항상 옆에 함께 보이므로 장식으로 다룬다(alt 비움).
  */
-export default function TeamLogo({ team, size = "md", className = "" }: TeamLogoProps) {
+export default function TeamLogo({ team, size = "md", className = "" }: Readonly<TeamLogoProps>) {
   const src = team?.imageUrl ?? team?.darkImageUrl ?? null;
   const base = `flex shrink-0 items-center justify-center border border-divider bg-surface-2 ${SIZE[size]} ${className}`;
 

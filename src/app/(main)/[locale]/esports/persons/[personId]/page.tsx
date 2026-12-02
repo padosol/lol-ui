@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function EsportsPersonPage({ params }: PageProps) {
+export default async function EsportsPersonPage({ params }: Readonly<PageProps>) {
   const { locale, personId: rawPersonId } = await params;
   setRequestLocale(toLocale(locale));
   const personId = decodeURIComponent(rawPersonId);

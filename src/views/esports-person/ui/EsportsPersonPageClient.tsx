@@ -30,7 +30,7 @@ export default function EsportsPersonPageClient({
   teams,
   leagues,
   roster,
-}: EsportsPersonPageClientProps) {
+}: Readonly<EsportsPersonPageClientProps>) {
   const today = todayInSeoul();
   const teamsById = indexTeams(teams);
   const teamId = profile.status?.teamId ?? null;

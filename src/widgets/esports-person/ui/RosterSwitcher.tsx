@@ -17,7 +17,7 @@ interface RosterSwitcherProps {
 }
 
 /** 같은 팀 로스터 전환 줄 — 감독 → 코치 | 포지션 순 선수. 팀 안에서 옆 사람으로 바로 넘어간다. */
-export default function RosterSwitcher({ team, roster, currentPersonId }: RosterSwitcherProps) {
+export default function RosterSwitcher({ team, roster, currentPersonId }: Readonly<RosterSwitcherProps>) {
   const t = useTranslations("esports.person");
   const { headCoaches, coaches } = splitStaff(roster.staff);
   const staff = [...headCoaches, ...coaches];
@@ -42,7 +42,7 @@ export default function RosterSwitcher({ team, roster, currentPersonId }: Roster
   );
 }
 
-function RosterLink({ entry, current }: { entry: RosterEntry; current: boolean }) {
+function RosterLink({ entry, current }: Readonly<{ entry: RosterEntry; current: boolean }>) {
   const tRole = useTranslations("domain.esports.role");
   const tPosition = useTranslations("domain.esports.position");
   const label = entry.position ? tPosition(entry.position) : tRole(entry.role);

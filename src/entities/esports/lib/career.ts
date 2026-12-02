@@ -89,5 +89,7 @@ function anchorDate(item: CareerItem): LocalDate {
 }
 
 function newestFirst(a: LocalDate, b: LocalDate): number {
-  return a < b ? 1 : a > b ? -1 : 0;
+  if (a < b) return 1;
+  if (a > b) return -1;
+  return 0;
 }

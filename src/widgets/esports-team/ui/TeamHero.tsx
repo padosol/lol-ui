@@ -27,7 +27,7 @@ interface TeamHeroProps {
 }
 
 /** 팀 상세 머리 — 로고 오른쪽에 감독 → 코치, 오른쪽 끝에 창단 연도(·해체일)·같은 조직 팀. 팀명은 낭독기용 제목으로만 둔다. */
-export default function TeamHero({ team, headCoaches, coaches, organizationTeams, disbanded }: TeamHeroProps) {
+export default function TeamHero({ team, headCoaches, coaches, organizationTeams, disbanded }: Readonly<TeamHeroProps>) {
   const t = useTranslations("esports.team");
   const tList = useTranslations("esports.list");
   const tRole = useTranslations("domain.esports.role");

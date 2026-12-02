@@ -24,7 +24,7 @@ interface PersonHeaderProps {
 }
 
 /** 인물 머리 카드 — 사진·활동명·실명·국적·생년월일, 그리고 현재 상태(이력이 없으면 숨김). */
-export default function PersonHeader({ profile, teamsById, today }: PersonHeaderProps) {
+export default function PersonHeader({ profile, teamsById, today }: Readonly<PersonHeaderProps>) {
   const t = useTranslations("esports.person");
   const locale = useLocale();
   const country = profile.nationality ? countryName(profile.nationality, locale) : null;
@@ -53,7 +53,7 @@ export default function PersonHeader({ profile, teamsById, today }: PersonHeader
   );
 }
 
-function StatusPanel({ status, teamsById }: { status: PersonStatusInfo; teamsById: Map<string, EsportsTeam> }) {
+function StatusPanel({ status, teamsById }: Readonly<{ status: PersonStatusInfo; teamsById: Map<string, EsportsTeam> }>) {
   const t = useTranslations("esports.person");
   const tRole = useTranslations("domain.esports.role");
   const tPosition = useTranslations("domain.esports.position");

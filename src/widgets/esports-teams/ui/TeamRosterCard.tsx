@@ -20,7 +20,7 @@ interface TeamRosterCardProps {
 }
 
 /** 팀 리스트 카드 — 로고·이름 / 감독·코치진 / 주전 다섯 명. 카드 전체가 팀 상세 링크다. */
-export default function TeamRosterCard({ team, roster }: TeamRosterCardProps) {
+export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCardProps>) {
   const t = useTranslations("esports.list");
   const tRole = useTranslations("domain.esports.role");
   const tPosition = useTranslations("domain.esports.position");
@@ -45,33 +45,32 @@ export default function TeamRosterCard({ team, roster }: TeamRosterCardProps) {
         {lineup ? (
           <>
             {bench.length > 0 && (
-              <div
-                role="group"
+              <ul
                 aria-label={t("staffGroup")}
                 className="flex flex-wrap gap-x-3.5 gap-y-0.5 rounded-lg bg-surface-2 px-2.5 py-2"
               >
                 {bench.map((person) => (
-                  <span key={person.personId} className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
+                  <li key={person.personId} className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
                     <span className="text-[11px] font-bold tracking-[0.08em] text-on-surface-medium">
                       {tRole(person.role)}
                     </span>
                     <span className="text-sm font-extrabold uppercase">{person.nickName}</span>
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-            <div role="group" aria-label={t("startersGroup", { team: team.name })}>
+            <ul aria-label={t("startersGroup", { team: team.name })}>
               {ESPORTS_POSITIONS.map((position) => (
-                <div key={position} className="flex items-baseline gap-3 border-t border-divider py-1.5">
+                <li key={position} className="flex items-baseline gap-3 border-t border-divider py-1.5">
                   <span className="w-12 shrink-0 text-[11px] font-bold tracking-[0.08em] text-on-surface-medium">
                     {tPosition(position)}
                   </span>
                   <span className="min-w-0 truncate text-[15px] font-extrabold uppercase leading-5">
                     {lineup.starters[position]?.nickName ?? "—"}
                   </span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </>
         ) : (
           <p className="text-sm text-on-surface-medium">{t("rosterUnavailable")}</p>
