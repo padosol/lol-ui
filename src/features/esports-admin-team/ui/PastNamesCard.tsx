@@ -52,8 +52,14 @@ export default function PastNamesCard({ teamId, pastNames }: { teamId: string; p
         <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className={TABLE}>
+          <table className={`${TABLE} min-w-[600px]`}>
             <caption className="sr-only">{t("title")}</caption>
+            <colgroup>
+              <col className="w-[208px]" />
+              <col />
+              <col className="w-[96px]" />
+              <col className="w-[144px]" />
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col" className={TH}>{t("columns.period")}</th>

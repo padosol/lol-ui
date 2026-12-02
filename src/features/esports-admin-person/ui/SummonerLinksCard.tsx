@@ -110,8 +110,16 @@ export default function SummonerLinksCard({ personId, regions }: { personId: str
         <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className={TABLE}>
+          <table className={`${TABLE} min-w-[980px]`}>
             <caption className="sr-only">{t("listCaption")}</caption>
+            <colgroup>
+              <col />
+              <col className="w-[176px]" />
+              <col className="w-[112px]" />
+              <col className="w-[96px]" />
+              <col className="w-[256px]" />
+              <col className="w-[144px]" />
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col" className={TH}>{t("columns.account")}</th>

@@ -66,7 +66,7 @@ export default function AdminRosterIssuesView() {
                 flush
               >
                 <div className="overflow-x-auto">
-                  <table className={`${TABLE} table-fixed`}>
+                  <table className={TABLE}>
                     <caption className="sr-only">{tProblem(group.problem)}</caption>
                     <colgroup>
                       <col className="w-[30%]" />

@@ -55,8 +55,18 @@ export default function AdminLeaguesView() {
         >
           <LoadState query={leaguesQuery} empty={leagues.length === 0} emptyText={t("empty")}>
             <div className="overflow-x-auto">
-              <table className={TABLE}>
+              <table className={`${TABLE} min-w-[760px]`}>
                 <caption className="sr-only">{t("title")}</caption>
+                <colgroup>
+                  <col className="w-[112px]" />
+                  <col />
+                  <col className="w-[88px]" />
+                  <col className="w-[72px]" />
+                  <col className="w-[128px]" />
+                  <col className="w-[64px]" />
+                  <col className="w-[96px]" />
+                  <col className="w-[72px]" />
+                </colgroup>
                 <thead>
                   <tr>
                     <th scope="col" className={TH}>{t("columns.id")}</th>
@@ -143,8 +153,16 @@ export default function AdminLeaguesView() {
             )}
             <LoadState query={seasonsQuery} empty={seasons.length === 0} emptyText={ts("empty")}>
               <div className="overflow-x-auto">
-                <table className={TABLE}>
+                <table className={`${TABLE} min-w-[720px]`}>
                   <caption className="sr-only">{ts("title", { league: selected.leagueId })}</caption>
+                  <colgroup>
+                    <col className="w-[160px]" />
+                    <col />
+                    <col className="w-[72px]" />
+                    <col className="w-[208px]" />
+                    <col className="w-[64px]" />
+                    <col className="w-[72px]" />
+                  </colgroup>
                   <thead>
                     <tr>
                       <th scope="col" className={TH}>{ts("columns.id")}</th>

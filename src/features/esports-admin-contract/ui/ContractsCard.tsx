@@ -79,8 +79,20 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
           <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className={TABLE}>
+            <table className={`${TABLE} min-w-[1120px]`}>
               <caption className="sr-only">{t("title")}</caption>
+              <colgroup>
+                <col className="w-[56px]" />
+                <col className="w-[120px]" />
+                <col />
+                <col className="w-[152px]" />
+                <col className="w-[104px]" />
+                <col className="w-[104px]" />
+                <col className="w-[104px]" />
+                <col className="w-[128px]" />
+                <col className="w-[104px]" />
+                <col className="w-[144px]" />
+              </colgroup>
               <thead>
                 <tr>
                   <th scope="col" className={TH}>{t("columns.id")}</th>
@@ -111,7 +123,7 @@ export default function ContractsCard({ contracts, teamName, actions, loading }:
                         <td className={`${TD} whitespace-nowrap`}>{dotDate(c.startDate)}</td>
                         <td className={`${TD} whitespace-nowrap`}>{dotDate(c.endDate) ?? dash}</td>
                         <td className={`${TD} whitespace-nowrap`}>{dotDate(c.actualEndDate) ?? dash}</td>
-                        <td className={`${TD} whitespace-nowrap`}>{c.endReason ? tEnd(c.endReason) : dash}</td>
+                        <td className={TD}>{c.endReason ? tEnd(c.endReason) : dash}</td>
                         <td className={TD}>
                           <span
                             className={`inline-flex h-5 items-center whitespace-nowrap rounded-full px-2 text-xs font-semibold ${STATUS_CLASS[c.status]}`}

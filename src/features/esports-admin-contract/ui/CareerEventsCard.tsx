@@ -44,8 +44,16 @@ export default function CareerEventsCard({ events, loading }: { events: readonly
           <p className="px-5 py-8 text-center text-sm text-on-surface-medium">{t("empty")}</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className={TABLE}>
+            <table className={`${TABLE} min-w-[768px]`}>
               <caption className="sr-only">{t("title")}</caption>
+              <colgroup>
+                <col className="w-[112px]" />
+                <col className="w-[128px]" />
+                <col className="w-[136px]" />
+                <col />
+                <col className="w-[88px]" />
+                <col className="w-[144px]" />
+              </colgroup>
               <thead>
                 <tr>
                   <th scope="col" className={TH}>{t("columns.date")}</th>
