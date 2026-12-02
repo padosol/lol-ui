@@ -4,7 +4,8 @@
  */
 
 /** "YYYY-MM-DD". 모든 기간은 양 끝을 포함한다(lastDay 는 그날까지 유효). */
-export type LocalDate = string;
+// 날짜 문자열임을 드러내는 의도적인 별칭이다(118곳에서 쓴다) — string 으로 풀면 형식 정보가 사라진다.
+export type LocalDate = string; // NOSONAR typescript:S6564
 
 // ---------------------------------------------------------------------------
 // 코드값. 표시 이름은 i18n `domain.esports.*` 에 있다.

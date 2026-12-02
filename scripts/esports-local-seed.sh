@@ -92,7 +92,10 @@ call POST /teams "charlie (옛 이름 Delta Esports)" '{"teamId":"charlie","team
 call POST /teams/charlie/renames "charlie 개명 → Charlie Gaming" '{"renamedOn":"2026-01-01","teamCode":"CHG","name":"Charlie Gaming"}'
 
 echo "[인물]"
-person() { call POST /persons "$1" "{\"personId\":\"$1\",\"nickName\":\"$2\",\"nationality\":\"KR\"}"; }
+person() {
+  local id="$1" nick="$2"
+  call POST /persons "$id" "{\"personId\":\"$id\",\"nickName\":\"$nick\",\"nationality\":\"KR\"}"
+}
 person arcturus Arcturus
 person bastion Bastion
 person cinder Cinder
@@ -110,7 +113,10 @@ person pax Pax
 person mira Mira
 
 # event PERSON KIND LABEL JSON
-event() { call POST "/persons/$1/$2" "$1 $3" "$4"; }
+event() {
+  local person="$1" kind="$2" label="$3" body="$4"
+  call POST "/persons/$person/$kind" "$person $label" "$body"
+}
 
 echo "[계약 사건]"
 event arcturus signings "입단 alpha" '{"teamId":"alpha","role":"PLAYER","position":"MID","date":"2023-11-21","endDate":"2024-11-18"}'
