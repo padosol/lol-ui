@@ -48,7 +48,7 @@ export default function TeamHero({ team, headCoaches, coaches, organizationTeams
                 <span className="text-[11px] font-bold tracking-[0.12em] text-on-surface-medium">
                   {tRole(person.role)}
                 </span>
-                <span className="text-lg font-extrabold uppercase leading-6">{person.nickName}</span>
+                <span className="text-lg font-extrabold leading-6">{person.nickName}</span>
               </Link>
             </li>
           ))}
