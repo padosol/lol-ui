@@ -58,7 +58,7 @@ export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCard
                     <span className="text-[11px] font-bold tracking-[0.08em] text-on-surface-medium">
                       {tRole(person.role)}
                     </span>
-                    <span className="text-sm font-extrabold uppercase">{person.nickName}</span>
+                    <span className="text-sm font-extrabold">{person.nickName}</span>
                   </li>
                 ))}
               </ul>
@@ -72,7 +72,7 @@ export default function TeamRosterCard({ team, roster }: Readonly<TeamRosterCard
                   <span className="text-[11px] font-bold tracking-[0.08em] text-on-surface-medium">
                     {tPosition(position)}
                   </span>
-                  <span className="min-w-0 truncate text-[15px] font-extrabold uppercase leading-5">
+                  <span className="min-w-0 truncate text-[15px] font-extrabold leading-5">
                     {lineup.starters[position]?.nickName ?? "—"}
                   </span>
                 </li>

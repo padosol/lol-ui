@@ -95,7 +95,7 @@ function PlayerCard({
               : t("inactive")}
           </span>
         )}
-        <div className="break-words text-lg font-black uppercase leading-[22px] tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-[26px] sm:leading-[29px]">
+        <div className="break-words text-lg font-black leading-[22px] tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-[26px] sm:leading-[29px]">
           {player.nickName}
         </div>
         <div className="mt-2.5 border-t border-on-surface/25 pt-2.5 text-xs text-on-surface-medium">

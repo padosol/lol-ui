@@ -100,7 +100,7 @@ function StoveRowItem({ row, teamsById, from }: Readonly<{ row: StoveRow; teamsB
       >
         <PersonPhoto imageUrl={person.imageUrl} name={person.nickName} className="size-9" />
         <span className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-extrabold uppercase">{person.nickName}</span>
+          <span className="truncate text-sm font-extrabold">{person.nickName}</span>
           <PersonRoleLabel role={person.role} position={person.position} />
         </span>
       </Link>
