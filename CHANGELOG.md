@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.1](https://github.com/padosol/lol-ui/compare/v1.14.0...v1.14.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* e스포츠 화면에서 활동명을 등록된 표기 그대로 보여준다 ([cbea7f2](https://github.com/padosol/lol-ui/commit/cbea7f2e0981351f93eda6cec23a04a7ba77db0c))
+* e스포츠 화면에서 활동명을 등록된 표기 그대로 보여준다 ([31a2bff](https://github.com/padosol/lol-ui/commit/31a2bffb40eeb2046a9d57aa343e254caafa688f))
+
 ## [1.14.0](https://github.com/padosol/lol-ui/compare/v1.13.0...v1.14.0) (2026-12-04)
 
 
